@@ -16,3 +16,7 @@ import Constituicao1988.TituloIV.ProcessoLegislativo.DisposicaoGeral
 import Constituicao1988.TituloIV.ProcessoLegislativo.EmendaConstitucional
 import Constituicao1988.TituloIV.ProcessoLegislativo.MedidasProvisorias
 import Constituicao1988.TituloIV.ProcessoLegislativo.Leis
+import Constituicao1988.TituloIV.PoderLegislativoETCU
+import Constituicao1988.TituloIV.PoderExecutivo
+import Constituicao1988.TituloIV.PoderJudiciario
+import Constituicao1988.TituloIV.FuncoesEssenciaisJustica

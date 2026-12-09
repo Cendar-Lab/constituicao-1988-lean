@@ -32,10 +32,13 @@ A CF/88 tem 250 artigos na parte permanente mais o ADCT (Ato das Disposições C
 - [x] Formalizar Direitos Sociais (`DireitosSociais.lean`, Arts. 6º a 11 — 11 direitos + renda básica EC 114/2021, jornada de 8h/40h e regime compensatório da EC 141/2026, adicional de 50% e terço de férias, proteção ao trabalho do menor, sindicatos e representante em empresas > 200 empregados).
 - [x] Formalizar Nacionalidade, Direitos Políticos e Partidos (`NacionalidadeEDireitosPoliticos.lean`, Arts. 12 a 17 — natos/naturalizados, proteção contra apatridia EC 131/2023, regimes de voto e elegibilidade, prisão provisória no Art. 15 III-A EC 142/2026, anualidade eleitoral, cláusula de barreira EC 97/2017 e cotas de 5%/30% mulheres e 30% pretos e pardos EC 117/2022 e EC 133/2024).
 
-## Onda 5 — Organização dos Poderes (Título IV, Arts. 44 a 135) (próxima)
-- Legislativo (estrutura, imunidades, TCU), Executivo (eleição, sucessão, responsabilidades, ministros), Judiciário (competências originárias e recursais de STF, STJ e demais órgãos) e Funções Essenciais à Justiça.
+## Onda 5 — Organização dos Poderes (Título IV, Arts. 44 a 135, 103-A, 103-B, 111-A e 130-A) (concluída)
+- [x] Formalizar Poder Legislativo e TCU (`PoderLegislativoETCU.lean`, Arts. 44–58 e 70–75 — Congresso, pisos/tetos de bancada ligados ao Art. 27, impeachment 2/3, imunidades, CPI 1/3, EC 122/2022, EC 132/2023, EC 139/2026 e EC 142/2026).
+- [x] Formalizar Poder Executivo (`PoderExecutivo.lean`, Arts. 76–91 — eleição, posse em 5/jan EC 111/2021, linha sucessória inteiramente ligada ao rol de brasileiro nato do Art. 12 § 3º, dupla vacância 90d/30d, delegações do Art. 84, impeachment e Conselhos).
+- [x] Formalizar Poder Judiciário (`PoderJudiciario.lean`, Arts. 92–126 + `103-A`, `103-B`, `111-A` e Art. 117 revogado EC 24/1999 — STF/Súmula Vinculante 8 de 11, CNJ 15 membros, STJ e filtro de relevância EC 125/2022, 9 faixas de precatórios EC 136/2025, TRFs/TST/TSE/TREs/STM e TJM).
+- [x] Formalizar Funções Essenciais à Justiça (`FuncoesEssenciaisJustica.lean`, Arts. 127–135 + `130-A` — MP, CNMP 14 membros com limite da EC 142/2026, AGU/PGEs, Advocacia e Defensoria Pública).
 
-## Onda 6 — Demais Títulos (V a IX) e ADCT
+## Onda 6 — Demais Títulos (V a IX) e ADCT (próxima)
 - Defesa do Estado e Instituições Democráticas (Título V).
 - Tributação e Orçamento (Título VI — incluindo regras pós-Reforma Tributária conforme snapshot travado).
 - Ordem Econômica, Ordem Social, Disposições Gerais (Títulos VII a IX) e disposições vigentes do ADCT.
