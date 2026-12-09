@@ -18,7 +18,7 @@ Nenhum enunciado normativo conta como formalizado enquanto não estiver ancorado
 ## Estado atual (EC 142, de 03/12/2026)
 
 - **Cobertura oficial auditada:** **278/278** artigos da Parte Permanente (`100,00%`) + **150/150** artigos do ADCT (`100,00%`).
-- **Profundidade formal (Lean 4.36.0):** `32` arquivos `.lean` (incluindo o [teste de rastreabilidade do art. 153, VIII e § 6º](testes/Rastreio153.lean)), **`297` teoremas/lemas**, `506` definições, `140` tipos, `0 sorry`, `0 axiom`, `0` arquivos Python.
+- **Profundidade formal (Lean 4.36.0):** `33` arquivos `.lean` (incluindo o [teste de rastreabilidade do art. 153, VIII e § 6º](testes/Rastreio153.lean)), **`301` teoremas/lemas**, `512` definições, `142` tipos, `0 sorry`, `0 axiom`, `0` arquivos Python.
 
 [Comparação documental da EC 132: os oito incisos do § 6º proposto e os sete promulgados](docs/rastreio-ec132-art153.md).
 

@@ -21,7 +21,17 @@ Todos estão no índice. Na última coluna, comentário e tag por faixa não con
 
 O texto do ADCT nos dois arquivos registra **7 de setembro de 1993**. A [EC 2/1992, publicação original, art. 1º](https://www2.camara.leg.br/legin/fed/emecon/1992/emendaconstitucional-2-25-agosto-1992-354965-publicacaooriginal-1-pl.html) determina que o plebiscito se realize em **21 de abril de 1993**. Não atribuí a essa emenda a diferença dos parênteses entre as transcrições. Uma prova histórica precisará distinguir texto de 1988, comando posterior e evidência de realização; a data no índice não resolve as três questões.
 
-## Expansão recomendada
+## Incremento posterior à conferência
+
+A matriz acima registra a situação em `67839ae`. Depois dela, o [módulo dos arts. 3º e 6º](../Constituicao1988/ADCT/RevisaoEPartidos.lean) acrescentou quatro teoremas nomeados e doze exemplos de fronteira:
+
+- **Art. 3º:** cinco anos completos desde a promulgação, maioria absoluta do total de membros do Congresso e sessão unicameral. Não certifica uma votação histórica nem autoriza revisões sucessivas.
+- **Art. 6º:** distingue o requerimento dirigido ao TSE com documentos assinados e 30 parlamentares do registro provisório efetivamente concedido. Os seis meses do pedido contam da promulgação; os doze meses para as eleições sob legenda própria e os vinte e quatro para obter registro definitivo contam da formação do partido. O recorte não esgota os demais direitos, deveres e prerrogativas do § 1º.
+- **Hipóteses:** contagens distintas e assinaturas válidas são entradas, não verificações de identidade. Os intervalos são meses civis completos mais dias residuais fornecidos a partir do marco correto. A convenção do modelo exclui o dia inicial e inclui o vencimento; não converte datas nem resolve controvérsias sobre contagem de prazos. A falta de registro definitivo no prazo não produz perda antes do vencimento.
+
+Situação após o incremento: dos dez artigos, dois têm regras e provas específicas, um tem constantes e sete seguem apenas indexados ou descritos. Não houve revisão jurídica independente.
+
+## Prioridades definidas na conferência inicial
 
 1. **Art. 3º:** representar o procedimento de revisão, sem reutilizar o de PEC. Testar data anterior ao prazo, maioria insuficiente e sessão não unicameral. Não derivar dessas condições que uma revisão real ocorreu.
 2. **Art. 6º:** testar 29 contra 30 parlamentares e distinguir o relógio do pedido (desde a promulgação) do prazo do registro definitivo (desde a formação do partido).
