@@ -1,0 +1,699 @@
+#define _POSIX_C_SOURCE 200809L
+
+#include "cf88_parser_lib.h"
+
+#include <ctype.h>
+#include <stdint.h>
+#include <stdlib.h>
+#include <string.h>
+
+typedef struct {
+    char *dados;
+    size_t len;
+    size_t cap;
+} StrBuf;
+
+static int sb_garantir(StrBuf *sb, size_t extra) {
+    if (sb->len + extra + 1u <= sb->cap) {
+        return 0;
+    }
+    size_t nova = sb->cap == 0u ? 256u : sb->cap * 2u;
+    while (nova < sb->len + extra + 1u) {
+        nova *= 2u;
+    }
+    char *p = (char *)realloc(sb->dados, nova);
+    if (!p) {
+        return -1;
+    }
+    sb->dados = p;
+    sb->cap = nova;
+    return 0;
+}
+
+static int sb_push_char(StrBuf *sb, char c) {
+    if (sb_garantir(sb, 1u) != 0) return -1;
+    sb->dados[sb->len++] = c;
+    sb->dados[sb->len] = '\0';
+    return 0;
+}
+
+static int sb_push_utf8(StrBuf *sb, uint32_t cp) {
+    if (cp == 0x00A0u || cp == '\t' || cp == '\r' || cp == '\n' || cp == ' ') {
+        /* Normaliza espacos em branco para um unico espaco */
+        if (sb->len > 0u && sb->dados[sb->len - 1u] != ' ') {
+            return sb_push_char(sb, ' ');
+        }
+        return 0;
+    }
+    if (cp < 0x80u) {
+        return sb_push_char(sb, (char)cp);
+    } else if (cp < 0x800u) {
+        if (sb_garantir(sb, 2u) != 0) return -1;
+        sb->dados[sb->len++] = (char)(0xC0u | (cp >> 6));
+        sb->dados[sb->len++] = (char)(0x80u | (cp & 0x3Fu));
+        sb->dados[sb->len] = '\0';
+        return 0;
+    } else if (cp < 0x10000u) {
+        if (sb_garantir(sb, 3u) != 0) return -1;
+        sb->dados[sb->len++] = (char)(0xE0u | (cp >> 12));
+        sb->dados[sb->len++] = (char)(0x80u | ((cp >> 6) & 0x3Fu));
+        sb->dados[sb->len++] = (char)(0x80u | (cp & 0x3Fu));
+        sb->dados[sb->len] = '\0';
+        return 0;
+    } else if (cp <= 0x10FFFFu) {
+        if (sb_garantir(sb, 4u) != 0) return -1;
+        sb->dados[sb->len++] = (char)(0xF0u | (cp >> 18));
+        sb->dados[sb->len++] = (char)(0x80u | ((cp >> 12) & 0x3Fu));
+        sb->dados[sb->len++] = (char)(0x80u | ((cp >> 6) & 0x3Fu));
+        sb->dados[sb->len++] = (char)(0x80u | (cp & 0x3Fu));
+        sb->dados[sb->len] = '\0';
+        return 0;
+    }
+    return 0;
+}
+
+static void sb_trim_fim(StrBuf *sb) {
+    while (sb->len > 0u && sb->dados[sb->len - 1u] == ' ') {
+        sb->dados[--sb->len] = '\0';
+    }
+}
+
+/* Tabela Windows-1252 para 0x80..0x9F (0xA0..0xFF coincide com Unicode U+00A0..U+00FF) */
+static const uint32_t WIN1252_80_9F[32] = {
+    0x20AC, 0x0081, 0x201A, 0x0192, 0x201E, 0x2026, 0x2020, 0x2021,
+    0x02C6, 0x2030, 0x0160, 0x2039, 0x0152, 0x008D, 0x017D, 0x008F,
+    0x0090, 0x2018, 0x2019, 0x201C, 0x201D, 0x2022, 0x2013, 0x2014,
+    0x02DC, 0x2122, 0x0161, 0x203A, 0x0153, 0x009D, 0x017E, 0x0178
+};
+
+static uint32_t decodificar_proximo_cp(const unsigned char *buf, size_t tam, size_t *pos) {
+    unsigned char b0 = buf[*pos];
+    if (b0 < 0x80u) {
+        (*pos)++;
+        return b0;
+    }
+    /* Tenta UTF-8 valido de 2, 3 ou 4 bytes */
+    if ((b0 & 0xE0u) == 0xC0u && *pos + 1u < tam) {
+        unsigned char b1 = buf[*pos + 1u];
+        if ((b1 & 0xC0u) == 0x80u) {
+            uint32_t cp = ((uint32_t)(b0 & 0x1Fu) << 6) | (uint32_t)(b1 & 0x3Fu);
+            if (cp >= 0x80u) {
+                *pos += 2u;
+                return cp;
+            }
+        }
+    } else if ((b0 & 0xF0u) == 0xE0u && *pos + 2u < tam) {
+        unsigned char b1 = buf[*pos + 1u];
+        unsigned char b2 = buf[*pos + 2u];
+        if ((b1 & 0xC0u) == 0x80u && (b2 & 0xC0u) == 0x80u) {
+            uint32_t cp = ((uint32_t)(b0 & 0x0Fu) << 12) |
+                          ((uint32_t)(b1 & 0x3Fu) << 6) |
+                          (uint32_t)(b2 & 0x3Fu);
+            if (cp >= 0x800u) {
+                *pos += 3u;
+                return cp;
+            }
+        }
+    } else if ((b0 & 0xF8u) == 0xF0u && *pos + 3u < tam) {
+        unsigned char b1 = buf[*pos + 1u];
+        unsigned char b2 = buf[*pos + 2u];
+        unsigned char b3 = buf[*pos + 3u];
+        if ((b1 & 0xC0u) == 0x80u && (b2 & 0xC0u) == 0x80u && (b3 & 0xC0u) == 0x80u) {
+            uint32_t cp = ((uint32_t)(b0 & 0x07u) << 18) |
+                          ((uint32_t)(b1 & 0x3Fu) << 12) |
+                          ((uint32_t)(b2 & 0x3Fu) << 6) |
+                          (uint32_t)(b3 & 0x3Fu);
+            if (cp >= 0x10000u && cp <= 0x10FFFFu) {
+                *pos += 4u;
+                return cp;
+            }
+        }
+    }
+    /* Fallback Windows-1252 / ISO-8859-1 */
+    (*pos)++;
+    if (b0 <= 0x9Fu) {
+        return WIN1252_80_9F[b0 - 0x80u];
+    }
+    return (uint32_t)b0;
+}
+
+typedef struct {
+    const char *nome;
+    uint32_t cp;
+} EntidadeHtml;
+
+static const EntidadeHtml ENTIDADES[] = {
+    {"nbsp", 0x00A0}, {"amp", '&'}, {"lt", '<'}, {"gt", '>'},
+    {"quot", '"'}, {"apos", '\''}, {"ordm", 0x00BA}, {"ordf", 0x00AA},
+    {"sect", 0x00A7}, {"deg", 0x00B0}, {"ndash", 0x2013}, {"mdash", 0x2014},
+    {"lsquo", 0x2018}, {"rsquo", 0x2019}, {"ldquo", 0x201C}, {"rdquo", 0x201D},
+    {"laquo", 0x00AB}, {"raquo", 0x00BB},
+    {"aacute", 0x00E1}, {"Aacute", 0x00C1}, {"agrave", 0x00E0}, {"Agrave", 0x00C0},
+    {"acirc",  0x00E2}, {"Acirc",  0x00C2}, {"atilde", 0x00E3}, {"Atilde", 0x00C3},
+    {"eacute", 0x00E9}, {"Eacute", 0x00C9}, {"ecirc",  0x00EA}, {"Ecirc",  0x00CA},
+    {"iacute", 0x00ED}, {"Iacute", 0x00CD},
+    {"oacute", 0x00F3}, {"Oacute", 0x00D3}, {"ocirc",  0x00F4}, {"Ocirc",  0x00D4},
+    {"otilde", 0x00F5}, {"Otilde", 0x00D5},
+    {"uacute", 0x00FA}, {"Uacute", 0x00DA}, {"uuml",   0x00FC}, {"Uuml",   0x00DC},
+    {"ccedil", 0x00E7}, {"Ccedil", 0x00C7}
+};
+
+static int decodificar_entidade(const unsigned char *buf, size_t tam, size_t *pos, uint32_t *out_cp) {
+    /* *pos aponta para '&' */
+    size_t ini = *pos + 1u;
+    size_t fim = ini;
+    while (fim < tam && fim - ini < 16u && buf[fim] != ';' && buf[fim] != '<' && buf[fim] != '&' && buf[fim] != ' ') {
+        ++fim;
+    }
+    if (fim >= tam || buf[fim] != ';' || fim == ini) {
+        return 0;
+    }
+    size_t len = fim - ini;
+    if (buf[ini] == '#') {
+        unsigned long val = 0ul;
+        if (len >= 2u && (buf[ini + 1u] == 'x' || buf[ini + 1u] == 'X')) {
+            for (size_t k = ini + 2u; k < fim; ++k) {
+                unsigned char ch = buf[k];
+                if (!isxdigit(ch)) return 0;
+                val = val * 16ul + (unsigned long)(isdigit(ch) ? ch - '0' : (tolower(ch) - 'a' + 10));
+            }
+        } else {
+            for (size_t k = ini + 1u; k < fim; ++k) {
+                unsigned char ch = buf[k];
+                if (!isdigit(ch)) return 0;
+                val = val * 10ul + (unsigned long)(ch - '0');
+            }
+        }
+        if (val > 0ul && val <= 0x10FFFFul) {
+            *out_cp = (uint32_t)val;
+            *pos = fim + 1u;
+            return 1;
+        }
+        return 0;
+    }
+
+    for (size_t e = 0u; e < sizeof(ENTIDADES) / sizeof(ENTIDADES[0]); ++e) {
+        if (strlen(ENTIDADES[e].nome) == len && memcmp(buf + ini, ENTIDADES[e].nome, len) == 0) {
+            *out_cp = ENTIDADES[e].cp;
+            *pos = fim + 1u;
+            return 1;
+        }
+    }
+    return 0;
+}
+
+static int tag_igual_ci(const char *tag, const char *alvo) {
+    while (*tag && *alvo) {
+        if (tolower((unsigned char)*tag) != tolower((unsigned char)*alvo)) return 0;
+        ++tag;
+        ++alvo;
+    }
+    return *tag == '\0' && *alvo == '\0';
+}
+
+static int tag_e_bloco(const char *tag) {
+    return tag_igual_ci(tag, "p") || tag_igual_ci(tag, "div") ||
+           tag_igual_ci(tag, "br") || tag_igual_ci(tag, "tr") ||
+           tag_igual_ci(tag, "li") || tag_igual_ci(tag, "h1") ||
+           tag_igual_ci(tag, "h2") || tag_igual_ci(tag, "h3") ||
+           tag_igual_ci(tag, "h4") || tag_igual_ci(tag, "h5") ||
+           tag_igual_ci(tag, "h6");
+}
+
+static int tag_e_ignorada(const char *tag) {
+    return tag_igual_ci(tag, "head") || tag_igual_ci(tag, "style") ||
+           tag_igual_ci(tag, "script") || tag_igual_ci(tag, "strike") ||
+           tag_igual_ci(tag, "del") || tag_igual_ci(tag, "s");
+}
+
+/* --- Maquina de estados constitucional --- */
+
+typedef struct {
+    Cf88Parte parte;
+    int em_corpo;
+    int encerrado;
+    char titulo_atual[16];
+    int tem_artigo_atual;
+    size_t idx_artigo_atual;
+} EstadoParser;
+
+void cf88_indice_init(Cf88IndiceOficial *idx) {
+    memset(idx, 0, sizeof(*idx));
+}
+
+void cf88_indice_liberar(Cf88IndiceOficial *idx) {
+    if (!idx) return;
+    free(idx->artigos);
+    memset(idx, 0, sizeof(*idx));
+}
+
+void cf88_artigo_formatar(const Cf88ArtigoIndice *art, char out[32]) {
+    if (art->sufixo != '\0') {
+        snprintf(out, 32u, "%u-%c", art->numero, art->sufixo);
+    } else {
+        snprintf(out, 32u, "%u", art->numero);
+    }
+}
+
+static int adicionar_artigo(Cf88IndiceOficial *idx, const Cf88ArtigoIndice *novo) {
+    if (idx->n_artigos == idx->cap_artigos) {
+        size_t cap = idx->cap_artigos == 0u ? 128u : idx->cap_artigos * 2u;
+        Cf88ArtigoIndice *arr = (Cf88ArtigoIndice *)realloc(idx->artigos, cap * sizeof(Cf88ArtigoIndice));
+        if (!arr) return -1;
+        idx->artigos = arr;
+        idx->cap_artigos = cap;
+    }
+    idx->artigos[idx->n_artigos++] = *novo;
+    if (novo->parte == CF88_PARTE_PERMANENTE) {
+        idx->total_permanente++;
+    } else {
+        idx->total_adct++;
+    }
+    if (!novo->vigente) {
+        idx->total_revogados++;
+    }
+    return 0;
+}
+
+static void copiar_resumo_utf8(char dest[160], const char *src) {
+    size_t max_bytes = 140u;
+    size_t len = strlen(src);
+    if (len <= max_bytes) {
+        memcpy(dest, src, len + 1u);
+    } else {
+        size_t corte = max_bytes;
+        /* Nao corta no meio de um caractere UTF-8 multibyte */
+        while (corte > 0u && (((unsigned char)src[corte] & 0xC0u) == 0x80u)) {
+            --corte;
+        }
+        memcpy(dest, src, corte);
+        dest[corte] = '\0';
+    }
+    /* Remove tabs para nao quebrar TSV */
+    for (char *p = dest; *p; ++p) {
+        if (*p == '\t' || *p == '\r' || *p == '\n') *p = ' ';
+    }
+}
+
+static int comeca_com_ci_ascii(const char *s, const char *pref) {
+    while (*pref) {
+        if (tolower((unsigned char)*s) != tolower((unsigned char)*pref)) return 0;
+        ++s;
+        ++pref;
+    }
+    return 1;
+}
+
+static unsigned int extrair_maior_ec_no_bloco(const char *s) {
+    unsigned int maior = 0u;
+    const char *p = s;
+    while (*p) {
+        if (comeca_com_ci_ascii(p, "Emenda Constitucional")) {
+            const char *q = p + strlen("Emenda Constitucional");
+            /* Pula " de Revisao", " nº ", etc., procurando numero dentro de 30 bytes */
+            int revisao = 0;
+            if (comeca_com_ci_ascii(q, " de Revis")) {
+                revisao = 1;
+            }
+            size_t passos = 0u;
+            while (*q && passos < 32u && !isdigit((unsigned char)*q)) {
+                ++q;
+                ++passos;
+            }
+            if (!revisao && isdigit((unsigned char)*q)) {
+                unsigned int num = 0u;
+                while (isdigit((unsigned char)*q) && num < 10000u) {
+                    num = num * 10u + (unsigned int)(*q - '0');
+                    ++q;
+                }
+                /* Filtra anos como 1998/2026: ECs brasileiras estao abaixo de 1000 */
+                if (num > 0u && num < 1000u && num > maior) {
+                    maior = num;
+                }
+            }
+            p = q;
+            continue;
+        }
+        ++p;
+    }
+    return maior;
+}
+
+static int parse_titulo_linha(const char *s, char out_titulo[16]) {
+    /* Casa "TÍTULO I" .. "TÍTULO IX" (UTF-8: T\xC3\x8DTULO) */
+    const char *p = NULL;
+    if (strncmp(s, "T\xC3\x8DTULO ", 8u) == 0) {
+        p = s + 8;
+    } else if (strncmp(s, "TITULO ", 7u) == 0) {
+        p = s + 7;
+    } else {
+        return 0;
+    }
+    while (*p == ' ') ++p;
+    size_t n = 0u;
+    while (p[n] && (p[n] == 'I' || p[n] == 'V' || p[n] == 'X') && n < 8u) {
+        ++n;
+    }
+    if (n == 0u || (p[n] != '\0' && p[n] != ' ' && p[n] != '-')) {
+        return 0;
+    }
+    memcpy(out_titulo, p, n);
+    out_titulo[n] = '\0';
+    return 1;
+}
+
+static int e_cabecalho_adct(const char *s) {
+    size_t len = strlen(s);
+    if (len < 30u || len > 70u) return 0;
+    return strncmp(s, "ATO DAS DISPOSI", 15u) == 0;
+}
+
+static int parse_inicio_artigo(const char *s, unsigned int *out_num, char *out_suf, const char **out_resto) {
+    /* Casa exatamente inicio de bloco: "Art. <num>[-<A>][º|°|.] <resto>" */
+    if (strncmp(s, "Art.", 4u) != 0) {
+        return 0;
+    }
+    const char *p = s + 4;
+    while (*p == ' ') ++p;
+    if (!isdigit((unsigned char)*p)) {
+        return 0;
+    }
+    unsigned int num = 0u;
+    while (isdigit((unsigned char)*p) && num < 10000u) {
+        num = num * 10u + (unsigned int)(*p - '0');
+        ++p;
+    }
+    if (num == 0u || num > 500u) {
+        return 0;
+    }
+
+    char suf = '\0';
+    if (*p == '-' && isupper((unsigned char)p[1])) {
+        suf = p[1];
+        p += 2;
+    }
+
+    /* Consome ordinal º (\xC2\xBA), ° (\xC2\xB0) e/ou ponto '.' */
+    if ((unsigned char)p[0] == 0xC2u && ((unsigned char)p[1] == 0xBAu || (unsigned char)p[1] == 0xB0u)) {
+        p += 2;
+    }
+    if (*p == '.') {
+        ++p;
+    }
+    if ((unsigned char)p[0] == 0xC2u && ((unsigned char)p[1] == 0xBAu || (unsigned char)p[1] == 0xB0u)) {
+        p += 2;
+    }
+    if (*p != ' ' && *p != '\0') {
+        return 0;
+    }
+    while (*p == ' ') ++p;
+
+    *out_num = num;
+    *out_suf = suf;
+    *out_resto = p;
+    return 1;
+}
+
+static int e_paragrafo_inicio(const char *s) {
+    /* § (\xC2\xA7) ou "Parágrafo único" */
+    if ((unsigned char)s[0] == 0xC2u && (unsigned char)s[1] == 0xA7u) {
+        return 1;
+    }
+    if (strncmp(s, "Par\xC3\xA1grafo \xC3\xBAnico", 17u) == 0 ||
+        strncmp(s, "Paragrafo unico", 15u) == 0) {
+        return 1;
+    }
+    return 0;
+}
+
+static int e_inciso_inicio(const char *s) {
+    size_t i = 0u;
+    while (s[i] && (s[i] == 'I' || s[i] == 'V' || s[i] == 'X' || s[i] == 'L' || s[i] == 'C')) {
+        ++i;
+    }
+    if (i == 0u || i > 8u) return 0;
+    while (s[i] == ' ') ++i;
+    if (s[i] == '-') return 1;
+    /* en-dash \xE2\x80\x93 ou em-dash \xE2\x80\x94 */
+    if ((unsigned char)s[i] == 0xE2u && (unsigned char)s[i + 1u] == 0x80u &&
+        ((unsigned char)s[i + 2u] == 0x93u || (unsigned char)s[i + 2u] == 0x94u)) {
+        return 1;
+    }
+    return 0;
+}
+
+static int e_alinea_inicio(const char *s) {
+    return islower((unsigned char)s[0]) && s[1] == ')' && (s[2] == ' ' || s[2] == '\0');
+}
+
+static int texto_e_revogado(const char *resto) {
+    return comeca_com_ci_ascii(resto, "(Revogad") ||
+           comeca_com_ci_ascii(resto, "(Suprimid") ||
+           comeca_com_ci_ascii(resto, "(Vetad");
+}
+
+static int processar_bloco(EstadoParser *est, Cf88IndiceOficial *idx, const char *bloco, FILE *out_texto) {
+    if (out_texto) {
+        fprintf(out_texto, "%s\n", bloco);
+    }
+    if (est->encerrado) {
+        return 0;
+    }
+
+    unsigned int ec_bloco = extrair_maior_ec_no_bloco(bloco);
+    if (ec_bloco > idx->ec_max) {
+        idx->ec_max = ec_bloco;
+    }
+
+    /* Transicao para o ADCT (somente apos entrar na parte permanente) */
+    if (est->em_corpo && est->parte == CF88_PARTE_PERMANENTE && e_cabecalho_adct(bloco)) {
+        est->parte = CF88_PARTE_ADCT;
+        snprintf(est->titulo_atual, sizeof(est->titulo_atual), "ADCT");
+        est->tem_artigo_atual = 0;
+        return 0;
+    }
+
+    /* Encerramento apos o ultimo artigo do ADCT (promulgacao e assinaturas) */
+    if (est->parte == CF88_PARTE_ADCT && est->tem_artigo_atual &&
+        (strncmp(bloco, "Bras\xC3\xADlia, 5 de outubro de 1988", 31u) == 0 ||
+         strncmp(bloco, "Ulysses Guimar", 14u) == 0)) {
+        est->encerrado = 1;
+        return 0;
+    }
+
+    char tit[16];
+    if (est->parte == CF88_PARTE_PERMANENTE && parse_titulo_linha(bloco, tit)) {
+        est->em_corpo = 1;
+        snprintf(est->titulo_atual, sizeof(est->titulo_atual), "%s", tit);
+        return 0;
+    }
+
+    unsigned int num = 0u;
+    char suf = '\0';
+    const char *resto = NULL;
+    if (parse_inicio_artigo(bloco, &num, &suf, &resto)) {
+        /* Ignora eventuais referencias no preambulo antes do Art. 1 */
+        if (!est->em_corpo && num != 1u) {
+            return 0;
+        }
+        est->em_corpo = 1;
+        if (est->titulo_atual[0] == '\0') {
+            snprintf(est->titulo_atual, sizeof(est->titulo_atual),
+                     est->parte == CF88_PARTE_ADCT ? "ADCT" : "I");
+        }
+
+        Cf88ArtigoIndice art;
+        memset(&art, 0, sizeof(art));
+        art.parte = est->parte;
+        art.numero = num;
+        art.sufixo = suf;
+        snprintf(art.titulo, sizeof(art.titulo), "%s", est->titulo_atual);
+        art.vigente = texto_e_revogado(resto) ? 0 : 1;
+        art.ec_ref = ec_bloco;
+        copiar_resumo_utf8(art.resumo, resto);
+
+        if (adicionar_artigo(idx, &art) != 0) {
+            return -1;
+        }
+        est->tem_artigo_atual = 1;
+        est->idx_artigo_atual = idx->n_artigos - 1u;
+        return 0;
+    }
+
+    if (est->tem_artigo_atual) {
+        Cf88ArtigoIndice *atual = &idx->artigos[est->idx_artigo_atual];
+        if (ec_bloco > atual->ec_ref) {
+            atual->ec_ref = ec_bloco;
+        }
+        if (e_paragrafo_inicio(bloco)) {
+            atual->paragrafos++;
+        } else if (e_inciso_inicio(bloco)) {
+            atual->incisos++;
+        } else if (e_alinea_inicio(bloco)) {
+            atual->alineas++;
+        }
+    }
+
+    return 0;
+}
+
+int cf88_extrair_html_buffer(
+    const unsigned char *html,
+    size_t tamanho,
+    Cf88IndiceOficial *idx,
+    FILE *out_texto
+) {
+    StrBuf bloco = {0};
+    EstadoParser est;
+    memset(&est, 0, sizeof(est));
+    est.parte = CF88_PARTE_PERMANENTE;
+
+    int nivel_ignorado = 0;
+    size_t i = 0u;
+
+    while (i < tamanho) {
+        if (html[i] == '<') {
+            /* Comentario HTML <!-- ... --> */
+            if (i + 3u < tamanho && html[i + 1u] == '!' && html[i + 2u] == '-' && html[i + 3u] == '-') {
+                i += 4u;
+                while (i + 2u < tamanho && !(html[i] == '-' && html[i + 1u] == '-' && html[i + 2u] == '>')) {
+                    ++i;
+                }
+                i = (i + 2u < tamanho) ? (i + 3u) : tamanho;
+                continue;
+            }
+
+            size_t j = i + 1u;
+            int fechamento = 0;
+            if (j < tamanho && html[j] == '/') {
+                fechamento = 1;
+                ++j;
+            }
+            char nome_tag[32];
+            size_t nt = 0u;
+            while (j < tamanho && (isalnum(html[j]) || html[j] == '!')) {
+                if (nt + 1u < sizeof(nome_tag)) {
+                    nome_tag[nt++] = (char)html[j];
+                }
+                ++j;
+            }
+            nome_tag[nt] = '\0';
+
+            /* Avanca ate '>' respeitando aspas em atributos */
+            int em_aspas = 0;
+            char qch = 0;
+            int auto_fechada = 0;
+            while (j < tamanho) {
+                if (em_aspas) {
+                    if (html[j] == (unsigned char)qch) em_aspas = 0;
+                } else {
+                    if (html[j] == '"' || html[j] == '\'') {
+                        em_aspas = 1;
+                        qch = (char)html[j];
+                    } else if (html[j] == '>') {
+                        if (j > i + 1u && html[j - 1u] == '/') {
+                            auto_fechada = 1;
+                        }
+                        ++j;
+                        break;
+                    }
+                }
+                ++j;
+            }
+            i = j;
+
+            if (tag_e_ignorada(nome_tag)) {
+                if (!fechamento && !auto_fechada) {
+                    ++nivel_ignorado;
+                } else if (fechamento && nivel_ignorado > 0) {
+                    --nivel_ignorado;
+                }
+                continue;
+            }
+
+            if (nivel_ignorado == 0 && tag_e_bloco(nome_tag)) {
+                sb_trim_fim(&bloco);
+                if (bloco.len > 0u) {
+                    if (processar_bloco(&est, idx, bloco.dados, out_texto) != 0) {
+                        free(bloco.dados);
+                        return -1;
+                    }
+                    bloco.len = 0u;
+                    bloco.dados[0] = '\0';
+                }
+            }
+            continue;
+        }
+
+        if (nivel_ignorado > 0) {
+            ++i;
+            continue;
+        }
+
+        if (html[i] == '&') {
+            uint32_t cp = 0u;
+            if (decodificar_entidade(html, tamanho, &i, &cp)) {
+                if (sb_push_utf8(&bloco, cp) != 0) {
+                    free(bloco.dados);
+                    return -1;
+                }
+                continue;
+            }
+        }
+
+        uint32_t cp = decodificar_proximo_cp(html, tamanho, &i);
+        if (sb_push_utf8(&bloco, cp) != 0) {
+            free(bloco.dados);
+            return -1;
+        }
+    }
+
+    sb_trim_fim(&bloco);
+    if (bloco.len > 0u) {
+        if (processar_bloco(&est, idx, bloco.dados, out_texto) != 0) {
+            free(bloco.dados);
+            return -1;
+        }
+    }
+
+    free(bloco.dados);
+    return 0;
+}
+
+int cf88_indice_escrever_tsv(
+    const Cf88IndiceOficial *idx,
+    const char *caminho_fonte,
+    const char *sha256_fonte,
+    FILE *out
+) {
+    if (!idx || !out) return -1;
+    fprintf(out, "# Indice estruturado oficial da CF/88 (gerado por cf88_extrair em C11)\n");
+    fprintf(out, "# fonte=%s sha256=%s ec_max=%u permanente=%zu adct=%zu revogados=%zu\n",
+            caminho_fonte ? caminho_fonte : "desconhecida",
+            sha256_fonte ? sha256_fonte : "desconhecido",
+            idx->ec_max, idx->total_permanente, idx->total_adct, idx->total_revogados);
+    fprintf(out, "parte\tartigo\ttitulo\tvigente\tparagrafos\tincisos\talineas\tec_ref\tresumo\n");
+
+    for (size_t i = 0u; i < idx->n_artigos; ++i) {
+        const Cf88ArtigoIndice *a = &idx->artigos[i];
+        char cod[32];
+        cf88_artigo_formatar(a, cod);
+        char ec_str[16];
+        if (a->ec_ref > 0u) {
+            snprintf(ec_str, sizeof(ec_str), "EC-%u", a->ec_ref);
+        } else {
+            snprintf(ec_str, sizeof(ec_str), "original");
+        }
+        fprintf(out, "%s\t%s\t%s\t%d\t%u\t%u\t%u\t%s\t%s\n",
+                a->parte == CF88_PARTE_PERMANENTE ? "permanente" : "adct",
+                cod,
+                a->titulo,
+                a->vigente,
+                a->paragrafos,
+                a->incisos,
+                a->alineas,
+                ec_str,
+                a->resumo);
+    }
+    return ferror(out) ? -1 : 0;
+}

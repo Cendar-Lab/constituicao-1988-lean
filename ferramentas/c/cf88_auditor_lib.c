@@ -32,18 +32,14 @@ static const char *KEYWORDS_DECLARACAO[] = {
 static char *duplicar_str(const char *s) {
     size_t n = strlen(s);
     char *copia = (char *)malloc(n + 1u);
-    if (!copia) {
-        return NULL;
-    }
+    if (!copia) return NULL;
     memcpy(copia, s, n + 1u);
     return copia;
 }
 
 static char *duplicar_faixa(const char *s, size_t n) {
     char *copia = (char *)malloc(n + 1u);
-    if (!copia) {
-        return NULL;
-    }
+    if (!copia) return NULL;
     memcpy(copia, s, n);
     copia[n] = '\0';
     return copia;
@@ -52,9 +48,7 @@ static char *duplicar_faixa(const char *s, size_t n) {
 static int termina_com(const char *s, const char *sufixo) {
     size_t ns = strlen(s);
     size_t nf = strlen(sufixo);
-    if (ns < nf) {
-        return 0;
-    }
+    if (ns < nf) return 0;
     return strcmp(s + (ns - nf), sufixo) == 0;
 }
 
@@ -67,9 +61,7 @@ void cf88_relatorio_init(Cf88Relatorio *rel) {
 }
 
 void cf88_relatorio_liberar(Cf88Relatorio *rel) {
-    if (!rel) {
-        return;
-    }
+    if (!rel) return;
     for (size_t i = 0u; i < rel->n_tags; ++i) {
         free(rel->tags[i].caminho);
         free(rel->tags[i].id);
@@ -85,6 +77,13 @@ void cf88_relatorio_liberar(Cf88Relatorio *rel) {
         free(rel->ocorrencias[i].mensagem);
     }
     free(rel->ocorrencias);
+
+    for (size_t i = 0u; i < rel->n_fontes_manifesto; ++i) {
+        free(rel->fontes_manifesto[i]);
+    }
+    free(rel->fontes_manifesto);
+
+    free(rel->indice);
     memset(rel, 0, sizeof(*rel));
 }
 
@@ -117,9 +116,7 @@ static int registrar_ocorrencia(
     if (rel->n_ocorrencias == rel->cap_ocorrencias) {
         size_t nova_cap = rel->cap_ocorrencias == 0u ? 16u : rel->cap_ocorrencias * 2u;
         Cf88Ocorrencia *novo = (Cf88Ocorrencia *)realloc(rel->ocorrencias, nova_cap * sizeof(Cf88Ocorrencia));
-        if (!novo) {
-            return -1;
-        }
+        if (!novo) return -1;
         rel->ocorrencias = novo;
         rel->cap_ocorrencias = nova_cap;
     }
@@ -158,9 +155,7 @@ static int registrar_tag(
     if (rel->n_tags == rel->cap_tags) {
         size_t nova_cap = rel->cap_tags == 0u ? 16u : rel->cap_tags * 2u;
         Cf88Tag *novo = (Cf88Tag *)realloc(rel->tags, nova_cap * sizeof(Cf88Tag));
-        if (!novo) {
-            return -1;
-        }
+        if (!novo) return -1;
         rel->tags = novo;
         rel->cap_tags = nova_cap;
     }
@@ -183,6 +178,235 @@ static int registrar_tag(
     }
     rel->n_tags++;
     return 0;
+}
+
+int cf88_carregar_manifesto(Cf88Relatorio *rel, const char *caminho_manifesto) {
+    FILE *f = fopen(caminho_manifesto, "rb");
+    if (!f) return -1;
+
+    char linha[4096];
+    size_t cap = 0u;
+    while (fgets(linha, sizeof(linha), f) != NULL) {
+        size_t len = strlen(linha);
+        while (len > 0u && (linha[len - 1u] == '\n' || linha[len - 1u] == '\r')) {
+            linha[--len] = '\0';
+        }
+        if (len == 0u || linha[0] == '#') continue;
+        if (len < 67u || linha[64] != ' ' || linha[65] != ' ') continue;
+
+        const char *caminho = linha + 66;
+        if (rel->n_fontes_manifesto == cap) {
+            size_t nova = cap == 0u ? 8u : cap * 2u;
+            char **arr = (char **)realloc(rel->fontes_manifesto, nova * sizeof(char *));
+            if (!arr) {
+                fclose(f);
+                return -1;
+            }
+            rel->fontes_manifesto = arr;
+            cap = nova;
+        }
+        char *dup = duplicar_str(caminho);
+        if (!dup) {
+            fclose(f);
+            return -1;
+        }
+        rel->fontes_manifesto[rel->n_fontes_manifesto++] = dup;
+    }
+
+    fclose(f);
+    rel->manifesto_carregado = 1;
+    return 0;
+}
+
+int cf88_carregar_indice_tsv(Cf88Relatorio *rel, const char *caminho_tsv) {
+    FILE *f = fopen(caminho_tsv, "rb");
+    if (!f) return -1;
+
+    char linha[4096];
+    size_t cap = 0u;
+    int cabecalho_visto = 0;
+
+    while (fgets(linha, sizeof(linha), f) != NULL) {
+        size_t len = strlen(linha);
+        while (len > 0u && (linha[len - 1u] == '\n' || linha[len - 1u] == '\r')) {
+            linha[--len] = '\0';
+        }
+        if (len == 0u || linha[0] == '#') continue;
+        if (!cabecalho_visto && strncmp(linha, "parte\t", 6u) == 0) {
+            cabecalho_visto = 1;
+            continue;
+        }
+
+        /* Colunas: parte \t artigo \t titulo \t vigente \t ... */
+        char *t1 = strchr(linha, '\t');
+        if (!t1) continue;
+        char *t2 = strchr(t1 + 1, '\t');
+        if (!t2) continue;
+        char *t3 = strchr(t2 + 1, '\t');
+        if (!t3) continue;
+        char *t4 = strchr(t3 + 1, '\t');
+
+        size_t l_parte = (size_t)(t1 - linha);
+        size_t l_art = (size_t)(t2 - (t1 + 1));
+        size_t l_vig = t4 ? (size_t)(t4 - (t3 + 1)) : strlen(t3 + 1);
+        if (l_parte == 0u || l_parte >= 16u || l_art == 0u || l_art >= 32u || l_vig == 0u) {
+            continue;
+        }
+
+        if (rel->n_indice == cap) {
+            size_t nova = cap == 0u ? 128u : cap * 2u;
+            Cf88ArtigoCobertura *arr = (Cf88ArtigoCobertura *)realloc(rel->indice, nova * sizeof(Cf88ArtigoCobertura));
+            if (!arr) {
+                fclose(f);
+                return -1;
+            }
+            rel->indice = arr;
+            cap = nova;
+        }
+
+        Cf88ArtigoCobertura *it = &rel->indice[rel->n_indice++];
+        memset(it, 0, sizeof(*it));
+        memcpy(it->parte, linha, l_parte);
+        it->parte[l_parte] = '\0';
+        memcpy(it->artigo, t1 + 1, l_art);
+        it->artigo[l_art] = '\0';
+        it->vigente = (t3[1] == '1') ? 1 : 0;
+
+        if (strcmp(it->parte, "permanente") == 0) {
+            rel->total_perm_indice++;
+        } else if (strcmp(it->parte, "adct") == 0) {
+            rel->total_adct_indice++;
+        }
+    }
+
+    fclose(f);
+    rel->indice_carregado = 1;
+    return 0;
+}
+
+static int fonte_esta_no_manifesto(const Cf88Relatorio *rel, const char *fonte) {
+    for (size_t i = 0u; i < rel->n_fontes_manifesto; ++i) {
+        const char *m = rel->fontes_manifesto[i];
+        if (strcmp(m, fonte) == 0) return 1;
+        const char *barra = strrchr(m, '/');
+        if (barra && strcmp(barra + 1, fonte) == 0) return 1;
+    }
+    return 0;
+}
+
+static Cf88ArtigoCobertura *buscar_artigo_indice(Cf88Relatorio *rel, const char *parte, const char *cod) {
+    for (size_t i = 0u; i < rel->n_indice; ++i) {
+        if (strcmp(rel->indice[i].parte, parte) == 0 &&
+            strcmp(rel->indice[i].artigo, cod) == 0) {
+            return &rel->indice[i];
+        }
+    }
+    return NULL;
+}
+
+static void marcar_cobertura_artigo(Cf88ArtigoCobertura *art, Cf88Status st, int parcial) {
+    if ((int)st > (int)art->melhor_status) {
+        art->melhor_status = st;
+        art->parcial = parcial;
+    } else if (st == art->melhor_status && !parcial) {
+        art->parcial = 0;
+    }
+}
+
+static void validar_e_marcar_art_spec(Cf88Relatorio *rel, const Cf88Tag *tag) {
+    const char *spec = tag->art;
+    if (strcmp(spec, "nucleo") == 0) {
+        return;
+    }
+
+    const char *parte = "permanente";
+    const char *resto = NULL;
+    int e_faixa = 0;
+
+    if (comeca_com(spec, "arts-")) {
+        parte = "permanente";
+        resto = spec + 5;
+        e_faixa = 1;
+    } else if (comeca_com(spec, "art-")) {
+        parte = "permanente";
+        resto = spec + 4;
+    } else if (comeca_com(spec, "adcts-")) {
+        parte = "adct";
+        resto = spec + 6;
+        e_faixa = 1;
+    } else if (comeca_com(spec, "adct-")) {
+        parte = "adct";
+        resto = spec + 5;
+    } else {
+        char msg[256];
+        snprintf(msg, sizeof(msg),
+                 "Especificacao 'art=%s' fora do padrao (use nucleo, art-<N>, art-<N>-p<P>, arts-<A>-<B>, adct-<N>).",
+                 spec);
+        registrar_ocorrencia(rel, tag->caminho, tag->linha, "TAG_CF88_ART_INVALIDO", msg, 0);
+        return;
+    }
+
+    if (e_faixa) {
+        unsigned int a = 0u, b = 0u;
+        char extra = '\0';
+        if (sscanf(resto, "%u-%u%c", &a, &b, &extra) != 2 || a == 0u || b < a || b > 500u) {
+            char msg[256];
+            snprintf(msg, sizeof(msg), "Faixa invalida em 'art=%s'.", spec);
+            registrar_ocorrencia(rel, tag->caminho, tag->linha, "TAG_CF88_ART_INVALIDO", msg, 0);
+            return;
+        }
+        for (unsigned int k = a; k <= b; ++k) {
+            char cod[32];
+            snprintf(cod, sizeof(cod), "%u", k);
+            Cf88ArtigoCobertura *item = buscar_artigo_indice(rel, parte, cod);
+            if (!item) {
+                char msg[256];
+                snprintf(msg, sizeof(msg), "Artigo '%s:%s' (de '%s') nao existe no indice oficial.",
+                         parte, cod, spec);
+                registrar_ocorrencia(rel, tag->caminho, tag->linha, "ARTIGO_INEXISTENTE_NO_INDICE", msg, 0);
+                return;
+            }
+            marcar_cobertura_artigo(item, tag->status, 0);
+        }
+        return;
+    }
+
+    /* Artigo unico: <N>, <N>-<A>, <N>-p<P>, <N>-<A>-p<P>, etc. */
+    unsigned int num = 0u;
+    const char *p = resto;
+    if (!isdigit((unsigned char)*p)) {
+        registrar_ocorrencia(rel, tag->caminho, tag->linha, "TAG_CF88_ART_INVALIDO",
+                             "Numero de artigo invalido na tag @cf88.", 0);
+        return;
+    }
+    while (isdigit((unsigned char)*p) && num < 10000u) {
+        num = num * 10u + (unsigned int)(*p - '0');
+        ++p;
+    }
+
+    char suf = '\0';
+    if (p[0] == '-' && isupper((unsigned char)p[1]) && (p[2] == '\0' || p[2] == '-')) {
+        suf = p[1];
+        p += 2;
+    }
+    int parcial = (*p != '\0') ? 1 : 0;
+
+    char cod[32];
+    if (suf != '\0') {
+        snprintf(cod, sizeof(cod), "%u-%c", num, suf);
+    } else {
+        snprintf(cod, sizeof(cod), "%u", num);
+    }
+
+    Cf88ArtigoCobertura *item = buscar_artigo_indice(rel, parte, cod);
+    if (!item) {
+        char msg[256];
+        snprintf(msg, sizeof(msg), "Artigo '%s:%s' (de '%s') nao existe no indice oficial.",
+                 parte, cod, spec);
+        registrar_ocorrencia(rel, tag->caminho, tag->linha, "ARTIGO_INEXISTENTE_NO_INDICE", msg, 0);
+        return;
+    }
+    marcar_cobertura_artigo(item, tag->status, parcial);
 }
 
 static int processar_linha_tag(
@@ -213,9 +437,7 @@ static int processar_linha_tag(
         while (pos < tamanho && (texto[pos] == ' ' || texto[pos] == '\t' || texto[pos] == '\r')) {
             ++pos;
         }
-        if (pos >= tamanho) {
-            break;
-        }
+        if (pos >= tamanho) break;
         size_t ini = pos;
         while (pos < tamanho && texto[pos] != ' ' && texto[pos] != '\t' && texto[pos] != '\r') {
             ++pos;
@@ -272,11 +494,7 @@ static int processar_linha_tag(
     }
 
     if (registrar_tag(rel, caminho, linha, id, art, st, ec, fonte) != 0) {
-        free(id);
-        free(art);
-        free(status_str);
-        free(ec);
-        free(fonte);
+        free(id); free(art); free(status_str); free(ec); free(fonte);
         return -1;
     }
 
@@ -345,7 +563,6 @@ int cf88_auditar_buffer_lean(
             continue;
         }
 
-        /* Comentário de bloco /- ... -/ */
         if (c == '/' && i + 1u < tamanho && conteudo[i + 1u] == '-') {
             profundidade_bloco = 1;
             i += 2u;
@@ -353,7 +570,6 @@ int cf88_auditar_buffer_lean(
             continue;
         }
 
-        /* Comentário de linha -- ... */
         if (c == '-' && i + 1u < tamanho && conteudo[i + 1u] == '-') {
             size_t ini_com = i + 2u;
             size_t fim_com = ini_com;
@@ -370,20 +586,15 @@ int cf88_auditar_buffer_lean(
             continue;
         }
 
-        /* Literal de string "..." */
         if (c == '"') {
             ++i;
             while (i < tamanho) {
                 if (conteudo[i] == '\\' && i + 1u < tamanho) {
-                    if (conteudo[i + 1u] == '\n') {
-                        ++linha;
-                    }
+                    if (conteudo[i + 1u] == '\n') ++linha;
                     i += 2u;
                     continue;
                 }
-                if (conteudo[i] == '\n') {
-                    ++linha;
-                }
+                if (conteudo[i] == '\n') ++linha;
                 if (conteudo[i] == '"') {
                     ++i;
                     break;
@@ -394,14 +605,11 @@ int cf88_auditar_buffer_lean(
             continue;
         }
 
-        /* Literal de caractere 'a' ou '\n' (somente quando não sucede identificador) */
         if (c == '\'' && !prev_foi_ident) {
             size_t j = i + 1u;
             if (j < tamanho && conteudo[j] == '\\') {
                 j += 2u;
-                while (j < tamanho && conteudo[j] != '\'' && conteudo[j] != '\n') {
-                    ++j;
-                }
+                while (j < tamanho && conteudo[j] != '\'' && conteudo[j] != '\n') ++j;
             } else if (j < tamanho && conteudo[j] != '\n') {
                 ++j;
             }
@@ -412,7 +620,6 @@ int cf88_auditar_buffer_lean(
             }
         }
 
-        /* Identificador ou palavra-chave */
         if (e_char_ident_inicio(c)) {
             size_t ini = i;
             ++i;
@@ -465,29 +672,15 @@ int cf88_auditar_buffer_lean(
 
 static int carregar_arquivo(const char *caminho, char **out_buf, size_t *out_tam) {
     FILE *f = fopen(caminho, "rb");
-    if (!f) {
-        return -1;
-    }
-    if (fseek(f, 0, SEEK_END) != 0) {
-        fclose(f);
-        return -1;
-    }
+    if (!f) return -1;
+    if (fseek(f, 0, SEEK_END) != 0) { fclose(f); return -1; }
     long pos = ftell(f);
-    if (pos < 0) {
-        fclose(f);
-        return -1;
-    }
-    if (fseek(f, 0, SEEK_SET) != 0) {
-        fclose(f);
-        return -1;
-    }
+    if (pos < 0) { fclose(f); return -1; }
+    if (fseek(f, 0, SEEK_SET) != 0) { fclose(f); return -1; }
 
     size_t tam = (size_t)pos;
     char *buf = (char *)malloc(tam + 1u);
-    if (!buf) {
-        fclose(f);
-        return -1;
-    }
+    if (!buf) { fclose(f); return -1; }
     if (tam > 0u && fread(buf, 1u, tam, f) != tam) {
         free(buf);
         fclose(f);
@@ -521,9 +714,7 @@ static int juntar_caminho(char *dest, size_t cap, const char *a, const char *b) 
         memcpy(dest, a, la + 1u);
         return 0;
     }
-    if (la + 1u + lb + 1u > cap) {
-        return -1;
-    }
+    if (la + 1u + lb + 1u > cap) return -1;
     memcpy(dest, a, la);
     dest[la] = '/';
     memcpy(dest + la + 1u, b, lb + 1u);
@@ -532,27 +723,20 @@ static int juntar_caminho(char *dest, size_t cap, const char *a, const char *b) 
 
 static int varrer_recursivo(Cf88Relatorio *rel, const char *raiz, const char *sub) {
     char caminho_dir[4096];
-    if (juntar_caminho(caminho_dir, sizeof(caminho_dir), raiz, sub) != 0) {
-        return -1;
-    }
+    if (juntar_caminho(caminho_dir, sizeof(caminho_dir), raiz, sub) != 0) return -1;
 
     DIR *dir = opendir(caminho_dir);
-    if (!dir) {
-        return -1;
-    }
+    if (!dir) return -1;
 
     struct dirent *ent;
     while ((ent = readdir(dir)) != NULL) {
-        if (strcmp(ent->d_name, ".") == 0 || strcmp(ent->d_name, "..") == 0) {
-            continue;
-        }
+        if (strcmp(ent->d_name, ".") == 0 || strcmp(ent->d_name, "..") == 0) continue;
 
         char rel_item[4096];
         if (juntar_caminho(rel_item, sizeof(rel_item), sub, ent->d_name) != 0) {
             closedir(dir);
             return -1;
         }
-
         char full_item[4096];
         if (juntar_caminho(full_item, sizeof(full_item), raiz, rel_item) != 0) {
             closedir(dir);
@@ -560,14 +744,10 @@ static int varrer_recursivo(Cf88Relatorio *rel, const char *raiz, const char *su
         }
 
         struct stat st;
-        if (lstat(full_item, &st) != 0) {
-            continue;
-        }
+        if (lstat(full_item, &st) != 0) continue;
 
         if (S_ISDIR(st.st_mode)) {
-            if (ignorar_diretorio(ent->d_name, rel_item)) {
-                continue;
-            }
+            if (ignorar_diretorio(ent->d_name, rel_item)) continue;
             if (varrer_recursivo(rel, raiz, rel_item) != 0) {
                 closedir(dir);
                 return -1;
@@ -575,9 +755,7 @@ static int varrer_recursivo(Cf88Relatorio *rel, const char *raiz, const char *su
             continue;
         }
 
-        if (!S_ISREG(st.st_mode)) {
-            continue;
-        }
+        if (!S_ISREG(st.st_mode)) continue;
 
         if (termina_com(ent->d_name, ".py") ||
             strcmp(ent->d_name, "requirements.txt") == 0 ||
@@ -618,17 +796,33 @@ static int varrer_recursivo(Cf88Relatorio *rel, const char *raiz, const char *su
     return 0;
 }
 
-void cf88_verificar_ids_duplicados(Cf88Relatorio *rel) {
+void cf88_verificar_consistencia_global(Cf88Relatorio *rel) {
     for (size_t i = 0u; i < rel->n_tags; ++i) {
+        const Cf88Tag *ti = &rel->tags[i];
         for (size_t j = i + 1u; j < rel->n_tags; ++j) {
-            if (strcmp(rel->tags[i].id, rel->tags[j].id) == 0) {
+            if (strcmp(ti->id, rel->tags[j].id) == 0) {
                 char msg[256];
                 snprintf(msg, sizeof(msg),
                          "ID '%s' duplicado (ja declarado em %s:%zu).",
-                         rel->tags[j].id, rel->tags[i].caminho, rel->tags[i].linha);
+                         rel->tags[j].id, ti->caminho, ti->linha);
                 registrar_ocorrencia(rel, rel->tags[j].caminho, rel->tags[j].linha,
                                      "TAG_CF88_ID_DUPLICADO", msg, 0);
             }
+        }
+
+        if (rel->manifesto_carregado && ti->status != CF88_STATUS_ESBOCO) {
+            if (!fonte_esta_no_manifesto(rel, ti->fonte)) {
+                char msg[256];
+                snprintf(msg, sizeof(msg),
+                         "Fonte '%s' nao consta em MANIFESTO.sha256.",
+                         ti->fonte);
+                registrar_ocorrencia(rel, ti->caminho, ti->linha,
+                                     "FONTE_NAO_NO_MANIFESTO", msg, 0);
+            }
+        }
+
+        if (rel->indice_carregado) {
+            validar_e_marcar_art_spec(rel, ti);
         }
     }
 }
@@ -650,10 +844,8 @@ void cf88_ordenar_tags(Cf88Relatorio *rel) {
 }
 
 int cf88_auditar_diretorio(Cf88Relatorio *rel, const char *raiz) {
-    if (varrer_recursivo(rel, raiz, "") != 0) {
-        return -1;
-    }
-    cf88_verificar_ids_duplicados(rel);
+    if (varrer_recursivo(rel, raiz, "") != 0) return -1;
+    cf88_verificar_consistencia_global(rel);
     cf88_ordenar_tags(rel);
     return 0;
 }

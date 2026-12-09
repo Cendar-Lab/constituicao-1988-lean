@@ -1,12 +1,14 @@
--- @cf88: id=nucleo-deontica art=nucleo status=esboco ec=original fonte=pendente-captura-oficial
+-- @cf88: id=nucleo-deontica art=nucleo status=formalizado ec=EC-142 fonte=camara-cf88-atualizada-2026-12-09-ec142.html
 import Constituicao1988.Nucleo.Estrutura
 
 /-!
 # Núcleo Deôntico e Institucional
 
-Modela os sujeitos federativos, os Poderes da União, as modalidades normativas
-e o registro explícito de hipóteses interpretativas (para conceitos jurídicos
-indeterminados, nunca escondidos como axiomas ocultos).
+Modela os sujeitos federativos (Arts. 1º e 18), os Poderes da União (Art. 2º),
+as modalidades normativas e o registro explícito de hipóteses interpretativas
+(para conceitos jurídicos indeterminados, nunca escondidos como axiomas globais).
+
+Fonte oficial conferida: `fontes/camara-cf88-atualizada-2026-12-09-ec142.html`.
 -/
 
 namespace Constituicao1988.Nucleo
@@ -17,7 +19,7 @@ inductive EnteFederativo where
   | estado
   | distritoFederal
   | municipio
-  deriving Repr, DecidableEq, BEq
+  deriving Repr, DecidableEq
 
 /-- Lista exaustiva dos quatro tipos de entes federativos. -/
 def todosEntesFederativos : List EnteFederativo :=
@@ -28,7 +30,7 @@ inductive Poder where
   | legislativo
   | executivo
   | judiciario
-  deriving Repr, DecidableEq, BEq
+  deriving Repr, DecidableEq
 
 /-- Lista exaustiva dos três Poderes da República. -/
 def todosPoderes : List Poder :=
@@ -43,7 +45,7 @@ inductive ModalidadeNormativa where
   | competencia
   | garantia
   | definicao
-  deriving Repr, DecidableEq, BEq
+  deriving Repr, DecidableEq
 
 /--
 Duas modalidades normativas são diretamente incompatíveis sobre a mesma conduta
@@ -62,7 +64,7 @@ structure HipoteseInterpretativa where
   identificador : String
   origem : String
   enunciado : String
-  deriving Repr, DecidableEq, BEq
+  deriving Repr, DecidableEq
 
 /-- Metadados formais mínimos de uma norma constitucional modelada. -/
 structure NormaConstitucional where
@@ -70,7 +72,7 @@ structure NormaConstitucional where
   modalidade : ModalidadeNormativa
   vigencia : EstadoVigencia := .redacaoOriginal
   clausulaPetrea : Bool := false
-  deriving Repr, DecidableEq, BEq
+  deriving Repr, DecidableEq
 
 theorem todosEntesFederativos_exaustivo (e : EnteFederativo) :
     e ∈ todosEntesFederativos := by

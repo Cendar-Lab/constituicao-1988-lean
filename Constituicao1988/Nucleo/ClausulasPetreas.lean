@@ -1,18 +1,16 @@
--- @cf88: id=art-60-p4-clausulas-petreas art=art-60-p4 status=esboco ec=original fonte=pendente-captura-oficial
+-- @cf88: id=art-60-p4-clausulas-petreas art=art-60-p4 status=formalizado ec=original fonte=camara-cf88-atualizada-2026-12-09-ec142.html
 import Constituicao1988.Nucleo.Estrutura
 
 /-!
 # Limites Materiais ao Poder Reformador (Art. 60, § 4º)
 
-Formaliza o núcleo intangível das cláusulas pétreas:
-não será objeto de deliberação a proposta de emenda tendente a abolir:
-I   - a forma federativa de Estado;
-II  - o voto direto, secreto, universal e periódico;
-III - a separação dos Poderes;
-IV  - os direitos e garantias individuais.
-
-Nota metodológica: marcado como `status=esboco` até a captura verificada por SHA-256
-do texto oficial compilado do Planalto na Onda 1.
+Texto oficial conferido (`fontes/camara-cf88-atualizada-2026-12-09-ec142.html`, redação original
+mantida até a EC 142):
+> § 4º Não será objeto de deliberação a proposta de emenda tendente a abolir:
+> I - a forma federativa de Estado;
+> II - o voto direto, secreto, universal e periódico;
+> III - a separação dos Poderes;
+> IV - os direitos e garantias individuais.
 -/
 
 namespace Constituicao1988.Nucleo
@@ -23,7 +21,7 @@ inductive ClausulaPetrea where
   | votoDiretoSecretoUniversalPeriodico
   | separacaoDosPoderes
   | direitosGarantiasIndividuais
-  deriving Repr, DecidableEq, BEq
+  deriving Repr, DecidableEq
 
 /-- Lista exaustiva das cláusulas pétreas expressas no Art. 60, § 4º. -/
 def todasClausulasPetreas : List ClausulaPetrea :=
@@ -46,7 +44,7 @@ inductive EfeitoSobreClausula where
   | reforca
   | regulamentaSemAbolir
   | tendenteAAbolir
-  deriving Repr, DecidableEq, BEq
+  deriving Repr, DecidableEq
 
 /--
 Representação analítica de uma Proposta de Emenda à Constituição (PEC)
@@ -79,6 +77,11 @@ theorem todasClausulasPetreas_exaustivo (c : ClausulaPetrea) :
 
 theorem todasClausulasPetreas_contagem :
     todasClausulasPetreas.length = 4 := rfl
+
+/-- Cláusulas pétreas distintas correspondem a incisos distintos do Art. 60, § 4º. -/
+theorem clausulaPetrea_referencia_injetiva (a b : ClausulaPetrea)
+    (h : a.referencia = b.referencia) : a = b := by
+  cases a <;> cases b <;> first | rfl | (simp [ClausulaPetrea.referencia, refParagrafoInciso] at h)
 
 theorem tendeAAbolirDec_eq_true_iff (pec : PropostaEmenda) :
     tendeAAbolirDec pec = true ↔ tendeAAbolirClausulaPetrea pec := by
