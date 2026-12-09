@@ -4,6 +4,9 @@ import Constituicao1988.Nucleo.Estrutura
 import Constituicao1988.Nucleo.Deontica
 import Constituicao1988.Nucleo.ClausulasPetreas
 import Constituicao1988.TituloI.PrincipiosFundamentais
+import Constituicao1988.TituloII.DireitosEGarantiasIndividuais
+import Constituicao1988.TituloII.DireitosSociais
+import Constituicao1988.TituloII.NacionalidadeEDireitosPoliticos
 import Constituicao1988.TituloIII.FederacaoECompetencias
 import Constituicao1988.TituloIII.EntesFederados
 import Constituicao1988.TituloIII.Intervencao

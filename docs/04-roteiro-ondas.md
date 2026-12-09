@@ -27,11 +27,12 @@ A CF/88 tem 250 artigos na parte permanente mais o ADCT (Ato das Disposições C
 - [x] Formalizar Intervenção Federal e Estadual (`Intervencao.lean`, Arts. 34 a 36 — princípios sensíveis, provocação no STF/PGR, prazo de 24h e ligação inter-títulos com o Art. 60, § 1º).
 - [x] Formalizar Administração Pública, Servidores, RPPS, Militares e Regiões (`AdministracaoPublica.lean`, Arts. 37 a 43 — LIMPE, teto/subteto 90,25%, acumulação com EC 138/2025, mandato eletivo, RPPS com EC 103/2019, EC 140/2026 e EC 142/2026, estabilidade e incentivos regionais com EC 132/2023).
 
-## Onda 4 — Direitos e Garantias Fundamentais (Título II, Arts. 5º a 17) (próxima)
-- Formalizar garantias individuais e processuais (Art. 5º), direitos sociais (Arts. 6º a 11), nacionalidade (Arts. 12 e 13) e direitos políticos/partidos (Arts. 14 a 17 — inclusive condições de elegibilidade, idades mínimas, prazos de desincompatibilização e inelegibilidades objetivas).
-- Separar rigorosamente regras objetivas de cláusulas abertas parametrizadas.
+## Onda 4 — Direitos e Garantias Fundamentais (Título II, Arts. 5º a 17) (concluída)
+- [x] Formalizar Direitos e Garantias Individuais e Coletivos (`DireitosEGarantiasIndividuais.lean`, Art. 5º completo — inviolabilidades, garantias penais/extradição, remédios constitucionais, proteção de dados EC 115/2022, regime penal especial e tutela às vítimas EC 142/2026, equivalência de tratados de direitos humanos ao rito do Art. 60 § 2º e ligação com cláusula pétrea).
+- [x] Formalizar Direitos Sociais (`DireitosSociais.lean`, Arts. 6º a 11 — 11 direitos + renda básica EC 114/2021, jornada de 8h/40h e regime compensatório da EC 141/2026, adicional de 50% e terço de férias, proteção ao trabalho do menor, sindicatos e representante em empresas > 200 empregados).
+- [x] Formalizar Nacionalidade, Direitos Políticos e Partidos (`NacionalidadeEDireitosPoliticos.lean`, Arts. 12 a 17 — natos/naturalizados, proteção contra apatridia EC 131/2023, regimes de voto e elegibilidade, prisão provisória no Art. 15 III-A EC 142/2026, anualidade eleitoral, cláusula de barreira EC 97/2017 e cotas de 5%/30% mulheres e 30% pretos e pardos EC 117/2022 e EC 133/2024).
 
-## Onda 5 — Organização dos Poderes (Título IV, Arts. 44 a 135)
+## Onda 5 — Organização dos Poderes (Título IV, Arts. 44 a 135) (próxima)
 - Legislativo (estrutura, imunidades, TCU), Executivo (eleição, sucessão, responsabilidades, ministros), Judiciário (competências originárias e recursais de STF, STJ e demais órgãos) e Funções Essenciais à Justiça.
 
 ## Onda 6 — Demais Títulos (V a IX) e ADCT
