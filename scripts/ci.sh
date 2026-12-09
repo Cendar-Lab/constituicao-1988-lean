@@ -34,6 +34,8 @@ echo "cf88_extrair: $INDICE_OFICIAL reproduzido byte a byte."
 
 echo "== [5/6] Compilando biblioteca Lean 4 ($(lean --version | head -n 1)) =="
 nice -n 19 ionice -c 3 lake build
+echo "== Teste de rastreio documental: art. 153, VIII =="
+nice -n 19 ionice -c 3 lake env lean testes/Rastreio153.lean
 
 echo "== [6/6] Auditando Lean 4, tags @cf88, manifesto, indice oficial e ausencia de Python =="
 ./ferramentas/bin/cf88_auditar \

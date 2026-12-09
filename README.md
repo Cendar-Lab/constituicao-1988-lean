@@ -18,7 +18,7 @@ Nenhum enunciado normativo conta como formalizado enquanto não estiver ancorado
 ## Estado atual (EC 142, de 03/12/2026)
 
 - **Cobertura oficial auditada:** **278/278** artigos da Parte Permanente (`100,00%`) + **150/150** artigos do ADCT (`100,00%`).
-- **Profundidade formal (Lean 4.36.0):** `30` arquivos `.lean`, **`297` teoremas/lemas**, `494` definições, `138` tipos, `0 sorry`, `0 axiom`, `0` arquivos Python.
+- **Profundidade formal (Lean 4.36.0):** `31` arquivos `.lean` (incluindo o [teste de rastreabilidade do art. 153, VIII](testes/Rastreio153.lean)), **`297` teoremas/lemas**, `501` definições, `140` tipos, `0 sorry`, `0 axiom`, `0` arquivos Python.
 
 ## Mapa do repositório
 
