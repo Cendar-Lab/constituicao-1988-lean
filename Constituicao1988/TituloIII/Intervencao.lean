@@ -133,7 +133,7 @@ pode ser validamente aprovada enquanto perdurar a intervenção.
 theorem intervencao_federal_vigente_bloqueia_emenda_constitucional
     (t : TramitacaoPEC)
     (hInt : t.contexto.emIntervencaoFederal = true) :
-    ¬ emendaConstitucionalValida t :=
+    ¬ pecAprovadaNoModelo t :=
   pec_vedada_em_intervencao_federal t hInt
 
 -- Exemplo construtivo de decreto válido (Art. 34, III — grave comprometimento da ordem pública)
