@@ -10,13 +10,13 @@ A CF/88 tem 250 artigos na parte permanente mais o ADCT (Ato das Disposições C
 - [x] Implementar ferramentas em C11 (`cf88_auditar`, `cf88_hash`, `test_ferramentas`) com build estrito e ASan/UBSan.
 - [x] Validar pipeline único `scripts/ci.sh` na KVM 4.
 
-## Onda 1 — Ingestão oficial e parser em C
-- Capturar e travar em `fontes/MANIFESTO.sha256` o snapshot oficial compilado da CF/88 (Planalto) com número da última EC.
-- Escrever `ferramentas/c/cf88_extrair.c` em C11 para converter o texto oficial em índice estruturado de artigos, parágrafos, incisos e alíneas.
-- Ampliar `cf88_auditar` para conferir cobertura contra o índice oficial extraído (percentual exato de artigos/dispositivos cobertos).
-- Elevar o **Título I (Arts. 1º a 4º)** de `esboco` para `formalizado` e `revisado` contra a fonte oficial travada.
+## Onda 1 — Ingestão oficial e parser em C (concluída)
+- [x] Capturar e travar em `fontes/MANIFESTO.sha256` os snapshots oficiais da Câmara dos Deputados (publicação original de 05/10/1988 e texto compilado vigente até a EC 142, de 03/12/2026).
+- [x] Escrever `ferramentas/c/cf88_extrair.c` + `cf88_parser_lib.[ch]` em C11 para gerar `fontes/indice-oficial.tsv` (278 artigos permanentes + 150 do ADCT; validado também contra os 245 artigos da redação original de 1988).
+- [x] Ampliar `cf88_auditar` com `--manifesto` e `--indice` para validar fontes travadas e calcular cobertura real.
+- [x] Elevar o Núcleo (com suporte a artigos com letra como Art. 156-A) e o **Título I (Arts. 1º a 4º)** para `formalizado` contra a fonte oficial travada.
 
-## Onda 2 — Poder Reformador e Processo Legislativo (Art. 59 a 69)
+## Onda 2 — Poder Reformador e Processo Legislativo (Art. 59 a 69) (próxima)
 - Formalizar o processo legislativo completo (EC, LC, LO, LD, MP, DL, Resolução): iniciativa, quóruns (simples, absoluta, 3/5 em dois turnos), sanção/veto, prazos e limitações do Art. 60 (circunstanciais, formais e materiais).
 - Provar propriedades verificáveis sobre aprovação, veto, derrubada de veto e inadmissibilidade de PECs (conectando com `ClausulasPetreas.lean`).
 - **Por que atacar aqui cedo?** É a parte mais algorítmica e verificável da Constituição — testa toda a arquitetura de tipos e provas antes de escalar para capítulos maiores.

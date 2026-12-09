@@ -43,12 +43,12 @@ Camada 1: Núcleo Normativo (Constituicao1988/Nucleo/)
 
 | Binário | Fonte | Responsabilidade |
 |---|---|---|
-| `cf88_auditar` | `cf88_auditar.c` | Percorre o repo, faz análise léxica real de `.lean` (ignorando comentários `--`, blocos aninhados `/- ... -/` e strings), bloqueia `sorry`/`admit`/`axiom`/`native_decide`/`unsafe`/`partial`, bloqueia `.py`, valida tags `-- @cf88:` e gera tabela de cobertura (`--tabela`). |
+| `cf88_auditar` | `cf88_auditar.c` + `cf88_auditor_lib.[ch]` | Percorre o repo, faz análise léxica real de `.lean` (ignorando comentários `--`, blocos aninhados `/- ... -/` e strings), bloqueia `sorry`/`admit`/`axiom`/`native_decide`/`unsafe`/`partial`, bloqueia `.py`, valida tags `-- @cf88:` contra `MANIFESTO.sha256` e `indice-oficial.tsv`, e gera tabela de cobertura (`--tabela`). |
 | `cf88_hash` | `cf88_hash.c` + `cf88_sha256.[ch]` | Implementação própria de SHA-256 (FIPS 180-4) sem dependências externas. Gera (`--gerar`) e verifica (`--verificar`) o manifesto `fontes/MANIFESTO.sha256`. |
-| `test_ferramentas` | `test_ferramentas.c` | Suíte unitária compilada com ASan/UBSan testando vetores oficiais NIST do SHA-256 e os casos positivos/negativos do auditor léxico. |
+| `cf88_extrair` | `cf88_extrair.c` + `cf88_parser_lib.[ch]` | Parser HTML (UTF-8 e Windows-1252/ISO-8859-1) em C11 puro que extrai o catálogo estruturado oficial (`fontes/indice-oficial.tsv`) de todos os artigos da Parte Permanente e do ADCT. |
+| `test_ferramentas` | `test_ferramentas.c` | Suíte unitária compilada com ASan/UBSan testando vetores oficiais NIST do SHA-256, lexer Lean 4, parser HTML/Windows-1252 e auditor de manifesto/índice. |
 
-### Próximas ferramentas em C (Onda 1+)
-- `cf88_extrair.c`: parser em C para converter o HTML compilado oficial do Planalto/Senado (ISO-8859-1 -> UTF-8) em catálogo estruturado de artigos/parágrafos/incisos/alíneas, permitindo cruzar automaticamente o que existe no texto oficial com o que já tem tag `-- @cf88:` no Lean 4.
+### Próximas ferramentas em C (Onda 2+)
 - `cf88_dif_ec.c`: comparador em C entre dois snapshots constitucionais para listar exatamente quais dispositivos mudaram após uma nova Emenda Constitucional.
 
 ## Convenções de código

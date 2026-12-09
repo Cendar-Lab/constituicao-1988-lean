@@ -20,8 +20,8 @@ Nenhum enunciado normativo conta como formalizado enquanto não estiver ancorado
 | `Constituicao1988.lean` | Módulo raiz da biblioteca Lean 4 |
 | `Constituicao1988/Nucleo/` | Ontologia normativa (`Estrutura`), modalidades deônticas (`Deontica`) e limites materiais (`ClausulasPetreas`) |
 | `Constituicao1988/TituloI/` | Piloto estrutural dos Arts. 1º a 4º (Princípios Fundamentais) |
-| `ferramentas/c/` | Utilitários em C11 puro: auditor estático/cobertura (`cf88_auditar`), hash SHA-256 (`cf88_hash`) e testes unitários |
-| `fontes/` | Textos oficiais baixados e `MANIFESTO.sha256` (trava de integridade) |
+| `ferramentas/c/` | Utilitários em C11 puro: auditor estático/cobertura (`cf88_auditar`), hash SHA-256 (`cf88_hash`), extrator HTML/TSV (`cf88_extrair`) e testes unitários |
+| `fontes/` | Snapshots oficiais travados (Câmara dos Deputados, original 1988 e vigente até EC 142), `MANIFESTO.sha256` e `indice-oficial.tsv` |
 | `scripts/` | Ambiente da KVM 4 (`env-kvm4.sh`) e verificação completa (`ci.sh`) |
 | `docs/` | Documentação do processo, arquitetura, proveniência, roteiro e operação |
 
