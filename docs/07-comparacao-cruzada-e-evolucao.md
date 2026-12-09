@@ -26,27 +26,17 @@ Cada teorema abaixo liga formalmente módulos de Títulos diferentes e é verifi
 
 ## Parte 2 — Comparação Diacrônica Automática (05/10/1988 → EC 142, de 03/12/2026)
 
-Os números abaixo são reproduzidos deterministicamente na KVM 4 pelo utilitário em C11 sobre os dois snapshots travados em `fontes/MANIFESTO.sha256`:
+Para comparar as duas edições na KVM 4 depois de compilar as ferramentas C, rode `bash scripts/comparar-1988.sh`. O script verifica o manifesto e exige a sequência original **1–245 na Parte Permanente e 1–70 no ADCT**, sem lacunas. As duas partes de 1988 vieram de publicações distintas; o HTML isolado da Câmara não contém o ADCT.
 
-```bash
-./ferramentas/bin/cf88_extrair --comparar \
-  fontes/camara-cf88-original-1988-10-05.html \
-  fontes/camara-cf88-atualizada-2026-12-09-ec142.html
-```
+| Métrica do extrator | 05/10/1988 | Edição até EC 142 |
+|---|---:|---:|
+| Artigos da Parte Permanente | 245 | 278 |
+| Artigos do ADCT | 70 | 150 |
+| Parágrafos | 596 | 1.119 |
+| Incisos | 946 | 1.572 |
+| Alíneas | 203 | 379 |
 
-| Métrica estrutural | CF/88 Original (05/10/1988) | CF/88 Atualizada (EC 142/2026) | Variação |
-|---|---:|---:|---:|
-| Artigos (Parte Permanente) | 245 | 278 | **+33** (+13,5%) |
-| Artigos (ADCT)* | — | 150 | 150 no snapshot compilado |
-| Parágrafos | 474 | 1.119 | **+645** (+136,1%) |
-| Incisos | 898 | 1.572 | **+674** (+75,1%) |
-| Alíneas | 201 | 379 | **+178** (+88,6%) |
-
-*\*Nota metodológica transparente:* o snapshot original da Câmara dos Deputados (`camara-cf88-original-1988-10-05.html`) publica a Parte Permanente originária (Arts. 1º a 245, sem o texto do ADCT originário de 70 artigos). Por isso, a comparação diacrônica direta incide sobre os **245 artigos originários da Parte Permanente**:
-- **97 artigos** permanecem estruturalmente inalterados;
-- **148 artigos** foram alterados (ou revogados) por Emendas Constitucionais;
-- **33 novos artigos** foram acrescidos à Parte Permanente (`Arts. 246–250` e 28 artigos com letra — sendo **17 apenas no Título VI**, refletindo a expansão fiscal e da Reforma Tributária);
-- **3 artigos da Parte Permanente** foram integralmente revogados (`Art. 117` EC 24/1999, `Art. 171` EC 6/1995 e `Art. 233` EC 28/2000), além dos `Arts. 91` (EC 109/2021) e `108` (EC 113/2021) no ADCT.
+O índice atual tem **80 identificadores de artigos do ADCT** sem correspondente na edição original. Não são 80 emendas nem uma contagem de dispositivos vigentes. As comparações estruturais do extrator usam indicadores e um resumo truncado do caput, não equivalência textual ou jurídica. Para situar as edições, prevalece a proveniência documental, não o maior número de EC mencionado no texto.
 
 ### Mutações estruturais provadas em `Constituicao1988/EvolucaoDiacronica.lean`
 

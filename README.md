@@ -47,7 +47,7 @@ Todo build, teste e auditoria roda na KVM 4 (`/srv/constituicao-1988-lean/repo`)
 cd /srv/constituicao-1988-lean/repo
 bash scripts/ci.sh                       # C11 + ASan/UBSan + SHA-256 + comparador + Lean 4 + auditoria
 ./ferramentas/bin/cf88_auditar --tabela --manifesto fontes/MANIFESTO.sha256 --indice fontes/indice-oficial.tsv .
-./ferramentas/bin/cf88_extrair --comparar fontes/camara-cf88-original-1988-10-05.html fontes/camara-cf88-atualizada-2026-12-09-ec142.html
+bash scripts/comparar-1988.sh
 ```
 
 ## Stack travada

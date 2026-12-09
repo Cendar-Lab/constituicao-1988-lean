@@ -10,6 +10,12 @@ Esta pasta armazena os snapshots oficiais do texto constitucional usados como re
 | `camara-cf88-original-1988-10-05.html` | Câmara dos Deputados (`www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-publicacaooriginal-1-pl.html`) | Publicação original promulgada em **05/10/1988** (245 artigos da Parte Permanente). |
 | `indice-oficial.tsv` | Gerado de forma determinística por `cf88_extrair` em C11 | Catálogo de todos os 428 artigos da versão vigente (EC 142) usado pelo `cf88_auditar` para validar tags `-- @cf88:` e calcular cobertura. |
 
+## ADCT original (05/10/1988)
+
+O [cadastro do Senado](https://legis.senado.leg.br/norma/604119) identifica a [publicação original do ADCT, SIGEN 15759613](https://legis.senado.leg.br/norma/604119/publicacao/15759613), DOU de 05/10/1988. Não é a compilação monovigente 16434816. `senado-adct-original-1988.html` conserva o documento HTML interno (do marcador `<html xmlns:o=` ao primeiro `</html>` seguinte), sem a interface de navegação. O hash do manifesto é desses bytes, não da página externa.
+
+O art. 1º trata do compromisso de cumprir a Constituição na promulgação; o art. 70 mantém a competência dos tribunais estaduais até sua definição pela Constituição do Estado. O CI verifica também os 68 identificadores intermediários. Fonte + procedimento: [comparação histórica](../docs/07-comparacao-cruzada-e-evolucao.md).
+
 ## Regras
 
 1. Todo snapshot bruto salvo aqui precisa ter entrada correspondente em `MANIFESTO.sha256`, gerada e verificada por `./ferramentas/bin/cf88_hash`.

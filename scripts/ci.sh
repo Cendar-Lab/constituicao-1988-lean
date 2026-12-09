@@ -30,7 +30,11 @@ if ! cmp -s "$INDICE_TMP" "$INDICE_OFICIAL"; then
   exit 1
 fi
 echo "cf88_extrair: $INDICE_OFICIAL reproduzido byte a byte."
-./ferramentas/bin/cf88_extrair --comparar "$FONTE_ORIGINAL" "$FONTE_ATUAL"
+if ./ferramentas/bin/cf88_extrair --comparar "$FONTE_ORIGINAL" "$FONTE_ATUAL"; then
+  echo "ERRO: aceitou comparar uma base sem ADCT com o texto completo" >&2
+  exit 1
+fi
+bash scripts/comparar-1988.sh
 
 echo "== [5/6] Compilando biblioteca Lean 4 ($(lean --version | head -n 1)) =="
 nice -n 19 ionice -c 3 lake build

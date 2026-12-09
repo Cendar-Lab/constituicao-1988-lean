@@ -90,7 +90,10 @@ static int executar_comparacao(const char *base_path, const char *alvo_path, con
     if (f_md) fclose(f_md);
 
     if (rc != 0) {
-        fprintf(stderr, "cf88_extrair: erro ao comparar indices\n");
+        if (rc == -2)
+            fprintf(stderr, "cf88_extrair: ADCT ausente em um dos indices; comparacao historica indisponivel\n");
+        else
+            fprintf(stderr, "cf88_extrair: erro ao comparar indices\n");
         cf88_indice_liberar(&base);
         cf88_indice_liberar(&alvo);
         return 1;
