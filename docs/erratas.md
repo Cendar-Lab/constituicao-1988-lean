@@ -1,5 +1,9 @@
 # Erratas
 
+## 09/12/2026 — cobertura do ADCT não significa formalização integral
+
+O mapa e o cabeçalho do módulo confundiam cobertura do índice com prova do conteúdo. Nos arts. 1º–10, há duas constantes específicas do art. 10, sem teorema próprio para as regras do lote. [Comparação artigo a artigo](adct-01-a-10.md).
+
 ## 09/12/2026 — ADCT: fonte ausente não significa zero artigos
 
 O comparador aceitava a parte permanente de 1988 isolada e atribuía 150 acréscimos ao ADCT. A comparação assimétrica agora falha. Com a fonte original do Senado, a sequência é 1–70 e a diferença de identificadores passa a 80. [Fontes e reprodução](07-comparacao-cruzada-e-evolucao.md).

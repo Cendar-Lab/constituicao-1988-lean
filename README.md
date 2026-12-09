@@ -31,7 +31,7 @@ Nenhum enunciado normativo conta como formalizado enquanto não estiver ancorado
 | `Constituicao1988.lean` | Módulo raiz da biblioteca Lean 4 (100% da CF/88 até a EC 142/2026) |
 | `Constituicao1988/Nucleo/` | Ontologia normativa (`Estrutura`), modalidades deônticas (`Deontica`) e limites materiais (`ClausulasPetreas`) |
 | `Constituicao1988/TituloI/` .. `TituloIX/` | Formalização integral dos 9 Títulos da Parte Permanente (Arts. 1º a 250 + artigos acrescidos com letra) |
-| `Constituicao1988/ADCT/` | Formalização integral dos 150 artigos do ADCT (Arts. 1º a 140 + 10 artigos letrados) |
+| `Constituicao1988/ADCT/` | 150 artigos no índice; regras selecionadas em Lean. [Conferência de profundidade dos arts. 1º–10](docs/adct-01-a-10.md) |
 | `Constituicao1988/EvolucaoDiacronica.lean` | Provas formais de evolução constitucional (05/10/1988 ↔ EC 142/2026) |
 | `Constituicao1988/AuditoriaTransversal.lean` | Provas universais de consistência inter-títulos (cláusulas pétreas, 7 quóruns, escalas monotônicas, fiscal/tributário e ADCT) |
 | `ferramentas/c/` | Utilitários em C11 puro: auditor estático/métricas (`cf88_auditar`), hash SHA-256 (`cf88_hash`), extrator/comparador diacrônico (`cf88_extrair`) e testes ASan/UBSan |
