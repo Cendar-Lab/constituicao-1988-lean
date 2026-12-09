@@ -22,8 +22,8 @@ Leia este arquivo antes de qualquer alteração. O padrão geral de Git e máqui
 - Nunca rode `apt`, abra portas, crie serviços/crons ou toque fora de `/srv/constituicao-1988-lean` sem autorização do titular.
 - Não crie `.github/workflows/*` (regra do grupo: sem GitHub Actions).
 
-## Git e PRs
+## Git (regra local deste repositório — decisão do titular em 09/12/2026)
 
-- Branch `<tipo>/<assunto>` a partir da `main` atualizada (`feat/`, `fix/`, `docs/`, `chore/`, `refactor/`, `test/`).
+- **Fluxo direto na `main`:** este repositório é de pesquisa privada e não é operado pelo robô `prs-em-dia`. Não há limite de 2 PRs nem trava de merge manual: após `bash scripts/ci.sh` verde na KVM 4, entregas podem ser commitadas e enviadas direto para a `main` (ou mescladas imediatamente em `main` via squash, caso se use branch/PR).
 - Commits no formato `tipo(escopo): descrição objetiva`, em português.
-- Antes de marcar pronto: `bash scripts/ci.sh` verde na KVM 4, `git status` limpo e nenhum commit só local.
+- Antes de encerrar: `bash scripts/ci.sh` verde na KVM 4, `git status` limpo e nenhum commit só local.

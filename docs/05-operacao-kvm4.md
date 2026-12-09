@@ -46,7 +46,7 @@ rm -rf /srv/constituicao-1988-lean/tmp/* /srv/constituicao-1988-lean/runs/*
 
 ## Fluxo Git
 
-1. Sempre iniciar branch a partir da `main` atualizada (`git pull --ff-only`).
-2. Usar branches curtas (`feat/...`, `fix/...`, `docs/...`) e abrir PR no GitHub.
+1. Decisão do titular (09/12/2026): neste repositório de pesquisa, após `bash scripts/ci.sh` verde na KVM 4, as entregas entram direto na `main` (ou via PR mesclado na hora, sem limite de 2 PRs nem espera de robô).
+2. Sempre atualizar antes de começar (`git pull --ff-only origin main`).
 3. Nunca deixar trabalho só na KVM 4 sem push; conferir `git status` e `git log --branches --not --remotes` antes de encerrar.
 4. Não criar `.github/workflows/*` (o grupo não utiliza GitHub Actions; a verificação oficial é `scripts/ci.sh` na KVM 4).
