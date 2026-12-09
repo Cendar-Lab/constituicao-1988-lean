@@ -1,0 +1,11 @@
+name = "constituicao1988"
+version = "0.1.0"
+defaultTargets = ["Constituicao1988"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "Constituicao1988"

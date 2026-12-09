@@ -1,0 +1,30 @@
+# Lean 4 / Lake
+.lake/
+build/
+*.olean
+*.ilean
+*.trace
+*.hash
+
+# Binários e objetos C
+ferramentas/bin/
+*.o
+*.a
+*.so
+*.out
+*.exe
+
+# Execuções locais, temporários e dumps brutos grandes
+tmp/
+runs/
+*.log
+*.tmp
+
+# Segredos e editor
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

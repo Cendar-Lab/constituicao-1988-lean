@@ -1,0 +1,6 @@
+-- Biblioteca raiz da formalização da Constituição Federal de 1988 em Lean 4.
+-- Re-exporta os módulos do núcleo normativo e dos Títulos formalizados.
+import Constituicao1988.Nucleo.Estrutura
+import Constituicao1988.Nucleo.Deontica
+import Constituicao1988.Nucleo.ClausulasPetreas
+import Constituicao1988.TituloI.PrincipiosFundamentais

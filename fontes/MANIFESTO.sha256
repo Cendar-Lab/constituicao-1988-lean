@@ -1,0 +1,4 @@
+# Manifesto SHA-256 das fontes oficiais da CF/88
+# Formato: <64-hex-sha256>  <caminho-relativo-a-raiz-do-repo>
+# Verificado por: ./ferramentas/bin/cf88_hash --verificar fontes/MANIFESTO.sha256
+# Onda 0: manifesto inicializado; primeiros snapshots entram na Onda 1.
