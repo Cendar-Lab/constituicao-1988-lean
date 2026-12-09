@@ -1,5 +1,5 @@
 -- Biblioteca raiz da formalização da Constituição Federal de 1988 em Lean 4.
--- Re-exporta os módulos do núcleo normativo e dos Títulos formalizados.
+-- Re-exporta o núcleo normativo, todos os nove Títulos, o ADCT e a auditoria transversal.
 import Constituicao1988.Nucleo.Estrutura
 import Constituicao1988.Nucleo.Deontica
 import Constituicao1988.Nucleo.ClausulasPetreas
@@ -20,3 +20,11 @@ import Constituicao1988.TituloIV.PoderLegislativoETCU
 import Constituicao1988.TituloIV.PoderExecutivo
 import Constituicao1988.TituloIV.PoderJudiciario
 import Constituicao1988.TituloIV.FuncoesEssenciaisJustica
+import Constituicao1988.TituloV.DefesaDoEstado
+import Constituicao1988.TituloVI.SistemaTributario
+import Constituicao1988.TituloVI.FinancasEOrcamentos
+import Constituicao1988.TituloVII.OrdemEconomicaEFinanceira
+import Constituicao1988.TituloVIII.OrdemSocial
+import Constituicao1988.TituloIX.DisposicoesGerais
+import Constituicao1988.ADCT.DisposicoesTransitorias
+import Constituicao1988.AuditoriaTransversal

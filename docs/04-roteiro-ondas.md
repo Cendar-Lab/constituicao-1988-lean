@@ -2,7 +2,7 @@
 
 A CF/88 tem 250 artigos na parte permanente mais o ADCT (Ato das Disposições Constitucionais Transitórias). O projeto avança por ondas pequenas, verificáveis e entregues em PRs limpos.
 
-## Onda 0 — Fundação e governança (atual)
+## Onda 0 — Fundação e governança (concluída)
 - [x] Criar repositório privado `Cendar-Lab/constituicao-1988-lean` no GitHub.
 - [x] Preparar ambiente isolado na KVM 4 (`/srv/constituicao-1988-lean`).
 - [x] Documentar processo, arquitetura Lean 4 + C, política de fontes e operação na KVM 4.
@@ -38,8 +38,11 @@ A CF/88 tem 250 artigos na parte permanente mais o ADCT (Ato das Disposições C
 - [x] Formalizar Poder Judiciário (`PoderJudiciario.lean`, Arts. 92–126 + `103-A`, `103-B`, `111-A` e Art. 117 revogado EC 24/1999 — STF/Súmula Vinculante 8 de 11, CNJ 15 membros, STJ e filtro de relevância EC 125/2022, 9 faixas de precatórios EC 136/2025, TRFs/TST/TSE/TREs/STM e TJM).
 - [x] Formalizar Funções Essenciais à Justiça (`FuncoesEssenciaisJustica.lean`, Arts. 127–135 + `130-A` — MP, CNMP 14 membros com limite da EC 142/2026, AGU/PGEs, Advocacia e Defensoria Pública).
 
-## Onda 6 — Demais Títulos (V a IX) e ADCT (próxima)
-- Defesa do Estado e Instituições Democráticas (Título V).
-- Tributação e Orçamento (Título VI — incluindo regras pós-Reforma Tributária conforme snapshot travado).
-- Ordem Econômica, Ordem Social, Disposições Gerais (Títulos VII a IX) e disposições vigentes do ADCT.
-- Auditoria transversal de referências cruzadas e consistência global.
+## Onda 6 — Demais Títulos (V a IX), ADCT e Auditoria Transversal (concluída — 100% da CF/88)
+- [x] Formalizar Defesa do Estado e Instituições Democráticas (`TituloV/DefesaDoEstado.lean`, Arts. 136–144, `144-A` e `144-B` — Estado de Defesa/Sítio ligados ao Art. 60 § 1º, Forças Armadas e Segurança Pública pós-**EC 142/2026**: polícias municipais, SUSP, Sistema de Políticas Penais e repasse obrigatório de 50% do FNSP/FUNPEN).
+- [x] Formalizar Tributação e Orçamento (`TituloVI/SistemaTributario.lean` e `FinancasEOrcamentos.lean`, Arts. 145–169 + 17 artigos letrados — 5 princípios da EC 132/2023, anterioridades coerentes com Art. 62 § 2º, imunidade IPVA ≥ 20 anos da EC 137/2025, IBS e quórum duplo do Comitê Gestor, somas exatas de repartição e FNDR, emendas impositivas 1,55%+0,45%=2,00%, transferência especial ≥ 70% capital, Regra de Ouro, crédito extraordinário ligado ao Art. 62 § 1º I "d", gatilhos de 85%/95% e calamidade nacional).
+- [x] Formalizar Ordem Econômica e Financeira (`TituloVII/OrdemEconomicaEFinanceira.lean`, Arts. 170–192 — incluindo Art. 171 revogado pela EC 6/1995, plano diretor > 20.000 hab., usucapião urbano/rural, imprescritibilidade de imóvel público e reforma agrária).
+- [x] Formalizar Ordem Social (`TituloVIII/OrdemSocial.lean`, Arts. 193–232 + `212-A`, `216-A`, `219-A`, `219-B` — seguridade/CBS, saúde/SUS e regime efetivo + aposentadoria especial de ACS/ACE da **EC 140/2026**, Fundeb permanente 23% com tempo integral 4% da EC 135/2024, comunicação social, meio ambiente, inimputabilidade < 18 anos e terras indígenas).
+- [x] Formalizar Disposições Constitucionais Gerais (`TituloIX/DisposicoesGerais.lean`, Arts. 233–250 — incluindo Art. 233 revogado pela EC 28/2000, criação de Estados, PIS/PASEP 28% BNDES e piso 1,5 SM EC 135/2024, expropriação sem indenização por trabalho escravo/psicotrópicos e janela do Art. 246).
+- [x] Formalizar ADCT completo (`ADCT/DisposicoesTransitorias.lean`, 150 artigos: Arts. 1º–140 + 10 artigos letrados — ZFM até 2073, DRU/DRE/DRM com EC 136/2025 e EC 142/2026, revogações dos Arts. 91 e 108, parcelamento previdenciário 300 meses, transição da Reforma Tributária 2026–2078 e blindagem/escalonamento do Fundo Social para segurança pública da EC 142/2026).
+- [x] Implementar Auditoria de Consistência Transversal (`AuditoriaTransversal.lean`) com provas mecânicas inter-títulos verificadas pelo kernel do Lean 4 e cobertura **278/278 permanentes (100,00%)** e **150/150 ADCT (100,00%)**.

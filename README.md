@@ -17,9 +17,11 @@ Nenhum enunciado normativo conta como formalizado enquanto não estiver ancorado
 
 | Caminho | O que contém |
 |---|---|
-| `Constituicao1988.lean` | Módulo raiz da biblioteca Lean 4 |
+| `Constituicao1988.lean` | Módulo raiz da biblioteca Lean 4 (100% da CF/88: 278 artigos permanentes + 150 do ADCT até a EC 142/2026) |
 | `Constituicao1988/Nucleo/` | Ontologia normativa (`Estrutura`), modalidades deônticas (`Deontica`) e limites materiais (`ClausulasPetreas`) |
-| `Constituicao1988/TituloI/` | Piloto estrutural dos Arts. 1º a 4º (Princípios Fundamentais) |
+| `Constituicao1988/TituloI/` .. `TituloIX/` | Formalização integral dos 9 Títulos da Parte Permanente (Arts. 1º a 250 + artigos acrescidos com letra) |
+| `Constituicao1988/ADCT/` | Formalização integral dos 150 artigos do ADCT (Arts. 1º a 140 + 10 artigos letrados) |
+| `Constituicao1988/AuditoriaTransversal.lean` | Provas mecânicas de consistência inter-títulos (cláusulas pétreas, exceções, fiscal/tributário e ADCT) |
 | `ferramentas/c/` | Utilitários em C11 puro: auditor estático/cobertura (`cf88_auditar`), hash SHA-256 (`cf88_hash`), extrator HTML/TSV (`cf88_extrair`) e testes unitários |
 | `fontes/` | Snapshots oficiais travados (Câmara dos Deputados, original 1988 e vigente até EC 142), `MANIFESTO.sha256` e `indice-oficial.tsv` |
 | `scripts/` | Ambiente da KVM 4 (`env-kvm4.sh`) e verificação completa (`ci.sh`) |
