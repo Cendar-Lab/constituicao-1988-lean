@@ -1,5 +1,7 @@
-/-! Regressão documental da PEC 45/2019, art. 153, VIII. Dados transcritos, não um
-verificador de PDFs nem prova da validade da EC. Fragmentos restritos ao inciso.
+import Constituicao1988.TituloIV.ProcessoLegislativo.Quoruns
+
+/-! Regressão documental da PEC 45/2019, art. 153, VIII e § 6º. Dados transcritos,
+não um verificador de PDFs nem prova da validade da EC.
 
 Câmara: RDF 1, codteor 2305786, p. 4 (07/07/2023).
 Senado: Parecer 88/2023–CCJ, Emenda 803, PDF p. 173; votação nominal 6773 (08/11).
@@ -41,5 +43,29 @@ private def placarEspecifico (v : Votacao) (trecho : String) : Option Nat :=
 #guard placarEspecifico camaraDTQ25 "extração" == some 333
 #guard presente camaraDTQ25 "lei complementar"
 #guard placarEspecifico camaraDTQ25 "lei complementar" == none
+
+-- Parecer 174/2023–PLEN, p. 5: II na proposta e III logo depois dele.
+-- Despacho de 15/12/2023 da proposição 2403910: DTQ 29, 293 sim, 198 não,
+-- uma abstenção; texto suprimido. O denominador do quórum é 513, não 492.
+private def regraDestacada := "incidirá sobre armas e munições, exceto quando destinadas à administração pública"
+private def incidenciaUnica := "incidirá uma única vez sobre o bem ou serviço"
+private def camaraDTQ29 : Votacao := ⟨regraDestacada, .destaque regraDestacada, 293⟩
+
+-- EC 132/2023, publicação original da Câmara, art. 1º (art. 153, § 6º, I–VII).
+-- Ordem da publicação; pontuação terminal e marcação HTML omitidas.
+private def incisosPromulgados : List String := [
+  "não incidirá sobre as exportações nem sobre as operações com energia elétrica e com telecomunicações",
+  "incidirá uma única vez sobre o bem ou serviço",
+  "não integrará sua própria base de cálculo",
+  "integrará a base de cálculo dos tributos previstos nos arts. 155, II, 156, III, 156-A e 195, V",
+  "poderá ter o mesmo fato gerador e base de cálculo de outros tributos",
+  "terá suas alíquotas fixadas em lei ordinária, podendo ser específicas, por unidade de medida adotada, ou ad valorem",
+  "na extração, o imposto será cobrado independentemente da destinação, caso em que a alíquota máxima corresponderá a 1% (um por cento) do valor de mercado do produto"]
+
+open Constituicao1988.TituloIV.ProcessoLegislativo in
+#guard !(atingeTresQuintosDec camaraDTQ29.votosSim 513)
+#guard placarEspecifico camaraDTQ29 regraDestacada == some 293
+#guard !(incisosPromulgados.any (fun s => s.contains "armas e munições"))
+#guard incisosPromulgados[1]? == some incidenciaUnica  -- II promulgado, não II proposto
 
 end Teste.Rastreio153
