@@ -4,6 +4,8 @@ Repositório privado de pesquisa da **Cendar Lab** para formalizar a Constituiç
 
 Nenhum enunciado normativo conta como formalizado enquanto não estiver ancorado a uma fonte oficial verificada por SHA-256, compilado pelo kernel do Lean 4 sem `sorry` nem axiomas ocultos e auditado pelas ferramentas em C.
 
+**Ponto de pausa:** [resultado do art. 10 do ADCT e fila de retomada](docs/adct-01-a-10.md#fila-de-retomada-não-agendada-para-execução).
+
 ## Comece por aqui
 
 - [AGENTS.md](AGENTS.md) — regras obrigatórias de rigor formal, C sem Python, Git e KVM 4.
@@ -18,7 +20,7 @@ Nenhum enunciado normativo conta como formalizado enquanto não estiver ancorado
 ## Estado atual (EC 142, de 03/12/2026)
 
 - **Cobertura oficial auditada:** **278/278** artigos da Parte Permanente (`100,00%`) + **150/150** artigos do ADCT (`100,00%`).
-- **Profundidade formal (Lean 4.36.0):** `33` arquivos `.lean` (incluindo o [teste de rastreabilidade do art. 153, VIII e § 6º](testes/Rastreio153.lean)), **`301` teoremas/lemas**, `512` definições, `142` tipos, `0 sorry`, `0 axiom`, `0` arquivos Python.
+- **Profundidade formal (Lean 4.36.0):** `34` arquivos `.lean` (incluindo o [teste de rastreabilidade do art. 153, VIII e § 6º](testes/Rastreio153.lean)), **`303` teoremas/lemas**, `516` definições, `145` tipos, `0 sorry`, `0 axiom`, `0` arquivos Python.
 
 [Comparação documental da EC 132: os oito incisos do § 6º proposto e os sete promulgados](docs/rastreio-ec132-art153.md).
 

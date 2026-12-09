@@ -29,7 +29,22 @@ A matriz acima registra a situação em `67839ae`. Depois dela, o [módulo dos a
 - **Art. 6º:** distingue o requerimento dirigido ao TSE com documentos assinados e 30 parlamentares do registro provisório efetivamente concedido. Os seis meses do pedido contam da promulgação; os doze meses para as eleições sob legenda própria e os vinte e quatro para obter registro definitivo contam da formação do partido. O recorte não esgota os demais direitos, deveres e prerrogativas do § 1º.
 - **Hipóteses:** contagens distintas e assinaturas válidas são entradas, não verificações de identidade. Os intervalos são meses civis completos mais dias residuais fornecidos a partir do marco correto. A convenção do modelo exclui o dia inicial e inclui o vencimento; não converte datas nem resolve controvérsias sobre contagem de prazos. A falta de registro definitivo no prazo não produz perda antes do vencimento.
 
-Situação após o incremento: dos dez artigos, dois têm regras e provas específicas, um tem constantes e sete seguem apenas indexados ou descritos. Não houve revisão jurídica independente.
+Situação após o incremento dos arts. 3º e 6º, antes do lote do art. 10: dos dez artigos, dois têm regras e provas específicas, um tem constantes e sete seguem apenas indexados ou descritos. Não houve revisão jurídica independente.
+
+## Art. 10 e ponto de pausa — 09/12/2026
+
+O [módulo trabalhista](../Constituicao1988/ADCT/ProtecoesTrabalhistas.lean) cobre o inciso II, alíneas a/b, e a duração provisória do § 1º. Distingue confirmação da gravidez e parto, registro da candidatura e fim do mandato do empregado eleito, e a disciplina legal superveniente da licença-paternidade. Dois teoremas e 12 verificações de fronteira. O § 1º não fornece ali um dia inicial expresso: não foi inventado um. O inciso I e os §§ 2º–3º não foram modelados. Os prazos são do texto histórico, não instrução trabalhista atual.
+
+**Saldo do recorte 1º–10:** arts. 3º, 6º e 10 com regras e provas específicas (não cobertura integral); os outros sete apenas indexados ou descritos. Sem revisão independente atribuída.
+
+### Fila de retomada (não agendada para execução)
+
+1. **Outra revisão, sem alterar código:** cotejar os três módulos/recortes com as fontes e registrar divergências sobre marcos temporais. Para o art. 10, distinguir texto, legislação superveniente e jurisprudência datada. Aceite: parecer com fontes e limites, sem presumir aplicabilidade presente.
+2. **Completar a triagem do art. 10:** matriz para inciso I e §§ 2º–3º, remissões e vigência; só depois decidir quais propriedades têm enunciado verificável.
+3. **ADCT 11–20, incluindo 18-A na compilação:** confrontar original, edição atual e declarações Lean. Entregar uma linha por identificador; separar acréscimo, renumeração e ausência de prova.
+4. **Git e divulgação:** revisar em conjunto os PRs privados #3 e #4, mantendo o corte histórico de cada documento. Não abrir o repo nem preparar blog antes da revisão do histórico, fontes, licenças e autorização do titular.
+
+Pausa sem robô, publicação ou merge. Retomar pela etapa 1.
 
 ## Prioridades definidas na conferência inicial
 
