@@ -16,12 +16,12 @@ A CF/88 tem 250 artigos na parte permanente mais o ADCT (Ato das Disposições C
 - [x] Ampliar `cf88_auditar` com `--manifesto` e `--indice` para validar fontes travadas e calcular cobertura real.
 - [x] Elevar o Núcleo (com suporte a artigos com letra como Art. 156-A) e o **Título I (Arts. 1º a 4º)** para `formalizado` contra a fonte oficial travada.
 
-## Onda 2 — Poder Reformador e Processo Legislativo (Art. 59 a 69) (próxima)
-- Formalizar o processo legislativo completo (EC, LC, LO, LD, MP, DL, Resolução): iniciativa, quóruns (simples, absoluta, 3/5 em dois turnos), sanção/veto, prazos e limitações do Art. 60 (circunstanciais, formais e materiais).
-- Provar propriedades verificáveis sobre aprovação, veto, derrubada de veto e inadmissibilidade de PECs (conectando com `ClausulasPetreas.lean`).
-- **Por que atacar aqui cedo?** É a parte mais algorítmica e verificável da Constituição — testa toda a arquitetura de tipos e provas antes de escalar para capítulos maiores.
+## Onda 2 — Poder Reformador e Processo Legislativo (Art. 59 a 69) (concluída)
+- [x] Formalizar aritmética exata de quóruns constitucionais (`Quoruns.lean`: maioria simples, absoluta, 1/3, 3/5, mais da metade das Assembleias e iniciativa popular 1% / 5 Estados / 0,3%) sem ponto flutuante.
+- [x] Formalizar os **Arts. 59 a 69 completos** (`DisposicaoGeral.lean`, `EmendaConstitucional.lean`, `MedidasProvisorias.lean` com EC 32/2001, e `Leis.lean` com EC 18/1998, EC 32/2001 e EC 76/2013).
+- [x] Provar teoremas normativos e comparativos verificados pelo kernel do Lean 4 (limites circunstanciais/materiais de PEC, prazos de MP 45/60/120d, veto parcial e rejeição por maioria absoluta bicameral, contraste Art. 60 § 5º vs. Art. 67, vedação comum a LC em MP e Lei Delegada).
 
-## Onda 3 — Organização do Estado e Competências Federativas (Título III, Arts. 18 a 43)
+## Onda 3 — Organização do Estado e Competências Federativas (Título III, Arts. 18 a 43) (próxima)
 - Modelar repartição de competências da União, Estados, DF e Municípios (privativa, exclusiva, comum, concorrente e residual).
 - Provar teoremas de detecção de invasão de competência e regras de convivência entre normas gerais da União e competência suplementar dos Estados (Art. 24).
 
