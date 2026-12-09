@@ -1,0 +1,431 @@
+# Indice estruturado oficial da CF/88 (gerado por cf88_extrair em C11)
+# fonte=fontes/camara-cf88-atualizada-2026-12-09-ec142.html sha256=a7a0b393853d908e6f9dd32bf7fa7bb32dcf8918bb60c177f7d6a90c428dd3c3 ec_max=142 permanente=278 adct=150 revogados=3
+parte	artigo	titulo	vigente	paragrafos	incisos	alineas	ec_ref	resumo
+permanente	1	I	1	1	5	0	original	A República Federativa do Brasil, formada pela união indissolúvel dos Estados e Municípios e do Distrito Federal, constitui-se em Estado
+permanente	2	I	1	0	0	0	original	São Poderes da União, independentes e harmônicos entre si, o Legislativo, o Executivo e o Judiciário.
+permanente	3	I	1	0	4	0	original	Constituem objetivos fundamentais da República Federativa do Brasil:
+permanente	4	I	1	1	10	0	original	A República Federativa do Brasil rege-se nas suas relações internacionais pelos seguintes princípios:
+permanente	5	II	1	4	82	31	EC-142	Todos são iguais perante a lei, sem distinção de qualquer natureza, garantindo-se aos brasileiros e aos estrangeiros residentes no País 
+permanente	6	II	1	1	0	0	EC-114	São direitos sociais a educação, a saúde, a alimentação, o trabalho, a moradia, o transporte, o lazer, a segurança, a previdência so
+permanente	7	II	1	3	34	2	EC-141	São direitos dos trabalhadores urbanos e rurais, além de outros que visem à melhoria de sua condição social:
+permanente	8	II	1	1	8	0	original	É livre a associação profissional ou sindical, observado o seguinte:
+permanente	9	II	1	2	0	0	original	É assegurado o direito de greve, competindo aos trabalhadores decidir sobre a oportunidade de exercê-lo e sobre os interesses que devam po
+permanente	10	II	1	0	0	0	original	É assegurada a participação dos trabalhadores e empregadores nos colegiados dos órgãos públicos em que seus interesses profissionais o
+permanente	11	II	1	0	0	0	original	Nas empresas de mais de duzentos empregados, é assegurada a eleição de um representante destes com a finalidade exclusiva de promover-lhe
+permanente	12	II	1	5	11	7	EC-131	São brasileiros:
+permanente	13	II	1	2	0	0	original	A língua portuguesa é o idioma oficial da República Federativa do Brasil.
+permanente	14	II	1	13	13	7	EC-111	A soberania popular será exercida pelo sufrágio universal e pelo voto direto e secreto, com valor igual para todos, e, nos termos da lei, 
+permanente	15	II	1	0	6	0	EC-142	É vedada a cassação de direitos políticos, cuja perda ou suspensão só se dará nos casos de:
+permanente	16	II	1	0	0	0	EC-4	A lei que alterar o processo eleitoral entrará em vigor na data de sua publicação, não se aplicando à eleição que ocorra até um ano 
+permanente	17	II	1	9	6	0	EC-133	É livre a criação, fusão, incorporação e extinção de partidos políticos, resguardados a soberania nacional, o regime democrático, 
+permanente	18	III	1	4	0	0	EC-15	A organização político-administrativa da República Federativa do Brasil compreende a União, os Estados, o Distrito Federal e os Municí
+permanente	19	III	1	0	3	0	original	É vedado à União, aos Estados, ao Distrito Federal e aos Municípios:
+permanente	20	III	1	2	11	0	EC-102	São bens da União:
+permanente	21	III	1	0	26	10	EC-118	Compete à União:
+permanente	22	III	1	1	31	0	EC-142	Compete privativamente à União legislar sobre:
+permanente	23	III	1	1	15	0	EC-142	É competência comum da União, dos Estados, do Distrito Federal e dos Municípios:
+permanente	24	III	1	4	20	0	EC-142	Compete à União, aos Estados e ao Distrito Federal legislar concorrentemente sobre:
+permanente	25	III	1	3	0	0	EC-5	Os Estados organizam-se e regem-se pelas Constituições e leis que adotarem, observados os princípios desta Constituição.
+permanente	26	III	1	0	4	0	original	Incluem-se entre os bens dos Estados:
+permanente	27	III	1	4	0	0	EC-19	O número de Deputados à Assembléia Legislativa corresponderá ao triplo da representação do Estado na Câmara dos Deputados e, atingido
+permanente	28	III	1	2	0	0	EC-111	A eleição do Governador e do Vice-Governador de Estado, para mandato de 4 (quatro) anos, realizar-se-á no primeiro domingo de outubro, em
+permanente	29	III	1	0	14	30	EC-58	O Município reger-se-á por lei orgânica, votada em dois turnos, com o interstício mínimo de dez dias, e aprovada por dois terços dos m
+permanente	29-A	III	1	3	9	0	EC-109	O total da despesa do Poder Legislativo Municipal, incluídos os subsídios dos Vereadores e os demais gastos com pessoal inativo e pensioni
+permanente	30	III	1	0	9	0	EC-53	Compete aos Municípios:
+permanente	31	III	1	4	0	0	EC-139	A fiscalização do Município será exercida pelo Poder Legislativo municipal, mediante controle externo, e pelos sistemas de controle inte
+permanente	32	III	1	4	0	0	EC-104	O Distrito Federal, vedada sua divisão em Municípios, reger-se-á por lei orgânica, votada em dois turnos com interstício mínimo de dez
+permanente	33	III	1	3	0	0	original	A lei disporá sobre a organização administrativa e judiciária dos Territórios.
+permanente	34	III	1	0	7	7	EC-29	A União não intervirá nos Estados nem no Distrito Federal, exceto para:
+permanente	35	III	1	0	4	0	EC-29	O Estado não intervirá em seus Municípios, nem a União nos Municípios localizados em Território Federal, exceto quando:
+permanente	36	III	1	4	4	0	EC-45	A decretação da intervenção dependerá:
+permanente	37	III	1	18	28	3	EC-138	A administração pública direta e indireta de qualquer dos Poderes da União, dos Estados, do Distrito Federal e dos Municípios obedecer
+permanente	38	III	1	0	5	0	EC-103	Ao servidor público da administração direta, autárquica e fundacional, no exercício de mandato eletivo, aplicam-se as seguintes disposi
+permanente	39	III	1	9	3	0	EC-103	A União, os Estados, o Distrito Federal e os Municípios instituirão, no âmbito de sua competência, regime jurídico único e planos de 
+permanente	40	III	1	26	13	0	EC-142	O regime próprio de previdência social dos servidores titulares de cargos efetivos terá caráter contributivo e solidário, mediante cont
+permanente	41	III	1	4	3	0	EC-19	São estáveis após três anos de efetivo exercício os servidores nomeados para cargo de provimento efetivo em virtude de concurso públic
+permanente	42	III	1	3	0	0	EC-101	Os membros das Polícias Militares e Corpos de Bombeiros Militares, instituições organizadas com base na hierarquia e disciplina, são mil
+permanente	43	III	1	4	6	0	EC-132	Para efeitos administrativos, a União poderá articular sua ação em um mesmo complexo geoeconômico e social, visando a seu desenvolvimen
+permanente	44	IV	1	1	0	0	original	O Poder Legislativo é exercido pelo Congresso Nacional, que se compõe da Câmara dos Deputados e do Senado Federal.
+permanente	45	IV	1	2	0	0	original	A Câmara dos Deputados compõe-se de representantes do povo, eleitos, pelo sistema proporcional, em cada Estado, em cada Território e no D
+permanente	46	IV	1	3	0	0	original	O Senado Federal compõe-se de representantes dos Estados e do Distrito Federal, eleitos segundo o princípio majoritário.
+permanente	47	IV	1	0	0	0	original	Salvo disposição constitucional em contrário, as deliberações de cada Casa e de suas comissões serão tomadas por maioria dos votos, p
+permanente	48	IV	1	0	15	0	EC-69	Cabe ao Congresso Nacional, com a sanção do Presidente da República, não exigida esta para o especificado nos arts. 49, 51 e 52, dispor 
+permanente	49	IV	1	0	20	0	EC-142	É da competência exclusiva do Congresso Nacional:
+permanente	50	IV	1	2	0	0	EC-132	A Câmara dos Deputados e o Senado Federal, ou qualquer de suas Comissões, poderão convocar Ministro de Estado, quaisquer titulares de ór
+permanente	51	IV	1	0	5	0	EC-19	Compete privativamente à Câmara dos Deputados:
+permanente	52	IV	1	1	15	6	EC-45	Compete privativamente ao Senado Federal:
+permanente	53	IV	1	8	0	0	EC-35	Os Deputados e Senadores são invioláveis, civil e penalmente, por quaisquer de suas opiniões, palavras e votos. (“Caput” do artigo co
+permanente	54	IV	1	0	2	6	original	Os Deputados e Senadores não poderão:
+permanente	55	IV	1	4	6	0	EC-76	Perderá o mandato o Deputado ou Senador:
+permanente	56	IV	1	3	2	0	original	Não perderá o mandato o Deputado ou Senador:
+permanente	57	IV	1	8	6	0	EC-50	O Congresso Nacional reunir-se-á, anualmente, na Capital Federal, de 2 de fevereiro a 17 de julho e de 1º de agosto a 22 de dezembro. (“
+permanente	58	IV	1	4	6	0	original	O Congresso Nacional e suas Casas terão comissões permanentes e temporárias, constituídas na forma e com as atribuições previstas no r
+permanente	59	IV	1	1	7	0	original	O processo legislativo compreende a elaboração de:
+permanente	60	IV	1	5	7	0	original	A Constituição poderá ser emendada mediante proposta:
+permanente	61	IV	1	2	2	6	EC-32	A iniciativa das leis complementares e ordinárias cabe a qualquer membro ou comissão da Câmara dos Deputados, do Senado Federal ou do Con
+permanente	62	IV	1	12	4	4	EC-32	Em caso de relevância e urgência, o Presidente da República poderá adotar medidas provisórias, com força de lei, devendo submetê-las 
+permanente	63	IV	1	0	2	0	original	Não será admitido aumento da despesa prevista:
+permanente	64	IV	1	4	0	0	EC-32	A discussão e votação dos projetos de lei de iniciativa do Presidente da República, do Supremo Tribunal Federal e dos Tribunais Superior
+permanente	65	IV	1	1	0	0	original	O projeto de lei aprovado por uma Casa será revisto pela outra, em um só turno de discussão e votação, e enviado à sanção ou promulg
+permanente	66	IV	1	7	0	0	EC-76	A Casa na qual tenha sido concluída a votação enviará o projeto de lei ao Presidente da República, que, aquiescendo, o sancionará.
+permanente	67	IV	1	0	0	0	original	A matéria constante de projeto de lei rejeitado somente poderá constituir objeto de novo projeto, na mesma sessão legislativa, mediante p
+permanente	68	IV	1	3	3	0	original	As leis delegadas serão elaboradas pelo Presidente da República, que deverá solicitar a delegação ao Congresso Nacional.
+permanente	69	IV	1	0	0	0	original	As leis complementares serão aprovadas por maioria absoluta.
+permanente	70	IV	1	1	0	0	EC-19	A fiscalização contábil, financeira, orçamentária, operacional e patrimonial da União e das entidades da administração direta e indi
+permanente	71	IV	1	4	11	0	original	O controle externo, a cargo do Congresso Nacional, será exercido com o auxílio do Tribunal de Contas da União, ao qual compete:
+permanente	72	IV	1	2	0	0	original	A comissão mista permanente a que se refere o art. 166, § 1º, diante de indícios de despesas não autorizadas, ainda que sob a forma de 
+permanente	73	IV	1	4	6	0	EC-122	O Tribunal de Contas da União, integrado por nove Ministros, tem sede no Distrito Federal, quadro próprio de pessoal e jurisdição em tod
+permanente	74	IV	1	2	4	0	original	Os Poderes Legislativo, Executivo e Judiciário manterão, de forma integrada, sistema de controle interno com a finalidade de:
+permanente	75	IV	1	1	0	0	EC-139	Os Tribunais de Contas são instituições permanentes, essenciais ao exercício do controle externo, e as normas estabelecidas nesta Seçã
+permanente	76	IV	1	0	0	0	original	O Poder Executivo é exercido pelo Presidente da República, auxiliado pelos Ministros de Estado.
+permanente	77	IV	1	5	0	0	EC-16	A eleição do Presidente e do Vice-Presidente da República realizar-se-á, simultaneamente, no primeiro domingo de outubro, em primeiro tu
+permanente	78	IV	1	1	0	0	original	O Presidente e o Vice-Presidente da República tomarão posse em sessão do Congresso Nacional, prestando o compromisso de manter, defender 
+permanente	79	IV	1	1	0	0	original	Substituirá o Presidente, no caso de impedimento, e suceder-lhe-á, no de vaga, o Vice-Presidente.
+permanente	80	IV	1	0	0	0	original	Em caso de impedimento do Presidente e do Vice-Presidente, ou vacância dos respectivos cargos, serão sucessivamente chamados ao exercício
+permanente	81	IV	1	2	0	0	original	Vagando os cargos de Presidente e Vice-Presidente da República, far-se-á eleição noventa dias depois de aberta a última vaga.
+permanente	82	IV	1	0	0	0	EC-111	O mandato do Presidente da República é de 4 (quatro) anos e terá início em 5 de janeiro do ano seguinte ao de sua eleição (Artigo com 
+permanente	83	IV	1	0	0	0	original	O Presidente e o Vice-Presidente da República não poderão, sem licença do Congresso Nacional, ausentar-se do País por período superior
+permanente	84	IV	1	1	29	2	EC-142	Compete privativamente ao Presidente da República:
+permanente	85	IV	1	1	7	0	original	São crimes de responsabilidade os atos do Presidente da República que atentem contra a Constituição Federal e, especialmente, contra:
+permanente	86	IV	1	4	2	0	original	Admitida a acusação contra o Presidente da República, por dois terços da Câmara dos Deputados, será ele submetido a julgamento perante
+permanente	87	IV	1	1	4	0	original	Os Ministros de Estado serão escolhidos dentre brasileiros maiores de vinte e um anos e no exercício dos direitos políticos.
+permanente	88	IV	1	0	0	0	EC-32	A lei disporá sobre a criação e extinção de Ministérios e órgãos da administração pública. (Artigo com redação dada pela Emenda
+permanente	89	IV	1	0	7	0	original	O Conselho da República é órgão superior de consulta do Presidente da República, e dele participam:
+permanente	90	IV	1	2	2	0	original	Compete ao Conselho da República pronunciar-se sobre:
+permanente	91	IV	1	2	12	0	EC-23	O Conselho de Defesa Nacional é órgão de consulta do Presidente da República nos assuntos relacionados com a soberania nacional e a defe
+permanente	92	IV	1	2	9	0	EC-92	São órgãos do Poder Judiciário:
+permanente	93	IV	1	0	17	5	EC-130	Lei complementar, de iniciativa do Supremo Tribunal Federal, disporá sobre o Estatuto da Magistratura, observados os seguintes princípios:
+permanente	94	IV	1	1	0	0	original	Um quinto dos lugares dos Tribunais Regionais Federais, dos tribunais dos Estados, e do Distrito Federal e Territórios será composto de me
+permanente	95	IV	1	1	8	0	EC-45	Os juízes gozam das seguintes garantias:
+permanente	96	IV	1	1	3	10	EC-134	Compete privativamente:
+permanente	97	IV	1	0	0	0	original	Somente pelo voto da maioria absoluta de seus membros ou dos membros do respectivo órgão especial poderão os tribunais declarar a inconst
+permanente	98	IV	1	2	2	0	EC-45	A União, no Distrito Federal e nos Territórios, e os Estados criarão:
+permanente	99	IV	1	5	2	0	EC-45	Ao Poder Judiciário é assegurada autonomia administrativa e financeira.
+permanente	100	IV	1	31	27	0	EC-136	Os pagamentos devidos pelas Fazendas Públicas Federal, Estaduais, Distrital e Municipais, em virtude de sentença judiciária, far-se-ão e
+permanente	101	IV	1	1	0	0	EC-122	O Supremo Tribunal Federal compõe-se de onze Ministros, escolhidos dentre cidadãos com mais de trinta e cinco e menos de setenta anos de i
+permanente	102	IV	1	3	3	23	EC-45	Compete ao Supremo Tribunal Federal, precipuamente, a guarda da Constituição, cabendo-lhe:
+permanente	103	IV	1	4	9	0	EC-45	Podem propor a ação direta de inconstitucionalidade e a ação declaratória de constitucionalidade: (“Caput” do artigo com redação 
+permanente	103-A	IV	1	3	0	0	EC-45	O Supremo Tribunal Federal poderá, de ofício ou por provocação, mediante decisão de dois terços dos seus membros, após reiteradas dec
+permanente	103-B	IV	1	7	23	0	EC-142	O Conselho Nacional de Justiça compõe-se de 15 (quinze) membros com mandato de 2 (dois) anos, admitida 1 (uma) recondução, sendo: ("Capu
+permanente	104	IV	1	1	2	0	EC-122	O Superior Tribunal de Justiça compõe-se de, no mínimo, trinta e três Ministros.
+permanente	105	IV	1	3	11	16	EC-132	Compete ao Superior Tribunal de Justiça:
+permanente	106	IV	1	0	2	0	original	São órgãos da Justiça Federal:
+permanente	107	IV	1	3	2	0	EC-122	Os Tribunais Regionais Federais compõem-se de, no mínimo, sete juízes, recrutados, quando possível, na respectiva região e nomeados pel
+permanente	108	IV	1	0	2	5	original	Compete aos Tribunais Regionais Federais:
+permanente	109	IV	1	5	12	0	EC-103	Aos juízes federais compete processar e julgar:
+permanente	110	IV	1	1	0	0	EC-92	Cada Estado, bem como o Distrito Federal, constituirá uma seção judiciária, que terá por sede a respectiva capital, e varas localizadas
+permanente	111	IV	1	3	3	0	EC-45	São órgãos da Justiça do Trabalho:
+permanente	111-A	IV	1	3	4	0	EC-122	O Tribunal Superior do Trabalho compõe-se de vinte e sete Ministros, escolhidos dentre brasileiros com mais de trinta e cinco e menos de se
+permanente	112	IV	1	0	0	0	EC-45	A lei criará varas da Justiça do Trabalho, podendo, nas comarcas não abrangidas por sua jurisdição, atribuí-la aos juízes de direito,
+permanente	113	IV	1	0	0	0	EC-24	A lei disporá sobre a constituição, investidura, jurisdição, competência, garantias e condições de exercício dos órgãos da Justi
+permanente	114	IV	1	3	9	0	EC-45	Compete à Justiça do Trabalho processar e julgar: (“Caput” do artigo com redação dada pela Emenda Constitucional nº 45, de 2004)
+permanente	115	IV	1	2	2	0	EC-122	Os Tribunais Regionais do Trabalho compõem-se de, no mínimo, sete juízes, recrutados, quando possível, na respectiva região e nomeados 
+permanente	116	IV	1	1	0	0	EC-24	Nas Varas do Trabalho, a jurisdição será exercida por um juiz singular. (“Caput” do artigo com redação dada pela Emenda Constitucio
+permanente	117	IV	0	0	0	0	EC-24	(Revogado pela Emenda Constitucional nº 24, de 1999)
+permanente	118	IV	1	0	4	0	original	São órgãos da Justiça Eleitoral:
+permanente	119	IV	1	1	2	2	original	O Tribunal Superior Eleitoral compor-se-á, no mínimo, de sete membros, escolhidos:
+permanente	120	IV	1	2	3	2	original	Haverá um Tribunal Regional Eleitoral na capital de cada Estado e no Distrito Federal.
+permanente	121	IV	1	4	5	0	original	Lei complementar disporá sobre a organização e competência dos Tribunais, dos juízes de direito e das Juntas Eleitorais.
+permanente	122	IV	1	0	2	0	original	São órgãos da Justiça Militar:
+permanente	123	IV	1	1	2	0	EC-122	O Superior Tribunal Militar compor-se-á de quinze Ministros vitalícios, nomeados pelo Presidente da República, depois de aprovada a indic
+permanente	124	IV	1	1	0	0	original	À Justiça Militar compete processar e julgar os crimes militares definidos em lei.
+permanente	125	IV	1	7	0	0	EC-45	Os Estados organizarão sua Justiça, observados os princípios estabelecidos nesta Constituição.
+permanente	126	IV	1	1	0	0	EC-45	Para dirimir conflitos fundiários, o Tribunal de Justiça proporá a criação de varas especializadas, com competência exclusiva para que
+permanente	127	IV	1	6	0	0	EC-45	O Ministério Público é instituição permanente, essencial à função jurisdicional do Estado, incumbindo-lhe a defesa da ordem jurídic
+permanente	128	IV	1	6	4	13	EC-45	O Ministério Público abrange:
+permanente	129	IV	1	5	9	0	EC-45	São funções institucionais do Ministério Público:
+permanente	130	IV	1	0	0	0	original	Aos membros do Ministério Público junto aos Tribunais de Contas aplicam-se as disposições desta Seção pertinentes a direitos, vedaçõ
+permanente	130-A	IV	1	5	14	0	EC-142	O Conselho Nacional do Ministério Público compõe-se de quatorze membros nomeados pelo Presidente da República, depois de aprovada a esco
+permanente	131	IV	1	3	0	0	original	A Advocacia-Geral da União é a instituição que, diretamente ou através de órgão vinculado, representa a União, judicial e extrajudic
+permanente	132	IV	1	1	0	0	EC-80	Os Procuradores dos Estados e do Distrito Federal, organizados em carreira, na qual o ingresso dependerá de concurso público de provas e t
+permanente	133	IV	1	0	0	0	EC-80	O advogado é indispensável à administração da justiça, sendo inviolável por seus atos e manifestações no exercício da profissão, 
+permanente	134	IV	1	4	0	0	EC-80	A Defensoria Pública é instituição permanente, essencial à função jurisdicional do Estado, incumbindo-lhe, como expressão e instrume
+permanente	135	IV	1	0	0	0	EC-19	Os servidores integrantes das carreiras disciplinadas nas Seções II e III deste Capítulo serão remunerados na forma do art. 39, § 4º. 
+permanente	136	V	1	7	6	3	original	O Presidente da República pode, ouvidos o Conselho da República e o Conselho de Defesa Nacional, decretar estado de defesa para preservar 
+permanente	137	V	1	1	2	0	original	O Presidente da República pode, ouvidos o Conselho da República e o Conselho de Defesa Nacional, solicitar ao Congresso Nacional autoriza
+permanente	138	V	1	3	0	0	original	O decreto do estado de sítio indicará sua duração, as normas necessárias a sua execução e as garantias constitucionais que ficarão s
+permanente	139	V	1	1	7	0	original	Na vigência do estado de sítio decretado com fundamento no art. 137, I, só poderão ser tomadas contra as pessoas as seguintes medidas:
+permanente	140	V	1	0	0	0	original	A Mesa do Congresso Nacional, ouvidos os líderes partidários, designará Comissão composta de cinco de seus membros para acompanhar e fis
+permanente	141	V	1	1	0	0	original	Cessado o estado de defesa ou o estado de sítio, cessarão também seus efeitos, sem prejuízo da responsabilidade pelos ilícitos cometido
+permanente	142	V	1	3	10	0	EC-77	As Forças Armadas, constituídas pela Marinha, pelo Exército e pela Aeronáutica, são instituições nacionais permanentes e regulares, o
+permanente	143	V	1	2	0	0	EC-142	O serviço militar é obrigatório nos termos da lei.
+permanente	144	V	1	20	24	6	EC-142	A segurança pública, dever do Estado, direito e responsabilidade de todos, é exercida em regime de cooperação federativa, para a preser
+permanente	144-A	V	1	5	8	3	EC-142	Os órgãos de segurança pública articular-se-ão em regime de cooperação federativa, por meio do Sistema Único de Segurança Pública,
+permanente	144-B	V	1	0	5	0	EC-142	O Sistema de Políticas Penais é o conjunto de órgãos, instituições e políticas públicas destinadas à custódia, à ordem e à disci
+permanente	145	VI	1	4	3	0	EC-132	A União, os Estados, o Distrito Federal e os Municípios poderão instituir os seguintes tributos:
+permanente	146	VI	1	3	9	4	EC-132	Cabe à lei complementar:
+permanente	146-A	VI	1	0	0	0	EC-42	Lei complementar poderá estabelecer critérios especiais de tributação, com o objetivo de prevenir desequilíbrios da concorrência, sem 
+permanente	147	VI	1	0	0	0	original	Competem à União, em Território Federal, os impostos estaduais e, se o Território não for dividido em Municípios, cumulativamente, os 
+permanente	148	VI	1	1	2	0	original	A União, mediante lei complementar, poderá instituir empréstimos compulsórios:
+permanente	149	VI	1	7	3	2	EC-103	Compete exclusivamente à União instituir contribuições sociais, de intervenção no domínio econômico e de interesse das categorias pr
+permanente	149-A	VI	1	1	0	0	EC-132	Os Municípios e o Distrito Federal poderão instituir contribuição, na forma das respectivas leis, para o custeio, a expansão e a melhor
+permanente	149-B	VI	1	1	4	0	EC-132	Os tributos previstos nos arts. 156-A e 195, V, observarão as mesmas regras em relação a:
+permanente	149-C	VI	1	3	0	0	EC-132	O produto da arrecadação do imposto previsto no art. 156-A e da contribuição prevista no art. 195, V, incidentes sobre operações contr
+permanente	150	VI	1	7	6	8	EC-132	Sem prejuízo de outras garantias asseguradas ao contribuinte, é vedado à União, aos Estados, ao Distrito Federal e aos Municípios:
+permanente	151	VI	1	0	3	0	original	É vedado à União:
+permanente	152	VI	1	0	0	0	original	É vedado aos Estados, ao Distrito Federal e aos Municípios estabelecer diferença tributária entre bens e serviços, de qualquer natureza
+permanente	153	VI	1	6	26	0	EC-132	Compete à União instituir impostos sobre:
+permanente	154	VI	1	0	2	0	original	A União poderá instituir:
+permanente	155	VI	1	6	29	33	EC-137	Compete aos Estados e ao Distrito Federal instituir impostos sobre: (“Caput” do artigo com redação dada pela Emenda Constitucional nº
+permanente	156	VI	1	5	12	0	EC-132	Compete aos Municípios instituir impostos sobre:
+permanente	156-A	VI	1	13	34	15	EC-132	Lei complementar instituirá imposto sobre bens e serviços de competência compartilhada entre Estados, Distrito Federal e Municípios.
+permanente	156-B	VI	1	8	14	4	EC-132	Os Estados, o Distrito Federal e os Municípios exercerão de forma integrada, exclusivamente por meio do Comitê Gestor do Imposto sobre Be
+permanente	157	VI	1	0	2	0	original	Pertencem aos Estados e ao Distrito Federal:
+permanente	158	VI	1	2	10	2	EC-132	Pertencem aos Municípios:
+permanente	159	VI	1	4	3	6	EC-132	A União entregará:
+permanente	159-A	VI	1	5	5	0	EC-132	Fica instituído o Fundo Nacional de Desenvolvimento Regional, com o objetivo de reduzir as desigualdades regionais e sociais, nos termos do
+permanente	160	VI	1	2	2	0	EC-113	É vedada a retenção ou qualquer restrição à entrega e ao emprego dos recursos atribuídos, nesta Seção, aos Estados, ao Distrito Fed
+permanente	161	VI	1	1	3	0	EC-132	Cabe à lei complementar:
+permanente	162	VI	1	1	0	0	original	A União, os Estados, o Distrito Federal e os Municípios divulgarão, até o último dia do mês subseqüente ao da arrecadação, os monta
+permanente	163	VI	1	1	9	5	EC-135	Lei complementar disporá sobre:
+permanente	163-A	VI	1	0	0	0	EC-108	A União, os Estados, o Distrito Federal e os Municípios disponibilizarão suas informações e dados contábeis, orçamentários e fiscais
+permanente	164	VI	1	3	0	0	original	A competência da União para emitir moeda será exercida exclusivamente pelo banco central.
+permanente	164-A	VI	1	1	0	0	EC-109	A União, os Estados, o Distrito Federal e os Municípios devem conduzir suas políticas fiscais de forma a manter a dívida pública em ní
+permanente	165	VI	1	22	12	0	EC-136	Leis de iniciativa do Poder Executivo estabelecerão:
+permanente	166	VI	1	21	9	5	EC-126	Os projetos de lei relativos ao plano plurianual, às diretrizes orçamentárias, ao orçamento anual e aos créditos adicionais serão apre
+permanente	166-A	VI	1	5	9	0	EC-105	As emendas individuais impositivas apresentadas ao projeto de lei orçamentária anual poderão alocar recursos a Estados, ao Distrito Feder
+permanente	167	VI	1	7	14	0	EC-132	São vedados:
+permanente	167-A	VI	1	6	17	4	EC-109	Apurado que, no período de 12 (doze) meses, a relação entre despesas correntes e receitas correntes supera 95% (noventa e cinco por cento
+permanente	167-B	VI	1	0	0	0	EC-109	Durante a vigência de estado de calamidade pública de âmbito nacional, decretado pelo Congresso Nacional por iniciativa privativa do Pres
+permanente	167-C	VI	1	0	0	0	EC-109	Com o propósito exclusivo de enfrentamento da calamidade pública e de seus efeitos sociais e econômicos, no seu período de duração, o 
+permanente	167-D	VI	1	1	0	0	EC-109	As proposições legislativas e os atos do Poder Executivo com propósito exclusivo de enfrentar a calamidade e suas consequências sociais 
+permanente	167-E	VI	1	0	0	0	EC-109	Fica dispensada, durante a integralidade do exercício financeiro em que vigore a calamidade pública de âmbito nacional, a observância do
+permanente	167-F	VI	1	2	5	0	EC-109	Durante a vigência da calamidade pública de âmbito nacional de que trata o art. 167-B desta Constituição:
+permanente	167-G	VI	1	3	0	0	EC-109	Na hipótese de que trata o art. 167-B, aplicam-se à União, até o término da calamidade pública, as vedações previstas no art. 167-A 
+permanente	168	VI	1	2	0	0	EC-109	Os recursos correspondentes às dotações orçamentárias, compreendidos os créditos suplementares e especiais, destinados aos órgãos do
+permanente	169	VI	1	7	4	0	EC-109	A despesa com pessoal ativo e inativo e pensionistas da União, dos Estados, do Distrito Federal e dos Municípios não pode exceder os limi
+permanente	170	VII	1	1	9	0	EC-42	A ordem econômica, fundada na valorização do trabalho humano e na livre iniciativa, tem por fim assegurar a todos existência digna, conf
+permanente	171	VII	0	0	0	0	EC-6	(Revogado pela Emenda Constitucional nº 6, de 1995)
+permanente	172	VII	1	0	0	0	original	A lei disciplinará, com base no interesse nacional, os investimentos de capital estrangeiro, incentivará os reinvestimentos e regulará a 
+permanente	173	VII	1	5	5	0	EC-19	Ressalvados os casos previstos nesta Constituição, a exploração direta de atividade econômica pelo Estado só será permitida quando ne
+permanente	174	VII	1	4	0	0	original	Como agente normativo e regulador da atividade econômica, o Estado exercerá, na forma da lei, as funções de fiscalização, incentivo e 
+permanente	175	VII	1	1	4	0	original	Incumbe ao poder público, na forma da lei, diretamente ou sob regime de concessão ou permissão, sempre através de licitação, a presta
+permanente	176	VII	1	4	0	0	EC-6	As jazidas, em lavra ou não, e demais recursos minerais e os potenciais de energia hidráulica constituem propriedade distinta da do solo, 
+permanente	177	VII	1	4	10	6	EC-132	Constituem monopólio da União:
+permanente	178	VII	1	1	0	0	EC-7	A lei disporá sobre a ordenação dos transportes aéreo, aquático e terrestre, devendo, quanto à ordenação do transporte internacional
+permanente	179	VII	1	0	0	0	original	A União, os Estados, o Distrito Federal e os Municípios dispensarão às microempresas e às empresas de pequeno porte, assim definidas em
+permanente	180	VII	1	0	0	0	original	A União, os Estados, o Distrito Federal e os Municípios promoverão e incentivarão o turismo como fator de desenvolvimento social e econ
+permanente	181	VII	1	0	0	0	original	O atendimento de requisição de documento ou informação de natureza comercial, feita por autoridade administrativa ou judiciária estrang
+permanente	182	VII	1	4	3	0	original	A política de desenvolvimento urbano, executada pelo poder público municipal, conforme diretrizes gerais fixadas em lei, tem por objetivo 
+permanente	183	VII	1	3	0	0	original	Aquele que possuir como sua área urbana de até duzentos e cinqüenta metros quadrados, por cinco anos, ininterruptamente e sem oposição,
+permanente	184	VII	1	5	0	0	original	Compete à União desapropriar por interesse social, para fins de reforma agrária, o imóvel rural que não esteja cumprindo sua função s
+permanente	185	VII	1	1	2	0	original	São insuscetíveis de desapropriação para fins de reforma agrária:
+permanente	186	VII	1	0	4	0	original	A função social é cumprida quando a propriedade rural atende, simultaneamente, segundo critérios e graus de exigência estabelecidos em 
+permanente	187	VII	1	2	8	0	original	A política agrícola será planejada e executada na forma da lei, com a participação efetiva do setor de produção, envolvendo produtore
+permanente	188	VII	1	2	0	0	original	A destinação de terras públicas e devolutas será compatibilizada com a política agrícola e com o plano nacional de reforma agrária.
+permanente	189	VII	1	1	0	0	original	Os beneficiários da distribuição de imóveis rurais pela reforma agrária receberão títulos de domínio ou de concessão de uso, inegoc
+permanente	190	VII	1	0	0	0	original	A lei regulará e limitará a aquisição ou o arrendamento de propriedade rural por pessoa física ou jurídica estrangeira e estabelecerá
+permanente	191	VII	1	1	0	0	original	Aquele que, não sendo proprietário de imóvel rural ou urbano, possua como seu, por cinco anos ininterruptos, sem oposição, área de ter
+permanente	192	VII	1	3	8	2	EC-40	O sistema financeiro nacional, estruturado de forma a promover o desenvolvimento equilibrado do País e a servir aos interesses da coletivid
+permanente	193	VIII	1	1	0	0	EC-108	A ordem social tem como base o primado do trabalho, e como objetivo o bem-estar e a justiça sociais.
+permanente	194	VIII	1	1	7	0	EC-103	A seguridade social compreende um conjunto integrado de ações de iniciativa dos poderes públicos e da sociedade, destinadas a assegurar o
+permanente	195	VIII	1	19	5	3	EC-132	A seguridade social será financiada por toda a sociedade, de forma direta e indireta, nos termos da lei, mediante recursos provenientes dos
+permanente	196	VIII	1	0	0	0	original	A saúde é direito de todos e dever do Estado, garantido mediante políticas sociais e econômicas que visem à redução do risco de doen
+permanente	197	VIII	1	0	0	0	original	São de relevância pública as ações e serviços de saúde, cabendo ao poder público dispor, nos termos da lei, sobre sua regulamentaç
+permanente	198	VIII	1	17	11	0	EC-140	As ações e serviços públicos de saúde integram uma rede regionalizada e hierarquizada e constituem um sistema único, organizado de aco
+permanente	199	VIII	1	4	0	0	original	A assistência à saúde é livre à iniciativa privada.
+permanente	200	VIII	1	0	8	0	EC-85	Ao sistema único de saúde compete, além de outras atribuições, nos termos da lei:
+permanente	201	VIII	1	18	9	0	EC-140	A previdência social será organizada sob a forma do Regime Geral de Previdência Social, de caráter contributivo e de filiação obrigat
+permanente	202	VIII	1	6	0	0	EC-103	O regime de previdência privada, de caráter complementar e organizado de forma autônoma em relação ao regime geral de previdência soci
+permanente	203	VIII	1	0	6	0	EC-114	A assistência social será prestada a quem dela necessitar, independentemente de contribuição à seguridade social, e tem por objetivos:
+permanente	204	VIII	1	1	5	0	EC-42	As ações governamentais na área da assistência social serão realizadas com recursos do orçamento da seguridade social, previstos no ar
+permanente	205	VIII	1	0	0	0	original	A educação, direito de todos e dever do Estado e da família, será promovida e incentivada com a colaboração da sociedade, visando ao p
+permanente	206	VIII	1	1	9	0	EC-108	O ensino será ministrado com base nos seguintes princípios:
+permanente	207	VIII	1	2	0	0	EC-11	As universidades gozam de autonomia didático-científica, administrativa e de gestão financeira e patrimonial, e obedecerão ao princípio
+permanente	208	VIII	1	3	7	0	EC-59	O dever do Estado com a educação será efetivado mediante a garantia de:
+permanente	209	VIII	1	0	2	0	original	O ensino é livre à iniciativa privada, atendidas as seguintes condições:
+permanente	210	VIII	1	2	0	0	original	Serão fixados conteúdos mínimos para o ensino fundamental, de maneira a assegurar formação básica comum e respeito aos valores cultura
+permanente	211	VIII	1	7	0	0	EC-108	A União, os Estados, o Distrito Federal e os Municípios organizarão em regime de colaboração seus sistemas de ensino.
+permanente	212	VIII	1	9	0	0	EC-108	A União aplicará, anualmente, nunca menos de dezoito, e os Estados, o Distrito Federal e os Municípios vinte e cinco por cento, no mínim
+permanente	212-A	VIII	1	3	18	11	EC-135	Os Estados, o Distrito Federal e os Municípios destinarão parte dos recursos a que se refere o caput do art. 212 desta Constituição à m
+permanente	213	VIII	1	2	2	0	EC-85	Os recursos públicos serão destinados às escolas públicas, podendo ser dirigidos a escolas comunitárias, confessionais ou filantrópica
+permanente	214	VIII	1	0	6	0	EC-59	A lei estabelecerá o plano nacional de educação, de duração decenal, com o objetivo de articular o sistema nacional de educação em re
+permanente	215	VIII	1	3	5	0	EC-48	O Estado garantirá a todos o pleno exercício dos direitos culturais e acesso às fontes da cultura nacional, e apoiará e incentivará a v
+permanente	216	VIII	1	6	8	0	EC-42	Constituem patrimônio cultural brasileiro os bens de natureza material e imaterial, tomados individualmente ou em conjunto, portadores de r
+permanente	216-A	VIII	1	4	21	0	EC-71	O Sistema Nacional de Cultura, organizado em regime de colaboração, de forma descentralizada e participativa, institui um processo de gest
+permanente	217	VIII	1	3	4	0	EC-85	É dever do Estado fomentar práticas desportivas formais e não formais, como direito de cada um, observados:
+permanente	218	VIII	1	7	0	0	EC-85	O Estado promoverá e incentivará o desenvolvimento científico, a pesquisa, a capacitação científica e tecnológica e a inovação. (
+permanente	219	VIII	1	1	0	0	EC-85	O mercado interno integra o patrimônio nacional e será incentivado de modo a viabilizar o desenvolvimento cultural e sócio-econômico, o 
+permanente	219-A	VIII	1	0	0	0	EC-85	A União, os Estados, o Distrito Federal e os Municípios poderão firmar instrumentos de cooperação com órgãos e entidades públicos e 
+permanente	219-B	VIII	1	2	0	0	EC-85	O Sistema Nacional de Ciência, Tecnologia e Inovação será organizado em regime de colaboração entre entes, tanto públicos quanto priv
+permanente	220	VIII	1	6	2	0	original	A manifestação do pensamento, a criação, a expressão e a informação, sob qualquer forma, processo ou veículo não sofrerão qualquer
+permanente	221	VIII	1	0	4	0	original	A produção e a programação das emissoras de rádio e televisão atenderão aos seguintes princípios:
+permanente	222	VIII	1	5	0	0	EC-36	A propriedade de empresa jornalística e de radiodifusão sonora e de sons e imagens é privativa de brasileiros natos ou naturalizados há 
+permanente	223	VIII	1	5	0	0	original	Compete ao Poder Executivo outorgar e renovar concessão, permissão e autorização para o serviço de radiodifusão sonora e de sons e ima
+permanente	224	VIII	1	0	0	0	original	Para os efeitos do disposto neste Capítulo, o Congresso Nacional instituirá, como órgão auxiliar, o Conselho de Comunicação Social, na
+permanente	225	VIII	1	7	8	0	EC-132	Todos têm direito ao meio ambiente ecologicamente equilibrado, bem de uso comum do povo e essencial à sadia qualidade de vida, impondo-se 
+permanente	226	VIII	1	8	0	0	EC-66	A família, base da sociedade, tem especial proteção do Estado.
+permanente	227	VIII	1	8	11	0	EC-65	É dever da família, da sociedade e do Estado assegurar à criança, ao adolescente e ao jovem, com absoluta prioridade, o direito à vida,
+permanente	228	VIII	1	0	0	0	original	São penalmente inimputáveis os menores de dezoito anos, sujeitos às normas da legislação especial.
+permanente	229	VIII	1	0	0	0	original	Os pais têm o dever de assistir, criar e educar os filhos menores, e os filhos maiores têm o dever de ajudar e amparar os pais na velhice,
+permanente	230	VIII	1	2	0	0	original	A família, a sociedade e o Estado têm o dever de amparar as pessoas idosas, assegurando sua participação na comunidade, defendendo sua d
+permanente	231	VIII	1	7	0	0	original	São reconhecidos aos índios sua organização social, costumes, línguas, crenças e tradições, e os direitos originários sobre as terr
+permanente	232	VIII	1	0	0	0	original	Os índios, suas comunidades e organizações são partes legítimas para ingressar em juízo em defesa de seus direitos e interesses, inter
+permanente	233	IX	0	0	0	0	EC-28	(Revogado pela Emenda Constitucional nº 28, 2000)
+permanente	234	IX	1	0	0	0	original	É vedado à União, direta ou indiretamente, assumir, em decorrência da criação de Estado, encargos referentes a despesas com pessoal in
+permanente	235	IX	1	0	11	4	original	Nos dez primeiros anos da criação de Estado, serão observadas as seguintes normas básicas:
+permanente	236	IX	1	3	0	0	original	Os serviços notariais e de registro são exercidos em caráter privado, por delegação do poder público.
+permanente	237	IX	1	0	0	0	original	A fiscalização e o controle sobre o comércio exterior, essenciais à defesa dos interesses fazendários nacionais, serão exercidos pelo 
+permanente	238	IX	1	0	0	0	original	A lei ordenará a venda e revenda de combustíveis de petróleo, álcool carburante e outros combustíveis derivados de matérias-primas ren
+permanente	239	IX	1	6	0	0	EC-135	A arrecadação decorrente das contribuições para o Programa de Integração Social, criado pela Lei Complementar nº 7, de 7 de setembro 
+permanente	240	IX	1	0	0	0	original	Ficam ressalvadas do disposto no art. 195 as atuais contribuições compulsórias dos empregadores sobre a folha de salários, destinadas à
+permanente	241	IX	1	0	0	0	EC-19	A União, os Estados, o Distrito Federal e os Municípios disciplinarão por meio de lei os consórcios públicos e os convênios de coopera
+permanente	242	IX	1	2	0	0	original	O princípio do art. 206, IV, não se aplica às instituições educacionais oficiais criadas por lei estadual ou municipal e existentes na 
+permanente	243	IX	1	1	0	0	EC-81	As propriedades rurais e urbanas de qualquer região do País onde forem localizadas culturas ilegais de plantas psicotrópicas ou a explora
+permanente	244	IX	1	0	0	0	original	A lei disporá sobre a adaptação dos logradouros, dos edifícios de uso público e dos veículos de transporte coletivo atualmente existen
+permanente	245	IX	1	0	0	0	original	A lei disporá sobre as hipóteses e condições em que o poder público dará assistência aos herdeiros e dependentes carentes de pessoas 
+permanente	246	IX	1	0	0	0	EC-32	É vedada a adoção de medida provisória na regulamentação de artigo da Constituição cuja redação tenha sido alterada por meio de em
+permanente	247	IX	1	1	0	0	EC-19	As leis previstas no inciso III do § 1º do art. 41 e no § 7º do art. 169 estabelecerão critérios e garantias especiais para a perda do
+permanente	248	IX	1	0	0	0	EC-20	Os benefícios pagos, a qualquer título, pelo órgão responsável pelo regime geral de previdência social, ainda que à conta do Tesouro 
+permanente	249	IX	1	0	0	0	EC-20	Com o objetivo de assegurar recursos para o pagamento de proventos de aposentadoria e pensões concedidas aos respectivos servidores e seus 
+permanente	250	IX	1	0	0	0	EC-20	Com o objetivo de assegurar recursos para o pagamento dos benefícios concedidos pelo regime geral de previdência social, em adição aos r
+adct	1	ADCT	1	0	0	0	original	O Presidente da República, o Presidente do Supremo Tribunal Federal e os membros do Congresso Nacional prestarão o compromisso de manter, 
+adct	2	ADCT	1	2	0	0	original	No dia 7 de setembro de 1993 o eleitorado definirá, através de plebiscito, a forma (república ou monarquia constitucional) e o sistema de
+adct	3	ADCT	1	0	0	0	original	A revisão constitucional será realizada após cinco anos, contados da promulgação da Constituição, pelo voto da maioria absoluta dos m
+adct	4	ADCT	1	4	0	0	original	O mandato do atual Presidente da República terminará em 15 de março de 1990.
+adct	5	ADCT	1	5	0	0	original	Não se aplicam às eleições previstas para 15 de novembro de 1988 o disposto no art. 16 e as regras do art. 77 da Constituição.
+adct	6	ADCT	1	2	0	0	original	Nos seis meses posteriores à promulgação da Constituição, parlamentares federais, reunidos em número não inferior a trinta, poderão 
+adct	7	ADCT	1	0	0	0	original	O Brasil propugnará pela formação de um tribunal internacional dos direitos humanos.
+adct	8	ADCT	1	5	0	0	original	É concedida anistia aos que, no período de 18 de setembro de 1946 até a data da promulgação da Constituição, foram atingidos, em deco
+adct	9	ADCT	1	1	0	0	original	Os que, por motivos exclusivamente políticos, foram cassados ou tiveram seus direitos políticos suspensos no período de 15 de julho a 31 
+adct	10	ADCT	1	3	2	2	original	Até que seja promulgada a lei complementar a que se refere o art. 7º, I, da Constituição:
+adct	11	ADCT	1	1	0	0	original	Cada Assembléia Legislativa, com poderes constituintes, elaborará a Constituição do Estado, no prazo de um ano, contado da promulgação
+adct	12	ADCT	1	5	0	0	original	Será criada, dentro de noventa dias da promulgação da Constituição, Comissão de Estudos Territoriais, com dez membros indicados pelo C
+adct	13	ADCT	1	7	4	0	original	É criado o Estado do Tocantins, pelo desmembramento da área descrita neste artigo, dando-se sua instalação no quadragésimo sexto dia ap
+adct	14	ADCT	1	4	0	0	original	Os Territórios Federais de Roraima e do Amapá são transformados em Estados Federados, mantidos seus atuais limites geográficos.
+adct	15	ADCT	1	0	0	0	original	Fica extinto o Território Federal de Fernando de Noronha, sendo sua área reincorporada ao Estado de Pernambuco.
+adct	16	ADCT	1	3	0	0	original	Até que se efetive o disposto no art. 32, § 2º, da Constituição, caberá ao Presidente da República, com a aprovação do Senado Feder
+adct	17	ADCT	1	2	0	0	original	Os vencimentos, a remuneração, as vantagens e os adicionais, bem como os proventos de aposentadoria que estejam sendo percebidos em desaco
+adct	18	ADCT	1	0	0	0	original	Ficam extintos os efeitos jurídicos de qualquer ato legislativo ou administrativo, lavrado a partir da instalação da Assembléia Nacional
+adct	18-A	ADCT	1	0	0	0	EC-110	Os atos administrativos praticados no Estado do Tocantins, decorrentes de sua instalação, entre 1º de janeiro de 1989 e 31 de dezembro de
+adct	19	ADCT	1	3	0	0	original	Os servidores públicos civis da União, dos Estados, do Distrito Federal e dos Municípios, da administração direta, autárquica e das fu
+adct	20	ADCT	1	0	0	0	original	Dentro de cento e oitenta dias, proceder-se-á à revisão dos direitos dos servidores públicos inativos e pensionistas e à atualização 
+adct	21	ADCT	1	1	0	0	original	Os juízes togados de investidura limitada no tempo, admitidos mediante concurso público de provas e títulos e que estejam em exercício n
+adct	22	ADCT	1	0	0	0	original	É assegurado aos defensores públicos investidos na função até a data de instalação da Assembléia Nacional Constituinte o direito de 
+adct	23	ADCT	1	1	0	0	original	Até que se edite a regulamentação do art. 21, XVI, da Constituição, os atuais ocupantes do cargo de censor federal continuarão exercen
+adct	24	ADCT	1	0	0	0	original	A União, os Estados, o Distrito Federal e os Municípios editarão leis que estabeleçam critérios para a compatibilização de seus quadr
+adct	25	ADCT	1	2	5	0	original	Ficam revogados, a partir de cento e oitenta dias da promulgação da Constituição, sujeito este prazo a prorrogação por lei, todos os d
+adct	26	ADCT	1	2	0	0	original	No prazo de um ano a contar da promulgação da Constituição, o Congresso Nacional promoverá, através de Comissão mista, exame analíti
+adct	27	ADCT	1	11	2	0	EC-73	O Superior Tribunal de Justiça será instalado sob a presidência do Supremo Tribunal Federal.
+adct	28	ADCT	1	1	0	0	EC-7	Os juízes federais de que trata o art. 123, § 2º, da Constituição de 1967, com a redação dada pela Emenda Constitucional n.º 7, de 1
+adct	29	ADCT	1	5	0	0	original	Enquanto não aprovadas as leis complementares relativas ao Ministério Público e à Advocacia-Geral da União, o Ministério Público Fede
+adct	30	ADCT	1	0	0	0	original	A legislação que criar a justiça de paz manterá os atuais juízes de paz até a posse dos novos titulares, assegurando-lhes os direitos 
+adct	31	ADCT	1	0	0	0	original	Serão estatizadas as serventias do foro judicial, assim definidas em lei, respeitados os direitos dos atuais titulares.
+adct	32	ADCT	1	0	0	0	original	O disposto no art. 236 não se aplica aos serviços notariais e de registro que já tenham sido oficializados pelo Poder Público, respeitan
+adct	33	ADCT	1	1	0	0	original	Ressalvados os créditos de natureza alimentar, o valor dos precatórios judiciais pendentes de pagamento na data da promulgação da Consti
+adct	34	ADCT	1	12	6	0	original	O sistema tributário nacional entrará em vigor a partir do primeiro dia do quinto mês seguinte ao da promulgação da Constituição, man
+adct	35	ADCT	1	2	8	0	original	O disposto no art. 165, § 7º, será cumprido de forma progressiva, no prazo de até dez anos, distribuindo-se os recursos entre as regiõe
+adct	36	ADCT	1	0	0	0	original	Os fundos existentes na data da promulgação da Constituição, excetuados os resultantes de isenções fiscais que passem a integrar patri
+adct	37	ADCT	1	0	0	0	original	A adaptação ao que estabelece o art. 167, III, deverá processar-se no prazo de cinco anos, reduzindo-se o excesso à base de, pelo menos,
+adct	38	ADCT	1	2	3	0	EC-127	Até a promulgação da lei complementar referida no art. 169, a União, os Estados, o Distrito Federal e os Municípios não poderão despe
+adct	39	ADCT	1	1	0	0	original	Para efeito do cumprimento das disposições constitucionais que impliquem variações de despesas e receitas da União, após a promulgaç
+adct	40	ADCT	1	1	0	0	original	É mantida a Zona Franca de Manaus, com suas características de área livre de comércio, de exportação e importação, e de incentivos f
+adct	41	ADCT	1	3	0	0	original	Os Poderes Executivos da União, dos Estados, do Distrito Federal e dos Municípios reavaliarão todos os incentivos fiscais de natureza set
+adct	42	ADCT	1	1	2	0	EC-89	Durante 40 (quarenta) anos, a União aplicará dos recursos destinados à irrigação: (“Caput” do artigo com redação dada pela Emenda
+adct	43	ADCT	1	0	0	0	original	Na data da promulgação da lei que disciplinar a pesquisa e a lavra de recursos e jazidas minerais, ou no prazo de um ano, a contar da prom
+adct	44	ADCT	1	3	0	0	original	As atuais empresas brasileiras titulares de autorização de pesquisa, concessão de lavra de recursos minerais e de aproveitamento dos pote
+adct	45	ADCT	1	1	0	0	original	Ficam excluídas do monopólio estabelecido pelo art. 177, II, da Constituição as refinarias em funcionamento no País amparadas pelo art.
+adct	46	ADCT	1	1	4	0	original	São sujeitos à correção monetária desde o vencimento, até seu efetivo pagamento, sem interrupção ou suspensão, os créditos junto a
+adct	47	ADCT	1	7	7	0	original	Na liquidação dos débitos, inclusive suas renegociações e composições posteriores, ainda que ajuizados, decorrentes de quaisquer empr
+adct	48	ADCT	1	0	0	0	original	O Congresso Nacional, dentro de cento e vinte dias da promulgação da Constituição, elaborará código de defesa do consumidor.
+adct	49	ADCT	1	4	0	0	original	A lei disporá sobre o instituto da enfiteuse em imóveis urbanos, sendo facultada aos foreiros, no caso de sua extinção, a remição dos 
+adct	50	ADCT	1	0	0	0	original	Lei agrícola a ser promulgada no prazo de um ano disporá, nos termos da Constituição, sobre os objetivos e instrumentos de política agr
+adct	51	ADCT	1	3	0	0	original	Serão revistos pelo Congresso Nacional, através de Comissão mista, nos três anos a contar da data da promulgação da Constituição, to
+adct	52	ADCT	1	1	2	0	EC-40	Até que sejam fixadas as condições do art. 192, são vedados: (“Caput” do artigo com redação dada pela Emenda Constitucional nº 40
+adct	53	ADCT	1	1	6	0	original	Ao ex-combatente que tenha efetivamente participado de operações bélicas durante a Segunda Guerra Mundial, nos termos da Lei n.º 5.315, 
+adct	54	ADCT	1	3	0	0	original	Os seringueiros recrutados nos termos do Decreto-Lei n.º 5.813, de 14 de setembro de 1943, e amparados pelo Decreto-Lei n.º 9.882, de 16 d
+adct	54-A	ADCT	1	0	0	0	EC-78	Os seringueiros de que trata o art. 54 deste Ato das Disposições Constitucionais Transitórias receberão indenização, em parcela única
+adct	55	ADCT	1	0	0	0	original	Até que seja aprovada a lei de diretrizes orçamentárias, trinta por cento, no mínimo, do orçamento da seguridade social, excluído o se
+adct	56	ADCT	1	0	0	0	original	Até que a lei disponha sobre o art. 195, I, a arrecadação decorrente de, no mínimo, cinco dos seis décimos percentuais correspondentes 
+adct	57	ADCT	1	4	0	0	original	Os débitos dos Estados e dos Municípios relativos às contribuições previdenciárias até 30 de junho de 1988 serão liquidados, com cor
+adct	58	ADCT	1	1	0	0	original	Os benefícios de prestação continuada, mantidos pela previdência social na data da promulgação da Constituição, terão seus valores 
+adct	59	ADCT	1	1	0	0	original	Os projetos de lei relativos à organização da seguridade social e aos planos de custeio e de benefício serão apresentados no prazo máx
+adct	60	ADCT	1	2	16	0	EC-108	A complementação da União referida no inciso IV do caput do art. 212-A da Constituição Federal será implementada progressivamente até
+adct	60-A	ADCT	1	0	0	0	EC-108	Os critérios de distribuição da complementação da União e dos fundos a que se refere o inciso I do caput do art. 212-A da Constituiç
+adct	61	ADCT	1	0	0	0	original	As entidades educacionais a que se refere o art. 213, bem como as fundações de ensino e pesquisa cuja criação tenha sido autorizada por 
+adct	62	ADCT	1	0	0	0	original	A lei criará o Serviço Nacional de Aprendizagem Rural (SENAR) nos moldes da legislação relativa ao Serviço Nacional de Aprendizagem Ind
+adct	63	ADCT	1	1	0	0	original	É criada uma Comissão composta de nove membros, sendo três do Poder Legislativo, três do Poder Judiciário e três do Poder Executivo, p
+adct	64	ADCT	1	0	0	0	original	A Imprensa Nacional e demais gráficas da União, dos Estados, do Distrito Federal e dos Municípios, da administração direta ou indireta,
+adct	65	ADCT	1	0	0	0	original	O Poder Legislativo regulamentará, no prazo de doze meses, o art. 220, § 4º.
+adct	66	ADCT	1	0	0	0	original	São mantidas as concessões de serviços públicos de telecomunicações atualmente em vigor, nos termos da lei.
+adct	67	ADCT	1	0	0	0	original	A União concluirá a demarcação das terras indígenas no prazo de cinco anos a partir da promulgação da Constituição.
+adct	68	ADCT	1	0	0	0	original	Aos remanescentes das comunidades dos quilombos que estejam ocupando suas terras é reconhecida a propriedade definitiva, devendo o Estado e
+adct	69	ADCT	1	0	0	0	original	Será permitido aos Estados manter consultorias jurídicas separadas de suas Procuradorias-Gerais ou Advocacias-Gerais, desde que, na data d
+adct	70	ADCT	1	0	0	0	original	Fica mantida a atual competência dos tribunais estaduais até que a mesma seja definida na Constituição do Estado, nos termos do art. 125
+adct	71	ADCT	1	3	0	0	EC-17	É instituído, nos exercícios financeiros de 1994 e 1995, bem assim nos períodos de 01/01/1996 a 30/06/97 e 01/07/97 a 31/12/1999, o Fund
+adct	72	ADCT	1	5	6	0	EC-17	Integram o Fundo Social de Emergência: (“Caput” do artigo acrescido pela Emenda Constitucional de Revisão nº 1, de 1994)
+adct	73	ADCT	1	0	0	0	original	Na regulação do Fundo Social de emergência não poderá ser utilizado instrumento previsto o inciso V do Art. 59 da Constituição. (Arti
+adct	74	ADCT	1	4	0	0	EC-12	A União poderá instituir contribuição provisória sobre movimentação ou transmissão de valores e de créditos e direitos de natureza 
+adct	75	ADCT	1	3	0	0	EC-21	É prorrogada, por trinta e seis meses, a cobrança da contribuição provisória sobre movimentação ou transmissão de valores e de créd
+adct	76	ADCT	1	6	0	0	EC-142	São desvinculados de órgão, fundo ou despesa, até 31 de dezembro de 2032, 30% (trinta por cento) da arrecadação da União relativa às
+adct	76-A	ADCT	1	1	4	0	EC-132	São desvinculados de órgão, fundo ou despesa, até 31 de dezembro de 2032, 30% (trinta por cento) das receitas dos Estados e do Distrito 
+adct	76-B	ADCT	1	2	6	0	EC-136	São desvinculadas de órgão, fundo ou despesa, até 31 de dezembro de 2032, as receitas dos Municípios relativas a impostos, contribuiç
+adct	77	ADCT	1	4	3	2	EC-29	Até o exercício financeiro de 2004, os recursos mínimos aplicados nas ações e serviços públicos de saúde serão equivalentes:
+adct	78	ADCT	1	4	0	0	EC-30	Ressalvados os créditos definidos em lei como de pequeno valor, os de natureza alimentícia, os de que trata o art. 33 deste Ato das Dispos
+adct	79	ADCT	1	1	0	0	EC-67	É instituído, para vigorar até o ano de 2010, no âmbito do Poder Executivo Federal, o Fundo de Combate a Erradicação da Pobreza, a ser
+adct	80	ADCT	1	2	6	0	EC-132	Compõem o Fundo de Combate e Erradicação da Pobreza:
+adct	81	ADCT	1	3	0	0	EC-31	É instituído Fundo constituído pelos recursos recebidos pela União em decorrência da desestatização de sociedades de economia mista o
+adct	82	ADCT	1	2	0	0	EC-132	Os Estados, o Distrito Federal e os Municípios devem instituir Fundos de Combate á Pobreza, com os recursos de que trata este artigo e out
+adct	83	ADCT	1	0	0	0	EC-132	Lei federal definirá os produtos e serviços supérfluos a que se referem os arts. 80, II, e 82, § 2º. (Artigo acrescido pela Emenda Cons
+adct	84	ADCT	1	3	5	0	EC-42	A contribuição provisória sobre movimentação ou transmissão de valores e de créditos e direitos de natureza financeira, prevista nos 
+adct	85	ADCT	1	3	3	5	EC-37	A contribuição a que se refere o art. 84 deste Ato das Disposições Constitucionais Transitórias não incidirá, a partir do trigésimo 
+adct	86	ADCT	1	3	3	0	EC-37	Serão pagos conforme disposto no art. 100 da Constituição Federal, não se lhes aplicando a regra de parcelamento estabelecida no caput d
+adct	87	ADCT	1	1	2	0	EC-37	Para efeito do que dispõem o § 3º do art. 100 da Constituição Federal e o art. 78 deste Ato das Disposições Constitucionais Transitó
+adct	88	ADCT	1	0	2	0	EC-37	Enquanto lei complementar não disciplinar o disposto nos incisos I e III do § 3º do art. 156 da Constituição Federal, o imposto a que s
+adct	89	ADCT	1	2	0	0	EC-60	Os integrantes da carreira policial militar e os servidores municipais do ex-Território Federal de Rondônia que, comprovadamente, se encon
+adct	90	ADCT	1	2	0	0	EC-42	O prazo previsto no caput do art. 84 deste Ato das Disposições Constitucionais Transitórias fica prorrogado até 31 de dezembro de 2007.
+adct	91	ADCT	1	0	0	0	EC-109	(Artigo acrescido pela Emenda Constitucional nº 42, de 2003, e revogado pela Emenda Constitucional nº 109, de 2021)
+adct	92	ADCT	1	0	0	0	EC-42	São acrescidos dez anos ao prazo fixado no art. 40 deste Ato das Disposições Constitucionais Transitórias. (Artigo acrescido pela Emenda
+adct	92-A	ADCT	1	0	0	0	EC-83	São acrescidos 50 (cinquenta) anos ao prazo fixado pelo art. 92 deste Ato das Disposições Constitucionais Transitórias. (Artigo acrescid
+adct	92-B	ADCT	1	7	2	0	EC-132	As leis instituidoras dos tributos previstos nos arts. 156-A e 195, V, da Constituição Federal estabelecerão os mecanismos necessários, 
+adct	93	ADCT	1	0	0	0	EC-42	A vigência do disposto no art. 159, III, e § 4º, iniciará somente após a edição da lei de que trata o referido inciso III. (Artigo ac
+adct	94	ADCT	1	0	0	0	EC-42	Os regimes especiais de tributação para microempresas e empresas de pequeno porte próprios da União, dos Estados, do Distrito Federal e 
+adct	95	ADCT	1	0	0	0	EC-54	Os nascidos no estrangeiro entre 7 de junho de 1994 e a data da promulgação desta Emenda Constitucional, filhos de pai brasileiro ou mãe 
+adct	96	ADCT	1	0	0	0	EC-57	Ficam convalidados os atos de criação, fusão, incorporação e desmembramento de Municípios, cuja lei tenha sido publicada até 31 de de
+adct	97	ADCT	1	19	25	6	EC-136	Até que seja editada a lei complementar de que trata o § 15 do art. 100 da Constituição Federal, os Estados, o Distrito Federal e os Mun
+adct	98	ADCT	1	2	0	0	EC-80	O número de defensores públicos na unidade jurisdicional será proporcional à efetiva demanda pelo serviço da Defensoria Pública e à r
+adct	99	ADCT	1	0	5	0	EC-87	Para efeito do disposto no inciso VII do § 2º do art. 155, no caso de operações e prestações que destinem bens e serviços a consumido
+adct	100	ADCT	1	0	0	0	EC-88	Até que entre em vigor a lei complementar de que trata o inciso II do § 1º do art. 40 da Constituição Federal, os Ministros do Supremo 
+adct	101	ADCT	1	6	6	2	EC-136	Os Estados, o Distrito Federal e os Municípios que, em 25 de março de 2015, se encontravam em mora no pagamento de seus precatórios quita
+adct	102	ADCT	1	2	0	0	EC-99	Enquanto viger o regime especial previsto nesta Emenda Constitucional, pelo menos 50% (cinquenta por cento) dos recursos que, nos termos do 
+adct	103	ADCT	1	1	0	0	EC-99	Enquanto os Estados, o Distrito Federal e os Municípios estiverem efetuando o pagamento da parcela mensal devida como previsto no caput do 
+adct	104	ADCT	1	1	4	0	EC-132	Se os recursos referidos no art. 101 deste Ato das Disposições Constitucionais Transitórias para o pagamento de precatórios não forem t
+adct	105	ADCT	1	3	0	0	EC-99	Enquanto viger o regime de pagamento de precatórios previsto no art. 101 deste Ato das Disposições Constitucionais Transitórias, é facu
+adct	106	ADCT	1	0	0	0	EC-126	Fica instituído o Novo Regime Fiscal no âmbito dos Orçamentos Fiscal e da Seguridade Social da União, que vigorará por vinte exercício
+adct	107	ADCT	1	17	16	0	EC-127	Ficam estabelecidos, para cada exercício, limites individualizados para as despesas primárias: (“Caput” do artigo acrescido pela Emend
+adct	107-A	ADCT	1	8	8	0	EC-126	Até o fim de 2026, fica estabelecido, para cada exercício financeiro, limite para alocação na proposta orçamentária das despesas com p
+adct	108	ADCT	1	0	0	0	EC-113	(Artigo acrescido pela Emenda Constitucional nº 95, de 2016, e revogado pela Emenda Constitucional nº 113, de 2021)
+adct	109	ADCT	1	5	14	4	EC-126	Se verificado, na aprovação da lei orçamentária, que, no âmbito das despesas sujeitas aos limites do art. 107 deste Ato das Disposiçõ
+adct	110	ADCT	1	0	2	0	EC-126	Na vigência do Novo Regime Fiscal, as aplicações mínimas em ações e serviços públicos de saúde e em manutenção e desenvolvimento 
+adct	111	ADCT	1	0	0	0	EC-126	A partir do exercício financeiro de 2018, até o exercício financeiro de 2022, a aprovação e a execução previstas nos §§ 9º e 11 do
+adct	111-A	ADCT	1	0	0	0	EC-126	A partir do exercício financeiro de 2024, até o último exercício de vigência do Novo Regime Fiscal, a aprovação e a execução previs
+adct	112	ADCT	1	0	2	0	EC-126	As disposições introduzidas pelo Novo Regime Fiscal: (Vide art. 9º da Emenda Constitucional nº 126, de 2022)
+adct	113	ADCT	1	0	0	0	EC-95	A proposição legislativa que crie ou altere despesa obrigatória ou renúncia de receita deverá ser acompanhada da estimativa do seu impa
+adct	114	ADCT	1	0	0	0	EC-126	A tramitação de proposição elencada no caput do art. 59 da Constituição Federal, ressalvada a referida no seu inciso V, quando acarret
+adct	115	ADCT	1	3	4	0	EC-136	Fica excepcionalmente autorizado o parcelamento das contribuições previdenciárias e dos demais débitos dos Estados, do Distrito Federal 
+adct	116	ADCT	1	12	13	7	EC-136	Fica excepcionalmente autorizado o parcelamento dos débitos decorrentes de contribuições previdenciárias dos Municípios, incluídas sua
+adct	116-A	ADCT	1	1	0	0	EC-136	Fica excepcionalmente autorizado o parcelamento dos débitos decorrentes de contribuições previdenciárias dos consórcios públicos inter
+adct	117	ADCT	1	0	3	0	EC-136	A formalização dos parcelamentos de que tratam os arts. 115, 116 e 116-A deste Ato das Disposições Constitucionais Transitórias deverá
+adct	118	ADCT	1	0	0	0	EC-114	Os limites, as condições, as normas de acesso e os demais requisitos para o atendimento do disposto no parágrafo único do art. 6º e no 
+adct	119	ADCT	1	1	0	0	EC-119	Em decorrência do estado de calamidade pública provocado pela pandemia da Covid-19, os Estados, o Distrito Federal, os Municípios e os ag
+adct	120	ADCT	1	1	3	5	EC-123	Fica reconhecido, no ano de 2022, o estado de emergência decorrente da elevação extraordinária e imprevisível dos preços do petróleo,
+adct	121	ADCT	1	1	0	0	EC-126	As contas referentes aos patrimônios acumulados de que trata o § 2º do art. 239 da Constituição Federal cujos recursos não tenham sido
+adct	122	ADCT	1	0	0	0	EC-126	As transferências financeiras realizadas pelo Fundo Nacional de Saúde e pelo Fundo Nacional de Assistência Social diretamente aos fundos 
+adct	123	ADCT	1	0	0	0	EC-129	Todos os termos de credenciamentos, contratos, aditivos e outras formas de ajuste de permissão lotérica, em vigor, indistintamente, na dat
+adct	124	ADCT	1	1	0	0	EC-132	A transição para os tributos previstos no art. 156-A e no art. 195, V, todos da Constituição Federal, atenderá aos critérios estabelec
+adct	125	ADCT	1	4	2	0	EC-132	Em 2026, o imposto previsto no art. 156-A será cobrado à alíquota estadual de 0,1% (um décimo por cento), e a contribuição prevista no
+adct	126	ADCT	1	0	3	4	EC-132	A partir de 2027:
+adct	127	ADCT	1	1	0	0	EC-132	Em 2027 e 2028, o imposto previsto no art. 156-A da Constituição Federal será cobrado à alíquota estadual de 0,05% (cinco centésimos p
+adct	128	ADCT	1	3	4	0	EC-132	De 2029 a 2032, as alíquotas dos impostos previstos nos arts. 155, II, e 156, III, da Constituição Federal, serão fixadas nas seguintes 
+adct	129	ADCT	1	0	0	0	EC-132	Ficam extintos, a partir de 2033, os impostos previstos nos arts. 155, II, e 156, III, da Constituição Federal. (Artigo acrescido pela Eme
+adct	130	ADCT	1	10	10	10	EC-132	Resolução do Senado Federal fixará, para todas as esferas federativas, as alíquotas de referência dos tributos previstos nos arts. 156-
+adct	131	ADCT	1	6	9	9	EC-132	De 2029 a 2077, o produto da arrecadação dos Estados, do Distrito Federal e dos Municípios com o imposto de que trata o art. 156-A da Con
+adct	132	ADCT	1	3	4	0	EC-132	Do imposto dos Estados, do Distrito Federal e dos Municípios apurado com base nas alíquotas de referência de que trata o art. 130 deste A
+adct	133	ADCT	1	0	0	0	EC-132	Os tributos de que tratam os arts. 153, IV, 155, II, 156, III, e 195, I, "b", e IV, e a contribuição para o Programa de Integração Socia
+adct	134	ADCT	1	6	7	0	EC-132	Os saldos credores relativos ao imposto previsto no art. 155, II, da Constituição Federal, existentes ao final de 2032 serão aproveitados
+adct	135	ADCT	1	0	0	0	EC-132	Lei complementar disciplinará a forma de utilização dos créditos, inclusive presumidos, do imposto de que trata o art. 153, IV, e das co
+adct	136	ADCT	1	1	4	0	EC-132	Os Estados que possuíam, em 30 de abril de 2023, fundos destinados a investimentos em obras de infraestrutura e habitação e financiados p
+adct	137	ADCT	1	0	0	0	EC-132	Os saldos financeiros dos recursos transferidos pelo Fundo Nacional de Saúde e pelo Fundo Nacional de Assistência Social, para enfrentamen
+adct	138	ADCT	1	0	0	0	EC-135	Até 2032, qualquer criação, alteração ou prorrogação de vinculação legal ou constitucional de receitas a despesas, inclusive na hip
+adct	139	ADCT	1	0	3	0	EC-142	É vedada:
+adct	140	ADCT	1	2	0	0	EC-142	Em cada exercício, o montante equivalente a 10% (dez por cento) do superávit financeiro do Fundo Social, de que trata a Lei nº 12.351, de

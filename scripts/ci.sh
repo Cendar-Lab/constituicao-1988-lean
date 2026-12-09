@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Pipeline completo de verificacao na KVM 4 (C11 + ASan/UBSan + Lean 4 + auditoria + SHA-256).
+# Pipeline completo de verificacao na KVM 4 (C11 + ASan/UBSan + extrator + Lean 4 + auditoria + SHA-256).
 set -euo pipefail
 
 RAIZ="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
@@ -8,23 +8,44 @@ cd "$RAIZ"
 # shellcheck source=scripts/env-kvm4.sh
 source "$RAIZ/scripts/env-kvm4.sh"
 
-echo "== [1/5] Compilando ferramentas C (C11 estrito) =="
+FONTE_ATUAL="fontes/camara-cf88-atualizada-2026-12-09-ec142.html"
+INDICE_OFICIAL="fontes/indice-oficial.tsv"
+
+echo "== [1/6] Compilando ferramentas C (C11 estrito) =="
 nice -n 19 ionice -c 3 make -C ferramentas/c clean all
 
-echo "== [2/5] Executando testes unitarios C (ASan + UBSan) =="
+echo "== [2/6] Executando testes unitarios C (ASan + UBSan) =="
 nice -n 19 ionice -c 3 make -C ferramentas/c test
 
-echo "== [3/5] Compilando biblioteca Lean 4 ($(lean --version | head -n 1)) =="
+echo "== [3/6] Verificando manifesto SHA-256 das fontes oficiais =="
+./ferramentas/bin/cf88_hash --verificar fontes/MANIFESTO.sha256
+
+echo "== [4/6] Validando reprodutibilidade do indice oficial (cf88_extrair) =="
+INDICE_TMP="$TMPDIR/indice-ci-$$.tsv"
+trap 'rm -f "$INDICE_TMP"' EXIT
+./ferramentas/bin/cf88_extrair --entrada "$FONTE_ATUAL" --saida "$INDICE_TMP"
+if ! cmp -s "$INDICE_TMP" "$INDICE_OFICIAL"; then
+  echo "ERRO: $INDICE_OFICIAL diverge da saida atual de cf88_extrair. Regenere-o." >&2
+  exit 1
+fi
+echo "cf88_extrair: $INDICE_OFICIAL reproduzido byte a byte."
+
+echo "== [5/6] Compilando biblioteca Lean 4 ($(lean --version | head -n 1)) =="
 nice -n 19 ionice -c 3 lake build
 
-echo "== [4/5] Auditando codigo Lean, tags @cf88 e ausencia de Python =="
-./ferramentas/bin/cf88_auditar --estrito "$RAIZ"
-
-echo "== [5/5] Verificando manifesto SHA-256 das fontes oficiais =="
-./ferramentas/bin/cf88_hash --verificar fontes/MANIFESTO.sha256
+echo "== [6/6] Auditando Lean 4, tags @cf88, manifesto, indice oficial e ausencia de Python =="
+./ferramentas/bin/cf88_auditar \
+  --estrito \
+  --manifesto fontes/MANIFESTO.sha256 \
+  --indice "$INDICE_OFICIAL" \
+  "$RAIZ"
 
 echo ""
 echo "== Tabela de cobertura gerada pelo cf88_auditar =="
-./ferramentas/bin/cf88_auditar --tabela "$RAIZ"
+./ferramentas/bin/cf88_auditar \
+  --tabela \
+  --manifesto fontes/MANIFESTO.sha256 \
+  --indice "$INDICE_OFICIAL" \
+  "$RAIZ"
 echo ""
-echo "CI VERDE: C11 + ASan/UBSan + Lean 4 + auditoria + manifesto OK."
+echo "CI VERDE: C11 + ASan/UBSan + SHA-256 + indice oficial + Lean 4 + auditoria OK."

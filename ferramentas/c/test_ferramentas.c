@@ -1,7 +1,9 @@
 #include "cf88_auditor_lib.h"
+#include "cf88_parser_lib.h"
 #include "cf88_sha256.h"
 
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 static int falhas = 0;
@@ -17,18 +19,15 @@ static int falhas = 0;
 static void testar_sha256_nist(void) {
     char hex[65];
 
-    /* Vetor 1: string vazia */
     VERIFICAR(cf88_sha256_buffer_hex((const uint8_t *)"", 0u, hex) == 0, "sha256 vazio retorna 0");
     VERIFICAR(strcmp(hex, "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855") == 0,
               "sha256 vetor NIST vazio");
 
-    /* Vetor 2: "abc" */
     const char *v2 = "abc";
     VERIFICAR(cf88_sha256_buffer_hex((const uint8_t *)v2, strlen(v2), hex) == 0, "sha256 abc retorna 0");
     VERIFICAR(strcmp(hex, "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad") == 0,
               "sha256 vetor NIST abc");
 
-    /* Vetor 3: 448 bits */
     const char *v3 = "abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq";
     VERIFICAR(cf88_sha256_buffer_hex((const uint8_t *)v3, strlen(v3), hex) == 0, "sha256 448 bits retorna 0");
     VERIFICAR(strcmp(hex, "248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1") == 0,
@@ -72,7 +71,6 @@ static void testar_lexer_lean_proibidos(void) {
 }
 
 static void testar_tag_regras(void) {
-    /* Status formalizado com fonte pendente deve falhar */
     const char *cod1 =
         "-- @cf88: id=t1 art=art-1 status=formalizado ec=original fonte=pendente-captura-oficial\n"
         "def a : Nat := 1\n";
@@ -82,22 +80,115 @@ static void testar_tag_regras(void) {
     VERIFICAR(rel.total_erros == 1u, "formalizado com fonte pendente deve falhar");
     cf88_relatorio_liberar(&rel);
 
-    /* Modulo normativo sem tag deve falhar */
     const char *cod2 = "def semTag : Nat := 2\n";
     cf88_relatorio_init(&rel);
     cf88_auditar_buffer_lean(&rel, "Constituicao1988/T2.lean", cod2, strlen(cod2), 1);
     VERIFICAR(rel.total_erros == 1u, "modulo com declaracao sem tag @cf88 deve falhar");
     cf88_relatorio_liberar(&rel);
 
-    /* IDs duplicados devem falhar */
     const char *cod3 =
         "-- @cf88: id=dup art=art-1 status=esboco ec=original fonte=pendente-captura-oficial\n"
         "-- @cf88: id=dup art=art-2 status=esboco ec=original fonte=pendente-captura-oficial\n"
         "def d : Nat := 3\n";
     cf88_relatorio_init(&rel);
     cf88_auditar_buffer_lean(&rel, "Constituicao1988/T3.lean", cod3, strlen(cod3), 1);
-    cf88_verificar_ids_duplicados(&rel);
+    cf88_verificar_consistencia_global(&rel);
     VERIFICAR(rel.total_erros == 1u, "IDs duplicados devem gerar erro");
+    cf88_relatorio_liberar(&rel);
+}
+
+static void testar_parser_html_constitucional(void) {
+    /* Mistura tags HTML, entidades, bloco ignorado (<style>/<strike>), sufixo -A, revogado e ADCT */
+    const char *html =
+        "<html><head><style>Art. 999. ignorar</style></head><body>"
+        "<p>T&Iacute;TULO I</p>"
+        "<p>Art. 1&ordm; A Rep&uacute;blica Federativa do Brasil:</p>"
+        "<p>I - a soberania;</p>"
+        "<p>II - a cidadania;</p>"
+        "<p>Par&aacute;grafo &uacute;nico. Todo o poder emana do povo.</p>"
+        "<p><strike>Art. 99. texto tachado ignorado</strike></p>"
+        "<p>Art. 156-A. Lei complementar (Inclu&iacute;do pela Emenda Constitucional n&ordm; 132, de 2023)</p>"
+        "<p>&sect; 1&ordm; Normas gerais:</p>"
+        "<p>a) primeira alinea;</p>"
+        "<p>Art. 171. (Revogado pela Emenda Constitucional n&#186; 6, de 1995)</p>"
+        "<h1>ATO DAS DISPOSI\xC3\x87\xC3\x95" "ES CONSTITUCIONAIS TRANSIT\xC3\x93" "RIAS</h1>"
+        "<p>Art. 1&ordm; O Presidente da Rep&uacute;blica prestar&aacute; compromisso.</p>"
+        "<p>Bras\xC3\xAD" "lia, 5 de outubro de 1988.</p>"
+        "<p>Art. 999. nao deve ser lido apos encerramento</p>"
+        "</body></html>";
+
+    Cf88IndiceOficial idx;
+    cf88_indice_init(&idx);
+    VERIFICAR(cf88_extrair_html_buffer((const unsigned char *)html, strlen(html), &idx, NULL) == 0,
+              "parser HTML executa sem erro");
+    VERIFICAR(idx.total_permanente == 3u, "deve extrair exatamente 3 artigos na parte permanente");
+    VERIFICAR(idx.total_adct == 1u, "deve extrair exatamente 1 artigo no ADCT");
+    VERIFICAR(idx.total_revogados == 1u, "deve detectar 1 artigo revogado (Art. 171)");
+    VERIFICAR(idx.ec_max == 132u, "deve detectar EC maxima = 132");
+
+    if (idx.n_artigos >= 4u) {
+        VERIFICAR(idx.artigos[0].numero == 1u && idx.artigos[0].paragrafos == 1u && idx.artigos[0].incisos == 2u,
+                  "Art. 1 deve ter 1 paragrafo unico e 2 incisos");
+        VERIFICAR(idx.artigos[1].numero == 156u && idx.artigos[1].sufixo == 'A' &&
+                  idx.artigos[1].paragrafos == 1u && idx.artigos[1].alineas == 1u && idx.artigos[1].ec_ref == 132u,
+                  "Art. 156-A deve preservar sufixo 'A', 1 paragrafo, 1 alinea e EC-132");
+        VERIFICAR(idx.artigos[2].numero == 171u && idx.artigos[2].vigente == 0 && idx.artigos[2].ec_ref == 6u,
+                  "Art. 171 deve estar marcado como revogado com EC-6");
+        VERIFICAR(idx.artigos[3].parte == CF88_PARTE_ADCT && idx.artigos[3].numero == 1u,
+                  "Art. 1 do ADCT deve estar na parte ADCT");
+    }
+    cf88_indice_liberar(&idx);
+}
+
+static void testar_parser_win1252(void) {
+    /* Bytes Windows-1252: 0xBA = º, 0xE7 = ç, 0xE3 = ã, 0xA7 = § */
+    const unsigned char raw[] =
+        "<p>Art. 1\xBA Constitui\xE7\xE3o</p><p>\xA7 1\xBA Regra</p>";
+    Cf88IndiceOficial idx;
+    cf88_indice_init(&idx);
+    VERIFICAR(cf88_extrair_html_buffer(raw, sizeof(raw) - 1u, &idx, NULL) == 0,
+              "parser Windows-1252 executa sem erro");
+    VERIFICAR(idx.n_artigos == 1u && idx.artigos[0].numero == 1u && idx.artigos[0].paragrafos == 1u,
+              "parser Windows-1252 extrai Art. 1 e § 1 corretamente");
+    VERIFICAR(strstr(idx.artigos[0].resumo, "Constitui\xC3\xA7\xC3\xA3o") != NULL,
+              "parser Windows-1252 converte ç e ã para UTF-8 valido");
+    cf88_indice_liberar(&idx);
+}
+
+static void testar_auditor_manifesto_e_indice(void) {
+    Cf88Relatorio rel;
+    cf88_relatorio_init(&rel);
+
+    /* Simula manifesto e indice carregados em memoria via arquivos temporarios? Nao precisa: testa campos diretos */
+    const char *cod_ok =
+        "-- @cf88: id=ok-art1 art=arts-1-2 status=formalizado ec=original fonte=fonte-oficial.html\n"
+        "def ok : Nat := 1\n";
+    const char *cod_bad =
+        "-- @cf88: id=bad-art art=art-999 status=formalizado ec=original fonte=fonte-falsa.html\n"
+        "def bad : Nat := 2\n";
+
+    /* Preenche manifesto e indice sinteticos */
+    rel.manifesto_carregado = 1;
+    rel.n_fontes_manifesto = 1u;
+    rel.fontes_manifesto = (char **)malloc(sizeof(char *));
+    rel.fontes_manifesto[0] = (char *)malloc(32u);
+    strcpy(rel.fontes_manifesto[0], "fontes/fonte-oficial.html");
+
+    rel.indice_carregado = 1;
+    rel.n_indice = 2u;
+    rel.total_perm_indice = 2u;
+    rel.indice = (Cf88ArtigoCobertura *)calloc(2u, sizeof(Cf88ArtigoCobertura));
+    strcpy(rel.indice[0].parte, "permanente"); strcpy(rel.indice[0].artigo, "1"); rel.indice[0].vigente = 1;
+    strcpy(rel.indice[1].parte, "permanente"); strcpy(rel.indice[1].artigo, "2"); rel.indice[1].vigente = 1;
+
+    cf88_auditar_buffer_lean(&rel, "Constituicao1988/Ok.lean", cod_ok, strlen(cod_ok), 1);
+    cf88_auditar_buffer_lean(&rel, "Constituicao1988/Bad.lean", cod_bad, strlen(cod_bad), 1);
+    cf88_verificar_consistencia_global(&rel);
+
+    VERIFICAR(rel.total_erros == 2u, "deve acusar fonte fora do manifesto e artigo 999 inexistente no indice");
+    VERIFICAR(rel.indice[0].melhor_status == CF88_STATUS_FORMALIZADO &&
+              rel.indice[1].melhor_status == CF88_STATUS_FORMALIZADO,
+              "arts-1-2 deve marcar artigos 1 e 2 como formalizados");
     cf88_relatorio_liberar(&rel);
 }
 
@@ -106,11 +197,14 @@ int main(void) {
     testar_lexer_lean_limpo();
     testar_lexer_lean_proibidos();
     testar_tag_regras();
+    testar_parser_html_constitucional();
+    testar_parser_win1252();
+    testar_auditor_manifesto_e_indice();
 
     if (falhas > 0) {
         fprintf(stderr, "test_ferramentas: %d falha(s)\n", falhas);
         return 1;
     }
-    printf("test_ferramentas: todos os testes passaram (SHA-256 NIST + auditor Lean/C)\n");
+    printf("test_ferramentas: todos os testes passaram (SHA-256 NIST + lexer Lean + parser HTML/Win1252 + auditor)\n");
     return 0;
 }

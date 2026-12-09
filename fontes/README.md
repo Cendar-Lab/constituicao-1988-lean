@@ -1,13 +1,17 @@
 # Fontes oficiais da Constituição Federal de 1988
 
-Esta pasta armazena os snapshots oficiais do texto constitucional usados como referência para a formalização em Lean 4, além do arquivo `MANIFESTO.sha256` que trava a integridade de cada arquivo.
+Esta pasta armazena os snapshots oficiais do texto constitucional usados como referência para a formalização em Lean 4, o manifesto de integridade `MANIFESTO.sha256` e o índice estruturado `indice-oficial.tsv` gerado pelo utilitário em C11 `cf88_extrair`.
+
+## Snapshots travados (Onda 1 — 09/12/2026)
+
+| Arquivo | Origem oficial | Escopo |
+|---|---|---|
+| `camara-cf88-atualizada-2026-12-09-ec142.html` | Câmara dos Deputados (`www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html`) | Texto compilado vigente até a **EC 142 (03/12/2026)**: 278 artigos na Parte Permanente (Arts. 1º a 250 + 28 artigos com letra; 3 revogados) + 150 artigos no ADCT. |
+| `camara-cf88-original-1988-10-05.html` | Câmara dos Deputados (`www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-publicacaooriginal-1-pl.html`) | Publicação original promulgada em **05/10/1988** (245 artigos da Parte Permanente). |
+| `indice-oficial.tsv` | Gerado de forma determinística por `cf88_extrair` em C11 | Catálogo de todos os 428 artigos da versão vigente (EC 142) usado pelo `cf88_auditar` para validar tags `-- @cf88:` e calcular cobertura. |
 
 ## Regras
 
-1. Todo arquivo de fonte oficial salvo aqui precisa ter entrada correspondente em `MANIFESTO.sha256`, gerada e verificada por `./ferramentas/bin/cf88_hash`.
-2. Nunca edite um arquivo de fonte oficial depois de registrado no manifesto. Para atualizar após uma nova Emenda Constitucional (EC), adicione um novo snapshot datado (`cf88-compilada-AAAA-MM-DD-ecNNN.html` ou `.txt`) e registre a nova entrada no manifesto.
-3. Os detalhes do protocolo de captura, conversão de codificação (ISO-8859-1 -> UTF-8 preservando o original bruto) e citação estão em [../docs/03-fontes-e-proveniencia.md](../docs/03-fontes-e-proveniencia.md).
-
-## Estado atual (Onda 0)
-
-Nenhum snapshot oficial do Planalto/Senado foi ingerido ainda. A ingestão da versão compilada vigente e da redação originária de 05/10/1988 abre a **Onda 1**.
+1. Todo snapshot bruto salvo aqui precisa ter entrada correspondente em `MANIFESTO.sha256`, gerada e verificada por `./ferramentas/bin/cf88_hash`.
+2. Nunca edite um arquivo de fonte oficial depois de registrado no manifesto. Para atualizar após nova Emenda Constitucional, adicione novo snapshot datado e atualize o manifesto e `indice-oficial.tsv`.
+3. Os detalhes do protocolo constam em [../docs/03-fontes-e-proveniencia.md](../docs/03-fontes-e-proveniencia.md).
