@@ -21,11 +21,13 @@ A CF/88 tem 250 artigos na parte permanente mais o ADCT (Ato das Disposições C
 - [x] Formalizar os **Arts. 59 a 69 completos** (`DisposicaoGeral.lean`, `EmendaConstitucional.lean`, `MedidasProvisorias.lean` com EC 32/2001, e `Leis.lean` com EC 18/1998, EC 32/2001 e EC 76/2013).
 - [x] Provar teoremas normativos e comparativos verificados pelo kernel do Lean 4 (limites circunstanciais/materiais de PEC, prazos de MP 45/60/120d, veto parcial e rejeição por maioria absoluta bicameral, contraste Art. 60 § 5º vs. Art. 67, vedação comum a LC em MP e Lei Delegada).
 
-## Onda 3 — Organização do Estado e Competências Federativas (Título III, Arts. 18 a 43) (próxima)
-- Modelar repartição de competências da União, Estados, DF e Municípios (privativa, exclusiva, comum, concorrente e residual).
-- Provar teoremas de detecção de invasão de competência e regras de convivência entre normas gerais da União e competência suplementar dos Estados (Art. 24).
+## Onda 3 — Organização do Estado e Competências Federativas (Título III, Arts. 18 a 43 e 29-A) (concluída)
+- [x] Formalizar Federação, vedações, bens da União e repartição completa de competências (`FederacaoECompetencias.lean`, Arts. 18 a 24 — até EC 142/2026: 26 exclusivas, 31 privativas + delegação por LC, 15 comuns, 20 concorrentes + §§ 1º–4º).
+- [x] Formalizar Estados, Municípios, DF e Territórios (`EntesFederados.lean`, Arts. 25 a 33 e 29-A — fórmula exata de Deputados Estaduais, 24 faixas de Vereadores, teto composto de subsídio, faixas do Art. 29-A e EC 139/2026).
+- [x] Formalizar Intervenção Federal e Estadual (`Intervencao.lean`, Arts. 34 a 36 — princípios sensíveis, provocação no STF/PGR, prazo de 24h e ligação inter-títulos com o Art. 60, § 1º).
+- [x] Formalizar Administração Pública, Servidores, RPPS, Militares e Regiões (`AdministracaoPublica.lean`, Arts. 37 a 43 — LIMPE, teto/subteto 90,25%, acumulação com EC 138/2025, mandato eletivo, RPPS com EC 103/2019, EC 140/2026 e EC 142/2026, estabilidade e incentivos regionais com EC 132/2023).
 
-## Onda 4 — Direitos e Garantias Fundamentais (Título II, Arts. 5º a 17)
+## Onda 4 — Direitos e Garantias Fundamentais (Título II, Arts. 5º a 17) (próxima)
 - Formalizar garantias individuais e processuais (Art. 5º), direitos sociais (Arts. 6º a 11), nacionalidade (Arts. 12 e 13) e direitos políticos/partidos (Arts. 14 a 17 — inclusive condições de elegibilidade, idades mínimas, prazos de desincompatibilização e inelegibilidades objetivas).
 - Separar rigorosamente regras objetivas de cláusulas abertas parametrizadas.
 
