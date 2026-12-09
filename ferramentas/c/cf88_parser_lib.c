@@ -697,3 +697,133 @@ int cf88_indice_escrever_tsv(
     }
     return ferror(out) ? -1 : 0;
 }
+
+static const Cf88ArtigoIndice *buscar_artigo_no_indice(
+    const Cf88IndiceOficial *idx,
+    Cf88Parte parte,
+    unsigned int numero,
+    char sufixo
+) {
+    for (size_t i = 0u; i < idx->n_artigos; ++i) {
+        const Cf88ArtigoIndice *a = &idx->artigos[i];
+        if (a->parte == parte && a->numero == numero && a->sufixo == sufixo) {
+            return a;
+        }
+    }
+    return NULL;
+}
+
+int cf88_comparar_indices(
+    const Cf88IndiceOficial *base,
+    const Cf88IndiceOficial *alvo,
+    const char *rotulo_base,
+    const char *rotulo_alvo,
+    Cf88ResumoComparacao *out_resumo,
+    FILE *out_md
+) {
+    if (!base || !alvo) return -1;
+
+    Cf88ResumoComparacao r;
+    memset(&r, 0, sizeof(r));
+    r.base_permanente = base->total_permanente;
+    r.base_adct = base->total_adct;
+    r.alvo_permanente = alvo->total_permanente;
+    r.alvo_adct = alvo->total_adct;
+
+    for (size_t i = 0u; i < base->n_artigos; ++i) {
+        const Cf88ArtigoIndice *b = &base->artigos[i];
+        r.base_paragrafos += b->paragrafos;
+        r.base_incisos += b->incisos;
+        r.base_alineas += b->alineas;
+        if (!buscar_artigo_no_indice(alvo, b->parte, b->numero, b->sufixo)) {
+            r.removidos++;
+        }
+    }
+
+    for (size_t i = 0u; i < alvo->n_artigos; ++i) {
+        const Cf88ArtigoIndice *a = &alvo->artigos[i];
+        r.alvo_paragrafos += a->paragrafos;
+        r.alvo_incisos += a->incisos;
+        r.alvo_alineas += a->alineas;
+
+        if (!a->vigente) {
+            r.revogados_no_alvo++;
+        }
+
+        const Cf88ArtigoIndice *b = buscar_artigo_no_indice(base, a->parte, a->numero, a->sufixo);
+        if (!b) {
+            if (a->parte == CF88_PARTE_PERMANENTE) {
+                r.acrescidos_permanente++;
+            } else {
+                r.acrescidos_adct++;
+            }
+        } else if (a->vigente == b->vigente &&
+                   a->ec_ref == b->ec_ref &&
+                   a->paragrafos == b->paragrafos &&
+                   a->incisos == b->incisos &&
+                   a->alineas == b->alineas &&
+                   strcmp(a->resumo, b->resumo) == 0) {
+            r.inalterados++;
+        } else {
+            r.alterados++;
+        }
+    }
+
+    if (out_resumo) {
+        *out_resumo = r;
+    }
+
+    if (out_md) {
+        fprintf(out_md, "# Comparacao diacronica oficial da CF/88\n\n");
+        fprintf(out_md, "- **Base:** `%s`\n", rotulo_base ? rotulo_base : "base");
+        fprintf(out_md, "- **Alvo:** `%s` (maior EC detectada: EC-%u)\n\n",
+                rotulo_alvo ? rotulo_alvo : "alvo", alvo->ec_max);
+
+        fprintf(out_md, "| Metrica | Base | Alvo | Variacao |\n");
+        fprintf(out_md, "|---|---:|---:|---:|\n");
+        fprintf(out_md, "| Artigos (Parte Permanente) | %zu | %zu | %+ld |\n",
+                r.base_permanente, r.alvo_permanente, (long)r.alvo_permanente - (long)r.base_permanente);
+        fprintf(out_md, "| Artigos (ADCT) | %zu | %zu | %+ld |\n",
+                r.base_adct, r.alvo_adct, (long)r.alvo_adct - (long)r.base_adct);
+        fprintf(out_md, "| Paragrafos | %zu | %zu | %+ld |\n",
+                r.base_paragrafos, r.alvo_paragrafos, (long)r.alvo_paragrafos - (long)r.base_paragrafos);
+        fprintf(out_md, "| Incisos | %zu | %zu | %+ld |\n",
+                r.base_incisos, r.alvo_incisos, (long)r.alvo_incisos - (long)r.base_incisos);
+        fprintf(out_md, "| Alineas | %zu | %zu | %+ld |\n\n",
+                r.base_alineas, r.alvo_alineas, (long)r.alvo_alineas - (long)r.base_alineas);
+
+        fprintf(out_md, "## Classificacao dos artigos no alvo\n\n");
+        fprintf(out_md, "- Inalterados estruturalmente: **%zu**\n", r.inalterados);
+        fprintf(out_md, "- Alterados por Emenda Constitucional (ou revogados): **%zu**\n", r.alterados);
+        fprintf(out_md, "- Acrescidos na Parte Permanente: **%zu**\n", r.acrescidos_permanente);
+        fprintf(out_md, "- Acrescidos no ADCT: **%zu**\n", r.acrescidos_adct);
+        fprintf(out_md, "- Total de artigos integralmente revogados no alvo: **%zu**\n", r.revogados_no_alvo);
+        fprintf(out_md, "- Removidos da numeracao: **%zu**\n\n", r.removidos);
+
+        fprintf(out_md, "## Artigos acrescidos na Parte Permanente\n\n");
+        for (size_t i = 0u; i < alvo->n_artigos; ++i) {
+            const Cf88ArtigoIndice *a = &alvo->artigos[i];
+            if (a->parte != CF88_PARTE_PERMANENTE) continue;
+            if (!buscar_artigo_no_indice(base, a->parte, a->numero, a->sufixo)) {
+                char cod[32];
+                cf88_artigo_formatar(a, cod);
+                fprintf(out_md, "- `Art. %s` (Titulo %s, EC-%u)\n", cod, a->titulo, a->ec_ref);
+            }
+        }
+
+        fprintf(out_md, "\n## Artigos integralmente revogados no alvo\n\n");
+        for (size_t i = 0u; i < alvo->n_artigos; ++i) {
+            const Cf88ArtigoIndice *a = &alvo->artigos[i];
+            if (a->vigente) continue;
+            char cod[32];
+            cf88_artigo_formatar(a, cod);
+            fprintf(out_md, "- `%s:%s` (Titulo %s, EC-%u)\n",
+                    a->parte == CF88_PARTE_PERMANENTE ? "permanente" : "adct",
+                    cod, a->titulo, a->ec_ref);
+        }
+
+        if (ferror(out_md)) return -1;
+    }
+
+    return 0;
+}

@@ -46,3 +46,14 @@ A CF/88 tem 250 artigos na parte permanente mais o ADCT (Ato das Disposições C
 - [x] Formalizar Disposições Constitucionais Gerais (`TituloIX/DisposicoesGerais.lean`, Arts. 233–250 — incluindo Art. 233 revogado pela EC 28/2000, criação de Estados, PIS/PASEP 28% BNDES e piso 1,5 SM EC 135/2024, expropriação sem indenização por trabalho escravo/psicotrópicos e janela do Art. 246).
 - [x] Formalizar ADCT completo (`ADCT/DisposicoesTransitorias.lean`, 150 artigos: Arts. 1º–140 + 10 artigos letrados — ZFM até 2073, DRU/DRE/DRM com EC 136/2025 e EC 142/2026, revogações dos Arts. 91 e 108, parcelamento previdenciário 300 meses, transição da Reforma Tributária 2026–2078 e blindagem/escalonamento do Fundo Social para segurança pública da EC 142/2026).
 - [x] Implementar Auditoria de Consistência Transversal (`AuditoriaTransversal.lean`) com provas mecânicas inter-títulos verificadas pelo kernel do Lean 4 e cobertura **278/278 permanentes (100,00%)** e **150/150 ADCT (100,00%)**.
+
+## Onda 7 — Refinamento Formal, Comparação Cruzada e Documentação Didática (concluída)
+- [x] Enriquecer o ferramental em C11 sem adicionar novos binários: métricas de profundidade formal (`teoremas/lemas`, `definições`, `tipos`) no `cf88_auditar` e comparador diacrônico automático (`--comparar`) no `cf88_extrair` (1988 Original ↔ EC 142/2026), com testes ASan/UBSan integrados ao `scripts/ci.sh`.
+- [x] Aprofundar `Quoruns.lean` com o predicado fracionário genérico `atingeFracao`, monotonicidade universal e cadeia de implicação entre os 7 quóruns constitucionais (`2/3 → 3/5 → maioria absoluta → 2/5 → 1/3 → 1/5 → 1/10`).
+- [x] Criar `Constituicao1988/EvolucaoDiacronica.lean` com provas universais comparando a redação de 05/10/1988 e a vigente na EC 142/2026 (jornada 44h→40h, idade `<65`→`<70`, posse 5/jan < 6/jan, ZFM 85 anos, queda linear universal da transição do IBS em 2033–2077, EC 131 e EC 142).
+- [x] Aprofundar `AuditoriaTransversal.lean` com motor de indução estrutural `escada_monotona` provando monotonicidade universal das 24 faixas de Vereadores (Art. 29, IV) e 9 faixas de Precatórios (Art. 100, § 23), bicondicional do Art. 60 § 1º e cadeia universal de nacionalidade originária.
+- [x] Publicar documentação didática e de referência cruzada (`docs/06-guia-didatico-lean-cf88.md` e `docs/07-comparacao-cruzada-e-evolucao.md`).
+
+## Próximos horizontes (maturação contínua)
+- Revisão independente (`formalizado` → `revisado` → `auditado`) por Título, começando pelos núcleos de maior densidade normativa (Título II, Título IV e Título VI).
+- Aprofundamento inciso a inciso e formalização separada de teses de repercussão geral/ADIs como `HipoteseInterpretativa` explícita.

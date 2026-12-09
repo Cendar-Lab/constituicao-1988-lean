@@ -27,4 +27,5 @@ import Constituicao1988.TituloVII.OrdemEconomicaEFinanceira
 import Constituicao1988.TituloVIII.OrdemSocial
 import Constituicao1988.TituloIX.DisposicoesGerais
 import Constituicao1988.ADCT.DisposicoesTransitorias
+import Constituicao1988.EvolucaoDiacronica
 import Constituicao1988.AuditoriaTransversal

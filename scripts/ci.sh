@@ -8,6 +8,7 @@ cd "$RAIZ"
 # shellcheck source=scripts/env-kvm4.sh
 source "$RAIZ/scripts/env-kvm4.sh"
 
+FONTE_ORIGINAL="fontes/camara-cf88-original-1988-10-05.html"
 FONTE_ATUAL="fontes/camara-cf88-atualizada-2026-12-09-ec142.html"
 INDICE_OFICIAL="fontes/indice-oficial.tsv"
 
@@ -29,6 +30,7 @@ if ! cmp -s "$INDICE_TMP" "$INDICE_OFICIAL"; then
   exit 1
 fi
 echo "cf88_extrair: $INDICE_OFICIAL reproduzido byte a byte."
+./ferramentas/bin/cf88_extrair --comparar "$FONTE_ORIGINAL" "$FONTE_ATUAL"
 
 echo "== [5/6] Compilando biblioteca Lean 4 ($(lean --version | head -n 1)) =="
 nice -n 19 ionice -c 3 lake build

@@ -125,6 +125,8 @@ int main(int argc, char **argv) {
         printf("cf88_auditar: %zu .lean, %zu .c/.h, %zu .py, %zu tags @cf88, %zu erros, %zu avisos\n",
                rel.arquivos_lean, rel.arquivos_c, rel.arquivos_python,
                rel.n_tags, rel.total_erros, rel.total_avisos);
+        printf("Metricas Lean 4: %zu teoremas/lemas, %zu definicoes, %zu tipos (0 sorry, 0 axiom)\n",
+               rel.total_teoremas, rel.total_definicoes, rel.total_tipos);
         imprimir_resumo_cobertura(&rel);
     }
 

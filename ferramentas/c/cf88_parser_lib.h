@@ -56,4 +56,37 @@ int cf88_indice_escrever_tsv(
     FILE *out
 );
 
+typedef struct {
+    size_t base_permanente;
+    size_t base_adct;
+    size_t alvo_permanente;
+    size_t alvo_adct;
+
+    size_t inalterados;
+    size_t alterados;
+    size_t acrescidos_permanente;
+    size_t acrescidos_adct;
+    size_t revogados_no_alvo;
+    size_t removidos;
+
+    size_t base_paragrafos;
+    size_t base_incisos;
+    size_t base_alineas;
+    size_t alvo_paragrafos;
+    size_t alvo_incisos;
+    size_t alvo_alineas;
+} Cf88ResumoComparacao;
+
+/* Compara dois indices oficiais (ex.: redacao original de 1988 vs. texto compilado atual).
+   Se `out_md` != NULL, emite um relatorio enxuto em Markdown com as metricas e listas de artigos
+   acrescidos e revogados. */
+int cf88_comparar_indices(
+    const Cf88IndiceOficial *base,
+    const Cf88IndiceOficial *alvo,
+    const char *rotulo_base,
+    const char *rotulo_alvo,
+    Cf88ResumoComparacao *out_resumo,
+    FILE *out_md
+);
+
 #endif /* CF88_PARSER_LIB_H */

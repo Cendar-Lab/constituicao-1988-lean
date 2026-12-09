@@ -53,7 +53,26 @@ def atingeMaioriaAbsolutaDec (votosFavoraveis totalMembros : Nat) : Bool :=
   decide (totalMembros > 0) && decide (votosFavoraveis ≤ totalMembros) &&
   decide (2 * votosFavoraveis > totalMembros)
 
-/-- Mínimo de um terço dos membros (Art. 60, I). -/
+/-- Quórum fracionário exato `num / den` em aritmética inteira (sem ponto flutuante). -/
+def atingeFracao (num den votos total : Nat) : Prop :=
+  total > 0 ∧ votos ≤ total ∧ den * votos ≥ num * total
+
+def atingeFracaoDec (num den votos total : Nat) : Bool :=
+  decide (total > 0) && decide (votos ≤ total) && decide (den * votos ≥ num * total)
+
+/-- Mínimo de um décimo dos membros (Art. 58, § 2º, I — recurso contra poder terminativo). -/
+def atingeUmDecimo (assinaturas totalMembros : Nat) : Prop :=
+  atingeFracao 1 10 assinaturas totalMembros
+
+/-- Mínimo de um quinto dos membros (ADCT Art. 114 — suspensão para exame de compatibilidade fiscal). -/
+def atingeUmQuinto (assinaturas totalMembros : Nat) : Prop :=
+  atingeFracao 1 5 assinaturas totalMembros
+
+/-- Mínimo de dois quintos dos membros (Art. 223, § 2º — não-renovação de concessão de radiodifusão). -/
+def atingeDoisQuintos (votosFavoraveis totalMembros : Nat) : Prop :=
+  atingeFracao 2 5 votosFavoraveis totalMembros
+
+/-- Mínimo de um terço dos membros (Art. 60, I; Art. 58, § 3º). -/
 def atingeUmTerco (assinaturas totalMembros : Nat) : Prop :=
   totalMembros > 0 ∧ assinaturas ≤ totalMembros ∧ 3 * assinaturas ≥ totalMembros
 
@@ -93,6 +112,82 @@ def atingeUmPorCentoNacional (assinaturasTotais eleitoradoNacional : Nat) : Prop
   100 * assinaturasTotais ≥ eleitoradoNacional
 
 -- Teoremas hierárquicos entre quóruns constitucionais (provados em aritmética exata)
+
+/-- Equivalência entre o predicado fracionário geral e seu verificador booleano. -/
+theorem atingeFracaoDec_iff (num den v t : Nat) :
+    atingeFracaoDec num den v t = true ↔ atingeFracao num den v t := by
+  simp [atingeFracaoDec, atingeFracao, Bool.and_eq_true, and_assoc]
+
+/-- Monotonicidade universal de qualquer quórum fracionário: mais votos preservam o atingimento. -/
+theorem atingeFracao_monotono {num den v1 v2 total : Nat}
+    (h1 : atingeFracao num den v1 total) (hle : v1 ≤ v2) (hmax : v2 ≤ total) :
+    atingeFracao num den v2 total := by
+  rcases h1 with ⟨ht, _, hq⟩
+  refine ⟨ht, hmax, ?_⟩
+  have hmul : den * v1 ≤ den * v2 := Nat.mul_le_mul_left den hle
+  omega
+
+/--
+Comparação universal entre dois quóruns fracionários: se `num1 / den1 ≥ num2 / den2`
+(expresso em inteiros como `num1 * den2 ≥ num2 * den1`, com `den1 > 0`), então atingir
+o quórum mais exigente implica necessariamente atingir o quórum menos exigente.
+-/
+theorem atingeFracao_enfraquece {num1 den1 num2 den2 v total : Nat}
+    (hden1 : den1 > 0)
+    (hcmp : num1 * den2 ≥ num2 * den1)
+    (h : atingeFracao num1 den1 v total) :
+    atingeFracao num2 den2 v total := by
+  rcases h with ⟨ht, hle, hq⟩
+  refine ⟨ht, hle, ?_⟩
+  have h1 : den1 * (den2 * v) ≥ den2 * (num1 * total) := by
+    have ha : den2 * (den1 * v) ≥ den2 * (num1 * total) := Nat.mul_le_mul_left den2 hq
+    have hcomm : den1 * (den2 * v) = den2 * (den1 * v) := by
+      rw [← Nat.mul_assoc, Nat.mul_comm den1 den2, Nat.mul_assoc]
+    omega
+  have h2 : den2 * (num1 * total) ≥ den1 * (num2 * total) := by
+    have hb : (num1 * den2) * total ≥ (num2 * den1) * total := Nat.mul_le_mul_right total hcmp
+    have hl : den2 * (num1 * total) = (num1 * den2) * total := by
+      rw [Nat.mul_comm den2 (num1 * total), Nat.mul_assoc, Nat.mul_comm total den2, ← Nat.mul_assoc]
+    have hr : den1 * (num2 * total) = (num2 * den1) * total := by
+      rw [Nat.mul_comm den1 (num2 * total), Nat.mul_assoc, Nat.mul_comm total den1, ← Nat.mul_assoc]
+    omega
+  have hcomb : den1 * (den2 * v) ≥ den1 * (num2 * total) := Nat.le_trans h2 h1
+  exact Nat.le_of_mul_le_mul_left hcomb hden1
+
+/-- Monotonicidade universal da maioria absoluta: mais votos favoráveis preservam a aprovação. -/
+theorem maioriaAbsoluta_monotona {v1 v2 total : Nat}
+    (h1 : atingeMaioriaAbsoluta v1 total) (hle : v1 ≤ v2) (hmax : v2 ≤ total) :
+    atingeMaioriaAbsoluta v2 total := by
+  rcases h1 with ⟨ht, _, h2v⟩
+  exact ⟨ht, hmax, by omega⟩
+
+/-- Maioria absoluta (> 50%) sempre satisfaz dois quintos (40%). -/
+theorem maioriaAbsoluta_implica_doisQuintos {votos total : Nat}
+    (h : atingeMaioriaAbsoluta votos total) :
+    atingeDoisQuintos votos total := by
+  rcases h with ⟨ht, hle, hma⟩
+  exact ⟨ht, hle, by omega⟩
+
+/-- Dois quintos (40%) sempre satisfaz um terço (33,3%). -/
+theorem doisQuintos_implica_umTerco {votos total : Nat}
+    (h : atingeDoisQuintos votos total) :
+    atingeUmTerco votos total := by
+  rcases h with ⟨ht, hle, h25⟩
+  exact ⟨ht, hle, by omega⟩
+
+/-- Um terço (33,3%) sempre satisfaz um quinto (20%). -/
+theorem umTerco_implica_umQuinto {votos total : Nat}
+    (h : atingeUmTerco votos total) :
+    atingeUmQuinto votos total := by
+  rcases h with ⟨ht, hle, h13⟩
+  exact ⟨ht, hle, by omega⟩
+
+/-- Um quinto (20%) sempre satisfaz um décimo (10%). -/
+theorem umQuinto_implica_umDecimo {votos total : Nat}
+    (h : atingeUmQuinto votos total) :
+    atingeUmDecimo votos total := by
+  rcases h with ⟨ht, hle, h15⟩
+  exact ⟨ht, hle, by omega⟩
 
 /-- Três quintos (60%) sempre supera estritamente a maioria absoluta (> 50%) quando `total > 0`. -/
 theorem tresQuintos_implica_maioriaAbsoluta {votos total : Nat}

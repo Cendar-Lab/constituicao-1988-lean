@@ -42,6 +42,10 @@ typedef struct {
     size_t arquivos_c;
     size_t arquivos_python;
 
+    size_t total_teoremas;
+    size_t total_definicoes;
+    size_t total_tipos;
+
     Cf88Tag *tags;
     size_t n_tags;
     size_t cap_tags;

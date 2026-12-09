@@ -53,6 +53,8 @@ static void testar_lexer_lean_limpo(void) {
               "auditoria de codigo limpo retorna 0");
     VERIFICAR(rel.total_erros == 0u, "codigo limpo nao deve gerar erros");
     VERIFICAR(rel.n_tags == 1u, "deve extrair exatamente 1 tag @cf88");
+    VERIFICAR(rel.total_definicoes == 4u && rel.total_teoremas == 0u && rel.total_tipos == 0u,
+              "deve contabilizar exatamente 4 definicoes no exemplo limpo");
     cf88_relatorio_liberar(&rel);
 }
 
@@ -192,6 +194,56 @@ static void testar_auditor_manifesto_e_indice(void) {
     cf88_relatorio_liberar(&rel);
 }
 
+static void testar_comparacao_diacronica_e_metricas(void) {
+    const char *html_base =
+        "<p>T&Iacute;TULO I</p>"
+        "<p>Art. 1&ordm; Texto original.</p>"
+        "<p>Art. 2&ordm; Texto que sera alterado.</p>"
+        "<p>Art. 3&ordm; Texto que sera revogado.</p>";
+
+    const char *html_alvo =
+        "<p>T&Iacute;TULO I</p>"
+        "<p>Art. 1&ordm; Texto original.</p>"
+        "<p>Art. 2&ordm; Texto alterado. (Reda&ccedil;&atilde;o dada pela Emenda Constitucional n&ordm; 45, de 2004)</p>"
+        "<p>&sect; 1&ordm; Novo paragrafo.</p>"
+        "<p>Art. 2-A. Artigo acrescido. (Inclu&iacute;do pela Emenda Constitucional n&ordm; 132, de 2023)</p>"
+        "<p>Art. 3&ordm; (Revogado pela Emenda Constitucional n&ordm; 28, de 2000)</p>";
+
+    Cf88IndiceOficial base, alvo;
+    cf88_indice_init(&base);
+    cf88_indice_init(&alvo);
+    VERIFICAR(cf88_extrair_html_buffer((const unsigned char *)html_base, strlen(html_base), &base, NULL) == 0,
+              "parse base comparacao");
+    VERIFICAR(cf88_extrair_html_buffer((const unsigned char *)html_alvo, strlen(html_alvo), &alvo, NULL) == 0,
+              "parse alvo comparacao");
+
+    Cf88ResumoComparacao r;
+    VERIFICAR(cf88_comparar_indices(&base, &alvo, "base.html", "alvo.html", &r, NULL) == 0,
+              "comparacao diacronica retorna 0");
+    VERIFICAR(r.inalterados == 1u, "Art. 1 deve constar inalterado");
+    VERIFICAR(r.alterados == 2u, "Art. 2 (alterado) e Art. 3 (revogado) devem constar alterados");
+    VERIFICAR(r.acrescidos_permanente == 1u, "Art. 2-A deve constar acrescido na permanente");
+    VERIFICAR(r.revogados_no_alvo == 1u, "Art. 3 deve constar revogado no alvo");
+    VERIFICAR(r.base_paragrafos == 0u && r.alvo_paragrafos == 1u, "deve contabilizar expansao de paragrafos");
+
+    cf88_indice_liberar(&base);
+    cf88_indice_liberar(&alvo);
+
+    const char *cod_metricas =
+        "-- @cf88: id=m1 art=nucleo status=formalizado ec=EC-142 fonte=camara-cf88-atualizada-2026-12-09-ec142.html\n"
+        "inductive A | x\n"
+        "structure B where v : Nat\n"
+        "def f : Nat := 1\n"
+        "theorem t1 : f = 1 := rfl\n"
+        "lemma t2 : f = 1 := rfl\n";
+    Cf88Relatorio rel;
+    cf88_relatorio_init(&rel);
+    cf88_auditar_buffer_lean(&rel, "Constituicao1988/Metricas.lean", cod_metricas, strlen(cod_metricas), 1);
+    VERIFICAR(rel.total_tipos == 2u && rel.total_definicoes == 1u && rel.total_teoremas == 2u,
+              "metricas Lean devem contar 2 tipos, 1 definicao e 2 teoremas/lemas");
+    cf88_relatorio_liberar(&rel);
+}
+
 int main(void) {
     testar_sha256_nist();
     testar_lexer_lean_limpo();
@@ -200,11 +252,12 @@ int main(void) {
     testar_parser_html_constitucional();
     testar_parser_win1252();
     testar_auditor_manifesto_e_indice();
+    testar_comparacao_diacronica_e_metricas();
 
     if (falhas > 0) {
         fprintf(stderr, "test_ferramentas: %d falha(s)\n", falhas);
         return 1;
     }
-    printf("test_ferramentas: todos os testes passaram (SHA-256 NIST + lexer Lean + parser HTML/Win1252 + auditor)\n");
+    printf("test_ferramentas: todos os testes passaram (SHA-256 NIST + lexer Lean + metricas + parser HTML/Win1252 + comparador + auditor)\n");
     return 0;
 }

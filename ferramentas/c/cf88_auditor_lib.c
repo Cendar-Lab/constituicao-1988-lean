@@ -643,6 +643,17 @@ int cf88_auditar_buffer_lean(
             if (e_token_em_lista(tok, tok_len, KEYWORDS_DECLARACAO,
                                  sizeof(KEYWORDS_DECLARACAO) / sizeof(KEYWORDS_DECLARACAO[0]))) {
                 ++declaracoes_no_arquivo;
+                if ((tok_len == 7u && memcmp(tok, "theorem", 7u) == 0) ||
+                    (tok_len == 5u && memcmp(tok, "lemma", 5u) == 0)) {
+                    rel->total_teoremas++;
+                } else if ((tok_len == 3u && memcmp(tok, "def", 3u) == 0) ||
+                           (tok_len == 6u && memcmp(tok, "abbrev", 6u) == 0)) {
+                    rel->total_definicoes++;
+                } else if ((tok_len == 9u && memcmp(tok, "structure", 9u) == 0) ||
+                           (tok_len == 9u && memcmp(tok, "inductive", 9u) == 0) ||
+                           (tok_len == 5u && memcmp(tok, "class", 5u) == 0)) {
+                    rel->total_tipos++;
+                }
             }
 
             prev_foi_ident = 1;
