@@ -68,4 +68,23 @@ open Constituicao1988.TituloIV.ProcessoLegislativo in
 #guard !(incisosPromulgados.any (fun s => s.contains "armas e munições"))
 #guard incisosPromulgados[1]? == some incidenciaUnica  -- II promulgado, não II proposto
 
+-- Transcrição independente da página 5 do Parecer 174 (ordem do Senado).
+private def incisosSenado : List String := [
+  "não incidirá sobre as exportações nem sobre as operações com energia elétrica e com telecomunicações",
+  "incidirá sobre armas e munições, exceto quando destinadas à administração pública",
+  "incidirá uma única vez sobre o bem ou serviço",
+  "não integrará sua própria base de cálculo",
+  "integrará a base de cálculo dos tributos previstos nos arts. 155, II, 156, III, 156-A e 195, V",
+  "poderá ter o mesmo fato gerador e base de cálculo de outros tributos",
+  "terá suas alíquotas fixadas em lei ordinária, podendo ser específicas, por unidade de medida adotada, ou ad valorem",
+  "na extração, o imposto será cobrado independentemente da destinação, caso em que a alíquota máxima corresponderá a 1% (um por cento) do valor de mercado do produto"]
+
+-- O DTQ 25 cita o VIII do § 6º por consequência. Não é uma segunda
+-- votação nominal de 333 votos. O VIII do caput é outro dispositivo.
+#guard incisosSenado.length == 8 && incisosPromulgados.length == 7
+#guard incisosSenado[1]? == some regraDestacada
+#guard incisosSenado.eraseIdx 1 == incisosPromulgados
+#guard incisosSenado[7]? == incisosPromulgados[6]?
+#guard (incisosPromulgados[6]?.getD "").contains "na extração"
+
 end Teste.Rastreio153
