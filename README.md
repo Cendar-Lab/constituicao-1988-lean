@@ -15,9 +15,11 @@ Nenhum enunciado normativo conta como formalizado enquanto não estiver ancorado
 - [docs/06-guia-didatico-lean-cf88.md](docs/06-guia-didatico-lean-cf88.md) — guia didático para ler e entender as provas em Lean 4 da CF/88.
 - [docs/07-comparacao-cruzada-e-evolucao.md](docs/07-comparacao-cruzada-e-evolucao.md) — matriz de comparação cruzada inter-títulos e evolução diacrônica 1988 ↔ EC 142/2026.
 
+- [Validação do art. 60](docs/08-validacao-art60.md) — o que as provas verificam, o que recebem como hipótese e o que falta na promulgação.
+
 ## Estado atual (EC 142, de 03/12/2026)
 
-- **Cobertura oficial auditada:** **278/278** artigos da Parte Permanente (`100,00%`) + **150/150** artigos do ADCT (`100,00%`).
+- **Cobertura do índice por marcações (inclusive por faixa), não revisão jurídica de cada artigo:** **278/278** artigos da Parte Permanente (`100,00%`) + **150/150** artigos do ADCT (`100,00%`).
 - **Profundidade formal (Lean 4.36.0):** `30` arquivos `.lean`, **`292` teoremas/lemas**, `493` definições, `138` tipos, `0 sorry`, `0 axiom`, `0` arquivos Python.
 
 ## Mapa do repositório
