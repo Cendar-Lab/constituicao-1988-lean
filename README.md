@@ -1,6 +1,8 @@
 # Constituição Federal de 1988 em Lean 4
 
-Repositório privado de pesquisa da **Cendar Lab** para formalizar a Constituição da República Federativa do Brasil de 1988 em **Lean 4 puro**, com ferramentas auxiliares escritas em **C (C11)** e execução centralizada na **KVM 4**.
+Repositório público de pesquisa da **Cendar Lab** para formalizar a Constituição da República Federativa do Brasil de 1988 em **Lean 4 puro**, com ferramentas auxiliares escritas em **C (C11)**.
+
+O foco é o conteúdo da Constituição: definições, teoremas com prova e conjecturas com situação conferida pelo kernel. A estrutura e as remissões do direito federal inteiro já estão cobertas por outros projetos, listados em [paralelos](docs/11-paralelos-formalizacao-de-leis.md). As provas verificam o modelo declarado; a fidelidade da leitura jurídica depende de revisão, e as escolhas interpretativas ficam explícitas no código.
 
 Nenhum enunciado normativo conta como formalizado enquanto não estiver ancorado a uma fonte oficial verificada por SHA-256, compilado pelo kernel do Lean 4 sem `sorry` nem axiomas ocultos e auditado pelas ferramentas em C.
 
@@ -8,12 +10,12 @@ Nenhum enunciado normativo conta como formalizado enquanto não estiver ancorado
 
 ## Comece por aqui
 
-- [AGENTS.md](AGENTS.md) — regras obrigatórias de rigor formal, C sem Python, Git e KVM 4.
+- [AGENTS.md](AGENTS.md) — regras obrigatórias de rigor formal, C sem Python e Git.
 - [docs/01-processo-formalizacao.md](docs/01-processo-formalizacao.md) — fluxo em 6 etapas (da captura do texto oficial até a auditoria independente).
 - [docs/02-arquitetura-lean-c.md](docs/02-arquitetura-lean-c.md) — separação em 3 camadas no Lean 4 e papel das ferramentas em C.
 - [docs/03-fontes-e-proveniencia.md](docs/03-fontes-e-proveniencia.md) — versão temporal, Emendas Constitucionais, trava SHA-256 e erratas.
 - [docs/04-roteiro-ondas.md](docs/04-roteiro-ondas.md) — plano incremental em ondas (Onda 0 até cobertura de 100% + refinamento).
-- [docs/05-operacao-kvm4.md](docs/05-operacao-kvm4.md) — operação segura na KVM 4 sem competir com produção.
+- [docs/05-operacao-kvm4.md](docs/05-operacao-kvm4.md) — operação no servidor de build do Cendar Lab sem competir com produção.
 - [docs/06-guia-didatico-lean-cf88.md](docs/06-guia-didatico-lean-cf88.md) — guia didático para ler e entender as provas em Lean 4 da CF/88.
 - [docs/07-comparacao-cruzada-e-evolucao.md](docs/07-comparacao-cruzada-e-evolucao.md) — matriz de comparação cruzada inter-títulos e evolução diacrônica 1988 ↔ EC 142/2026.
 - [Validação do art. 60](docs/08-validacao-art60.md) — o que as provas verificam, o que recebem como hipótese e o que falta na promulgação.
@@ -47,20 +49,27 @@ Nenhum enunciado normativo conta como formalizado enquanto não estiver ancorado
 | `scripts/` | Ambiente da KVM 4 (`env-kvm4.sh`), verificação completa (`ci.sh`), inventário (`inventario.sh`) e comparação 1988 × atual (`comparar-1988.sh`) |
 | `docs/` | Documentação de processo, arquitetura, proveniência, roteiro, guia didático, comparação cruzada, diagnóstico, convenção D/T/P/C e paralelos |
 
-## Como rodar na KVM 4
+## Como rodar
 
-Todo build, teste e auditoria roda na KVM 4 (`/srv/constituicao-1988-lean/repo`), nunca no PC:
+Requer Linux com `gcc`, `make`, `ionice` e o [elan](https://github.com/leanprover/elan); a versão do Lean está fixada em `lean-toolchain`. Não há dependências além do Lean core e da biblioteca padrão do C.
 
 ```bash
-cd /srv/constituicao-1988-lean/repo
 bash scripts/ci.sh                       # C11 + ASan/UBSan + SHA-256 + comparador + Lean 4 + auditoria
 bash scripts/inventario.sh               # definições, teoremas x verificações, conjecturas (TSV em $TMPDIR)
 ./ferramentas/bin/cf88_auditar --tabela --manifesto fontes/MANIFESTO.sha256 --indice fontes/indice-oficial.tsv .
 bash scripts/comparar-1988.sh
 ```
 
+`scripts/env-kvm4.sh` limita o Lean a 2 threads e grava temporários em `tmp/`. No servidor de build do Cendar Lab, usa o toolchain e os diretórios descritos em [docs/05](docs/05-operacao-kvm4.md).
+
 ## Stack travada
 
 - **Assistente de provas:** Lean 4 puro (`leanprover/lean4:v4.36.0`), sem Mathlib no núcleo.
 - **Ferramentas auxiliares:** C11 estrito (`gcc -std=c11 -Wall -Wextra -Werror -Wpedantic`), zero Python.
-- **Máquina de execução:** KVM 4 (`189.24.15.137`), com `nice -n 19`, `ionice -c 3` e `LEAN_NUM_THREADS=2`.
+- **Execução:** `nice -n 19`, `ionice -c 3` e `LEAN_NUM_THREADS=2`.
+
+## Licença e contribuições
+
+Código e documentação sob licença [MIT](LICENSE). O texto da Constituição em `fontes/` é ato oficial e não é protegido por direito autoral (Lei nº 9.610/1998, art. 8º, IV).
+
+Correções de leitura jurídica, erratas e provas novas são bem-vindas por issue ou pull request. Toda contribuição segue as regras do [AGENTS.md](AGENTS.md): fonte oficial travada, zero `sorry` e zero `axiom`.

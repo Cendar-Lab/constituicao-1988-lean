@@ -13,6 +13,20 @@ As decisões respeitam as regras do [AGENTS.md](../AGENTS.md): zero Python, zero
 | [Legalean](https://github.com/mehdievaltimes/legalean) (2026) | Trechos de leis como regras deônticas; conflitos provados com `omega` e `decide` | Permitido, proibido e obrigatório como `axiom` opacos com exclusão mútua | Aproveitar a ideia de provar conflitos. Rejeitar os axiomas: aqui modalidades são definições |
 | [Law And Order](https://arxiv.org/abs/2610.02792) (Han, Takashima, Wei, Li, Genesereth; 2026) | Formulários de imposto de renda, mais de 10 mil linhas de Lean | Autoformalização por LLM com verificação célula a célula e reparo localizado: 51 de 51 declarações certas, contra 66% do melhor LLM sozinho | Adaptar como método de trabalho dos agentes: unidade pequena, conferida pelo kernel, corrigida no ponto que falhou |
 
+## Direito brasileiro em Lean 4
+
+Levantamento de 10/12/2026. Todos surgiram entre setembro e dezembro de 2026, quase todos depois do lean-us-law;
+os números são dos próprios autores.
+
+| Projeto | O que formaliza | Relação com este repositório |
+|---|---|---|
+| [lean-brazil-law](https://github.com/lexifina/lean-brazil-law) (Lexifina) | Direito federal em vigor: CF e ADCT até a EC 142, 12.797 normas em quatro camadas (estrutura, remissões, regras, falhas) | Fonte de conferência. Acusa na CF as remissões do art. 29, XIV e do art. 96, I, "e" a "parágrafo único" renumerado pela EC 19/1998, e marca fora de vigor os dispositivos do ADCT com prazo vencido |
+| [leis-formais](https://github.com/brenorb/leis-formais) | CF a partir do acervo [ctresb/leis](https://github.com/ctresb/leis): texto integral como dado, quóruns e processo legislativo (arts. 44–69) | O mais próximo deste repositório. Candidato a colaboração |
+| [lean-br-law](https://github.com/bruno-lambreht/lean-br-law) | 208 normas federais, estaduais e das capitais; `ClausulasPetreas/` modela o art. 60 | Prova a dupla revisão do art. 60 (ver [validação do art. 60](08-validacao-art60.md)) |
+| [LeanDRO](https://github.com/franklinbaldo/leandro) | Art. 60, § 2º e LINDB, art. 2º, § 3º | Checagem `#hypotheses_consumed`: reprova teorema com hipótese que a prova não usa. Adotar |
+| [CompilaLei](https://github.com/themrzmaster/compilalei) | 170 normas federais, com decisões do STF | Referência para o cruzamento com o controle concentrado |
+| [direito-em-lean](https://github.com/gdavidss/direito-em-lean) | Remissões quebradas no direito federal e o IRPF 2026 (Lei 15.270/2025) | Referência para provas sobre faixas e alíquotas (art. 29-A) |
+
 ## Fora do Lean
 
 | Projeto | O que formaliza | Lição | Decisão aqui |
@@ -37,6 +51,7 @@ As decisões respeitam as regras do [AGENTS.md](../AGENTS.md): zero Python, zero
 | Famílias de falhas com evidência (provada, mecânica, leitura) | Adotar | 11 |
 | Numeração conferida pela LC 95/1998 | Adotar | 11 |
 | Duas leituras independentes para o que não é prova | Adotar | 12 |
+| Hipótese não consumida reprova o teorema (`#hypotheses_consumed`, LeanDRO) | Adotar | 10 |
 | Modalidades deônticas como `axiom` | Rejeitar | — |
 | Geradores, exportadores ou blueprint em Python | Rejeitar | — |
 

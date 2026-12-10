@@ -13,7 +13,7 @@ Leia este arquivo antes de qualquer alteração. O padrão geral de Git e máqui
 6. **Quem revisa não é quem formalizou.** Para subir um módulo de `formalizado` para `revisado` ou `auditado`, outro agente ou revisor humano precisa conferir o isomorfismo entre o texto oficial travado e o código Lean 4.
 7. **Errata visível.** Erro de leitura jurídica ou falha de modelagem vira errata datada em `docs/erratas.md` (quando surgir a primeira); nunca se apaga o histórico em silêncio.
 8. **Estado gerado, nunca manual.** Não mantenha tabelas manuais de progresso. Use `./ferramentas/bin/cf88_auditar --tabela`.
-9. **Nada sai público sem autorização do titular.** O repositório é privado. Publicação externa, abertura de visibilidade ou divulgação dependem de decisão explícita do Moisés.
+9. **Repositório público (decisão do titular em 10/12/2026).** Não registre aqui IP, hostname, credenciais nem caminhos internos além dos de `scripts/env-kvm4.sh`. Divulgação externa (posts, artigos, contato com outros projetos) segue dependendo de decisão do titular.
 10. **Definições, teoremas, provas e conjecturas seguem a convenção** de [docs/10-definicoes-teoremas-provas-conjecturas.md](docs/10-definicoes-teoremas-provas-conjecturas.md): afirmação sem prova entra como conjectura `aberta` em `Constituicao1988/CatalogoConjecturas.lean`; toda escolha interpretativa tem nome; relatórios e materiais públicos contam teoremas com quantificador separados de verificações fechadas (`bash scripts/inventario.sh`).
 
 ## Operação na KVM 4
@@ -25,6 +25,6 @@ Leia este arquivo antes de qualquer alteração. O padrão geral de Git e máqui
 
 ## Git (regra local deste repositório — decisão do titular em 09/12/2026)
 
-- **Fluxo direto na `main`:** este repositório é de pesquisa privada e não é operado pelo robô `prs-em-dia`. Não há limite de 2 PRs nem trava de merge manual: após `bash scripts/ci.sh` verde na KVM 4, entregas podem ser commitadas e enviadas direto para a `main` (ou mescladas imediatamente em `main` via squash, caso se use branch/PR).
+- **Fluxo direto na `main`:** este repositório de pesquisa não é operado pelo robô `prs-em-dia`. Não há limite de 2 PRs nem trava de merge manual: após `bash scripts/ci.sh` verde na KVM 4, entregas podem ser commitadas e enviadas direto para a `main` (ou mescladas imediatamente em `main` via squash, caso se use branch/PR).
 - Commits no formato `tipo(escopo): descrição objetiva`, em português.
 - Antes de encerrar: `bash scripts/ci.sh` verde na KVM 4, `git status` limpo e nenhum commit só local.

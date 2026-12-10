@@ -1,6 +1,6 @@
 # Operação na KVM 4
 
-A KVM 4 (`srv2197171`, IP `189.24.15.137`, 4 vCPU, 15,6 GiB RAM, 193 GB disco) é o **único servidor de produção** do grupo. Toda operação deste projeto na máquina deve ser silenciosa, limitada em CPU/I/O e isolada no seu diretório.
+A KVM 4 é o servidor de build do Cendar Lab e também roda produção. Toda operação deste projeto na máquina deve ser silenciosa, limitada em CPU/I/O e isolada no seu diretório.
 
 ## Layout de diretórios na KVM 4
 
