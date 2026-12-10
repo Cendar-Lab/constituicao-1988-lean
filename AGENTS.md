@@ -14,6 +14,7 @@ Leia este arquivo antes de qualquer alteração. O padrão geral de Git e máqui
 7. **Errata visível.** Erro de leitura jurídica ou falha de modelagem vira errata datada em `docs/erratas.md` (quando surgir a primeira); nunca se apaga o histórico em silêncio.
 8. **Estado gerado, nunca manual.** Não mantenha tabelas manuais de progresso. Use `./ferramentas/bin/cf88_auditar --tabela`.
 9. **Nada sai público sem autorização do titular.** O repositório é privado. Publicação externa, abertura de visibilidade ou divulgação dependem de decisão explícita do Moisés.
+10. **Definições, teoremas, provas e conjecturas seguem a convenção** de [docs/10-definicoes-teoremas-provas-conjecturas.md](docs/10-definicoes-teoremas-provas-conjecturas.md): afirmação sem prova entra como conjectura `aberta` em `Constituicao1988/CatalogoConjecturas.lean`; toda escolha interpretativa tem nome; relatórios e materiais públicos contam teoremas com quantificador separados de verificações fechadas (`bash scripts/inventario.sh`).
 
 ## Operação na KVM 4
 
