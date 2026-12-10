@@ -66,7 +66,10 @@ def atingeFracaoDec (num den votos total : Nat) : Bool :=
 def atingeUmDecimo (assinaturas totalMembros : Nat) : Prop :=
   atingeFracao 1 10 assinaturas totalMembros
 
-/-- Mínimo de um quinto dos membros (ADCT Art. 114 — suspensão para exame de compatibilidade fiscal). -/
+/-- Mínimo de um quinto dos membros. Era o quórum do requerimento do ADCT, art. 114 (suspensão da
+tramitação para exame de compatibilidade com o Novo Regime Fiscal), revogado pela EC 126/2022,
+art. 9º, depois da sanção da LC 200/2023. Nenhum dispositivo vigente usa esse quórum; ele fica
+como degrau aritmético da escada de quóruns. -/
 def atingeUmQuinto (assinaturas totalMembros : Nat) : Prop :=
   atingeFracao 1 5 assinaturas totalMembros
 

@@ -25,7 +25,8 @@ modelada e é a base dos outros três.
    quando o predicado do rito vale.
 4. **Não-vacuidade:** todo predicado restritivo tem exemplo admitido e exemplo barrado (regra 3 do
    [doc 10](10-definicoes-teoremas-provas-conjecturas.md)).
-5. **O CI trava o resultado:** o inventário falha se algum dos 81 perder a definição e, no fim, o teorema.
+5. **O CI trava o resultado:** o inventário falha se algum dos 81 perder a definição e, no fim, o teorema. A trava
+   da definição vale desde o incremento 2; a do teorema entra quando o critério 2 fechar.
 6. Zero `sorry`, `axiom` e `native_decide`, como no resto do projeto.
 
 ## Linha de base medida (incremento 1, 10/12/2026)
@@ -46,6 +47,18 @@ dispositivos da CF/88 citados ao menos uma vez.
 Lacunas que pesam para o Marco 1: a urgência do art. 64 (§§ 1º a 3º) e o trancamento por veto (art. 66, § 6º) só
 têm definição. O trancamento por medida provisória (art. 62, § 6º) já tem teorema.
 
+## Situação depois do incremento 2 (10/12/2026)
+
+| Situação | Dispositivos | Quais |
+|---|---:|---|
+| Com teorema | 44 | os 35 da linha de base, mais o art. 66, §§ 4º e 5º, e o art. 68 inteiro (caput, § 1º com os incisos I a III, §§ 2º e 3º) |
+| Só definição | 37 | art. 59, parágrafo único; art. 60, caput e I a III; art. 61, caput e § 2º; art. 62, caput, § 1º (o próprio parágrafo, o inciso I com as alíneas "a" e "c", e os incisos II e IV), §§ 3º, 4º, 5º, 7º, 8º, 9º e 11; art. 63 inteiro; art. 64, caput e §§ 1º a 3º; art. 65 inteiro; art. 66, caput e §§ 1º a 3º, 6º e 7º; art. 67 |
+| Só verificação | 0 | — |
+| Sem declaração | 0 | — |
+
+Outros números: 194 declarações marcadas e 85 dos 3.498 dispositivos citados ao menos uma vez. As lacunas que
+pesam para o Marco 1 continuam as mesmas: urgência do art. 64 (§§ 1º a 3º) e trancamento por veto (art. 66, § 6º).
+
 ## O que o incremento 1 fez
 
 - **Lista de dispositivos:** `fontes/dispositivos.tsv`, gerada em C11 pelo `cf88_extrair --dispositivos` a partir da
@@ -61,13 +74,34 @@ têm definição. O trancamento por medida provisória (art. 62, § 6º) já tem
 - **Sem mudança de conteúdo:** nenhum enunciado, definição ou prova mudou. O incremento mexe só em docstrings,
   ferramentas e documentação.
 
+## O que o incremento 2 fez
+
+- **Art. 66, § 5º:** `DesfechoApreciacaoVeto` e `desfechoApreciacaoVetoArt66P5`, calculado com a maioria absoluta
+  de cada Casa (§ 4º). O teorema `veto_vai_a_promulgacao_sse_rejeitado` prova, para quaisquer números de votos e de
+  membros, que o projeto vai à promulgação exatamente quando o veto é rejeitado. Exemplo admitido (257 de 513
+  Deputados e 41 de 81 Senadores) e barrado (40 Senadores); em `testes/`, sobra de votos numa Casa não compensa a
+  falta na outra.
+- **Art. 68, caput e § 2º:** `DelegacaoLegislativa` registra quem pediu a delegação, a forma do ato, o órgão que o
+  edita, se ele especifica conteúdo e termos, e a matéria. `delegacao_valida_sse` caracteriza a delegação válida:
+  pedido do Presidente, matéria delegável (§ 1º) e resolução do Congresso Nacional com conteúdo e termos.
+  `so_o_presidente_pede_delegacao` percorre todos os legitimados do art. 61. Um exemplo admitido e quatro barrados
+  (pedido de Deputado, decreto legislativo, resolução só da Câmara, delegação sem os termos do exercício).
+- **Art. 68, §§ 1º e 3º:** `materia_delegavel_sse_comum` percorre as matérias vedadas (§ 1º e incisos I a III), e
+  `apreciacao_lei_delegada_valida_sse` caracteriza a votação única sem emenda (§ 3º).
+- **Trava no CI:** `recortesTravados`, no inventário, lista os artigos travados (hoje os arts. 59 a 69). Se um
+  dispositivo vigente deles ficar sem definição ou tipo que o cite, o `ci.sh` falha. No teste de mutação, o § 5º
+  saiu das duas definições e ficou só nos teoremas; a execução caiu com `[art66_par5]`, como devia. A linha
+  `Recortes travados` do resumo mostra 81 de 81.
+- **Correções** ([erratas](erratas.md)): o quórum de um quinto apontava o ADCT 114 como vigente; o campo
+  `diasUteisDeContagemForaRecesso` virou `diasForaRecesso`, porque o prazo é em dias corridos; e o inventário deixou
+  de contar como funções os auxiliares `match_N.splitter` que o Lean gera (a `main` tinha 5).
+
 ## Próximos incrementos
 
 1. ~~Medição e linha de base.~~ Feito em 10/12/2026.
-2. **Fechar a representação (3 → 0):** definir o art. 66, § 5º, o art. 68, caput, e o art. 68, § 2º, com exemplo
-   admitido e barrado. Depois, ligar no CI a exigência de que nenhum dos 81 volte a ficar sem declaração.
-3. **Teoremas onde só há definição (43):** primeiro o que alimenta o Marco 1, ou seja, urgência (art. 64,
-   §§ 1º a 3º), veto (art. 66, §§ 4º e 6º) e prazos de medida provisória (art. 62, §§ 3º, 4º e 7º). Depois, a
+2. ~~Fechar a representação (3 → 0) e travar no CI.~~ Feito em 10/12/2026.
+3. **Teoremas onde só há definição (37):** primeiro o que alimenta o Marco 1, ou seja, urgência (art. 64,
+   §§ 1º a 3º), veto (art. 66, § 6º) e prazos de medida provisória (art. 62, §§ 3º, 4º e 7º). Depois, a
    iniciativa (art. 60, caput e I a III; art. 61, caput e § 2º) e o resto.
 4. **Lista de dispositivos sem propriedade a provar,** com justificativa por item.
 5. **Verificador de tramitação** com prova de correção.
@@ -76,15 +110,22 @@ têm definição. O trancamento por medida provisória (art. 62, § 6º) já tem
 
 ## Observações para os incrementos 3 e 6
 
-- O campo `diasUteisDeContagemForaRecesso` da medida provisória diz "úteis". Os §§ 3º e 4º do art. 62 contam dias
-  corridos, suspensos no recesso. O nome precisa ser revisto, e o efeito no modelo conferido.
+- **Resolvido no incremento 2:** o campo `diasUteisDeContagemForaRecesso` da medida provisória dizia "úteis", mas
+  os §§ 3º e 4º do art. 62 contam dias corridos, suspensos no recesso. Virou `diasForaRecesso`, o nome que
+  `mpSobrestaPauta` já usava. O cálculo não mudou: compara a contagem com 60 dias, ou 120 com a prorrogação.
 - Os prazos do art. 64, § 2º, e do art. 66, § 4º, são contagens de dias (45 e 30). O recesso entra como sim ou não
   no art. 64 e não entra no art. 66. Nenhum dos dois está ligado a datas de calendário.
+- O art. 66, § 4º, diz "maioria absoluta dos Deputados e Senadores", sem "de cada Casa". O modelo
+  (`vetoRejeitadoArt66P4` e, desde o incremento 2, `desfechoApreciacaoVetoArt66P5`) conta cada Casa em separado
+  (257 Deputados e 41 Senadores), como o Congresso faz. A escolha ainda não tem nome nem fonte conferida; pela
+  regra de escolhas interpretativas do [doc 10](10-definicoes-teoremas-provas-conjecturas.md), precisa ganhar os
+  dois.
 
 ## Como acompanhar sem ler Lean
 
-- `bash scripts/inventario.sh` (roda também no CI): a última linha do resumo traz a contagem dos arts. 59 a 69, e o
-  TSV de cobertura lista quem cita cada dispositivo.
+- `bash scripts/inventario.sh` (roda também no CI): a linha `Arts. 59-69` do resumo traz a contagem; a linha
+  `Recortes travados` diz quantos dos 81 têm definição (o CI falha se faltar algum); e o TSV de cobertura lista quem
+  cita cada dispositivo.
 - "Com teorema" quer dizer que existe um enunciado geral, conferido pelo kernel, sobre aquele dispositivo. Não diz
   se é o teorema mais importante; essa escolha é revisão humana.
 

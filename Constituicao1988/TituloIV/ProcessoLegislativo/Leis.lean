@@ -1,6 +1,7 @@
 -- @cf88: id=art-61-iniciativa-leis art=art-61 status=formalizado ec=EC-32 fonte=camara-cf88-atualizada-2026-12-09-ec142.html
 -- @cf88: id=arts-63-a-69-tramitacao-leis art=arts-63-69 status=formalizado ec=EC-76 fonte=camara-cf88-atualizada-2026-12-09-ec142.html
 import Constituicao1988.Nucleo.Estrutura
+import Constituicao1988.TituloIV.ProcessoLegislativo.DisposicaoGeral
 import Constituicao1988.TituloIV.ProcessoLegislativo.Quoruns
 import Constituicao1988.TituloIV.ProcessoLegislativo.EmendaConstitucional
 import Constituicao1988.TituloIV.ProcessoLegislativo.MedidasProvisorias
@@ -19,9 +20,11 @@ Formalização integral dos Arts. 61, 63, 64, 65, 66, 67, 68 e 69 conferida cont
 - **Art. 66 (EC 32/2001 e EC 76/2013):** sanção expressa ou tácita (15 dias úteis), veto total ou
   parcial (somente texto integral de artigo, parágrafo, inciso ou alínea; motivos em 48h),
   apreciação em sessão conjunta em 30 dias, trancamento após 30 dias, rejeição por maioria
-  absoluta de Deputados e Senadores, e cadeia de promulgação em 48h (PR → Pres. SF → Vice SF);
+  absoluta de Deputados e Senadores, envio do projeto à promulgação quando o veto cai (§ 5º),
+  e cadeia de promulgação em 48h (PR → Pres. SF → Vice SF);
 - **Art. 67:** irrepetibilidade relativa de projeto de lei rejeitado na mesma sessão legislativa;
-- **Art. 68:** leis delegadas (resolução do CN, vedações do § 1º I–III e votação única sem emendas);
+- **Art. 68:** leis delegadas (pedido do Presidente da República, resolução do CN com conteúdo e
+  termos, vedações do § 1º I–III e votação única sem emendas);
 - **Art. 69:** aprovação de leis complementares por maioria absoluta.
 -/
 
@@ -214,6 +217,27 @@ def vetoRejeitadoArt66P4
   atingeMaioriaAbsoluta votosContraVetoDep totalDep ∧
   atingeMaioriaAbsoluta votosContraVetoSen totalSen
 
+/-- Desfecho da sessão conjunta que aprecia o veto (Art. 66, §§ 4º e 5º).
+
+Dispositivos: `art66_par5`. -/
+inductive DesfechoApreciacaoVeto where
+  | vetoMantido
+  | projetoEnviadoAoPresidenteParaPromulgacao -- § 5º
+  deriving Repr, DecidableEq
+
+/--
+Art. 66, § 5º: se o veto não for mantido, isto é, se a maioria absoluta dos Deputados e a dos
+Senadores o rejeitarem (§ 4º), o projeto é enviado, para promulgação, ao Presidente da República.
+
+Dispositivos: `art66_par4`, `art66_par5`.
+-/
+def desfechoApreciacaoVetoArt66P5
+    (votosContraVetoDep totalDep votosContraVetoSen totalSen : Nat) : DesfechoApreciacaoVeto :=
+  if atingeMaioriaAbsolutaDec votosContraVetoDep totalDep &&
+      atingeMaioriaAbsolutaDec votosContraVetoSen totalSen then
+    .projetoEnviadoAoPresidenteParaPromulgacao
+  else .vetoMantido
+
 /-- Art. 66, § 6º (EC 32/2001): esgotado o prazo de 30 dias sem deliberação, o veto sobresta a pauta.
 
 Dispositivos: `art66_par6`. -/
@@ -250,6 +274,13 @@ def podeReapresentarPLRejeitadoMesmaSessao
 
 -- === Art. 68: Leis Delegadas ===
 
+/-- Art. 68, caput: as leis delegadas são elaboradas pelo Presidente da República, que pede a
+delegação ao Congresso Nacional. Nenhum outro legitimado do art. 61 faz esse pedido.
+
+Dispositivos: `art68_cpt`. -/
+def pedidoDelegacaoValidoArt68 (solicitante : AutorProjetoLei) : Bool :=
+  decide (solicitante = .presidenteRepublica)
+
 /-- Classificação material para aferição das vedações à delegação legislativa (Art. 68, § 1º).
 
 Dispositivos: `art68_par1`, `art68_par1_inc1`, `art68_par1_inc2`, `art68_par1_inc3`. -/
@@ -267,6 +298,42 @@ inductive MateriaLeiDelegada where
 def materiaDelegavelArt68P1 : MateriaLeiDelegada → Bool
   | .delegavelComum => true
   | _               => false
+
+/-- Órgão que edita o ato de delegação (Art. 68, § 2º exige o Congresso Nacional, não uma só Casa).
+
+Dispositivos: `art68_par2`. -/
+inductive OrgaoEmissorDelegacao where
+  | congressoNacional
+  | umaSoCasa (casa : CasaCongresso)
+  deriving Repr, DecidableEq
+
+/-- Ato de delegação legislativa ao Presidente da República (Art. 68, caput, §§ 1º e 2º).
+
+Dispositivos: `art68_cpt`, `art68_par1`, `art68_par2`. -/
+structure DelegacaoLegislativa where
+  solicitante : AutorProjetoLei        -- caput: quem pediu a delegação
+  forma : EspecieNormativa             -- § 2º: resolução
+  emissor : OrgaoEmissorDelegacao      -- § 2º: do Congresso Nacional
+  especificaConteudo : Bool            -- § 2º
+  especificaTermosDoExercicio : Bool   -- § 2º
+  materia : MateriaLeiDelegada         -- § 1º
+  deriving Repr, DecidableEq
+
+/-- Art. 68, § 2º: a delegação tem a forma de resolução do Congresso Nacional, que especifica o
+conteúdo e os termos do exercício.
+
+Dispositivos: `art68_par2`. -/
+def formaDelegacaoValidaArt68P2 (d : DelegacaoLegislativa) : Bool :=
+  decide (d.forma = .resolucao) && decide (d.emissor = .congressoNacional) &&
+    d.especificaConteudo && d.especificaTermosDoExercicio
+
+/-- Delegação válida (Art. 68): pedido do Presidente (caput), matéria delegável (§ 1º) e forma
+do § 2º.
+
+Dispositivos: `art68_cpt`, `art68_par1`, `art68_par2`. -/
+def delegacaoValidaArt68 (d : DelegacaoLegislativa) : Bool :=
+  pedidoDelegacaoValidoArt68 d.solicitante && materiaDelegavelArt68P1 d.materia &&
+    formaDelegacaoValidaArt68P2 d
 
 /-- Art. 68, § 3º: quando o Congresso aprecia o projeto de lei delegada, é vedada qualquer emenda.
 
@@ -339,6 +406,34 @@ theorem rejeicao_veto_congresso_513_81_falha_senado_40 :
   intro ⟨_, hsen⟩
   exact senado81_maioriaAbsoluta_40_falha hsen
 
+/--
+Art. 66, §§ 4º e 5º: para quaisquer números de votos e de membros, o projeto vetado vai ao
+Presidente da República para promulgação exatamente quando o veto é rejeitado pela maioria
+absoluta dos Deputados e pela dos Senadores.
+
+Dispositivos: `art66_par4`, `art66_par5`.
+-/
+theorem veto_vai_a_promulgacao_sse_rejeitado (vd td vs ts : Nat) :
+    desfechoApreciacaoVetoArt66P5 vd td vs ts = .projetoEnviadoAoPresidenteParaPromulgacao ↔
+      vetoRejeitadoArt66P4 vd td vs ts := by
+  unfold desfechoApreciacaoVetoArt66P5 vetoRejeitadoArt66P4
+  rw [← atingeMaioriaAbsolutaDec_iff, ← atingeMaioriaAbsolutaDec_iff]
+  cases atingeMaioriaAbsolutaDec vd td <;> cases atingeMaioriaAbsolutaDec vs ts <;> simp
+
+/-- Exemplo admitido (Art. 66, § 5º): 257 de 513 Deputados e 41 de 81 Senadores derrubam o veto, e o
+projeto segue para promulgação.
+
+Dispositivos: `art66_par5`. -/
+theorem veto_derrubado_513_81_segue_para_promulgacao :
+    desfechoApreciacaoVetoArt66P5 257 513 41 81 = .projetoEnviadoAoPresidenteParaPromulgacao := rfl
+
+/-- Exemplo barrado (Art. 66, § 5º): com 40 de 81 Senadores o veto é mantido, mesmo com 300
+Deputados.
+
+Dispositivos: `art66_par5`. -/
+theorem veto_mantido_com_40_senadores :
+    desfechoApreciacaoVetoArt66P5 300 513 40 81 = .vetoMantido := rfl
+
 /-- Dispositivos: `art66_par7`. -/
 theorem promulgacao_passa_ao_vice_senado_apos_duas_omissoes_48h :
     autoridadePromulgadoraArt66P7 49 49 = .vicePresidenteSenado := rfl
@@ -375,6 +470,41 @@ Dispositivos: `art68_par3`. -/
 theorem lei_delegada_nao_admite_emenda :
     apreciacaoLeiDelegadaValidaArt68P3 { votacaoUnica := true, houveEmendas := true } = false := rfl
 
+/-- Art. 68, caput: entre os legitimados do art. 61, só o Presidente da República pede delegação.
+
+Dispositivos: `art68_cpt`. -/
+theorem so_o_presidente_pede_delegacao (a : AutorProjetoLei) :
+    pedidoDelegacaoValidoArt68 a = true ↔ a = .presidenteRepublica := by
+  simp [pedidoDelegacaoValidoArt68]
+
+/-- Art. 68, § 1º, I a III: entre as matérias classificadas, só a comum é delegável.
+
+Dispositivos: `art68_par1`, `art68_par1_inc1`, `art68_par1_inc2`, `art68_par1_inc3`. -/
+theorem materia_delegavel_sse_comum (m : MateriaLeiDelegada) :
+    materiaDelegavelArt68P1 m = true ↔ m = .delegavelComum := by
+  cases m <;> simp [materiaDelegavelArt68P1]
+
+/--
+Art. 68, caput, § 1º e § 2º: a delegação vale exatamente quando o Presidente a pediu, a matéria é
+delegável e o ato é resolução do Congresso Nacional que especifica conteúdo e termos do exercício.
+
+Dispositivos: `art68_cpt`, `art68_par1`, `art68_par2`.
+-/
+theorem delegacao_valida_sse (d : DelegacaoLegislativa) :
+    delegacaoValidaArt68 d = true ↔
+      d.solicitante = .presidenteRepublica ∧ materiaDelegavelArt68P1 d.materia = true ∧
+      d.forma = .resolucao ∧ d.emissor = .congressoNacional ∧
+      d.especificaConteudo = true ∧ d.especificaTermosDoExercicio = true := by
+  simp [delegacaoValidaArt68, pedidoDelegacaoValidoArt68, formaDelegacaoValidaArt68P2, and_assoc]
+
+/-- Art. 68, § 3º: a apreciação pelo Congresso vale exatamente quando é votação única sem emenda.
+
+Dispositivos: `art68_par3`. -/
+theorem apreciacao_lei_delegada_valida_sse (a : ApreciacaoCongressoLeiDelegada) :
+    apreciacaoLeiDelegadaValidaArt68P3 a = true ↔
+      a.votacaoUnica = true ∧ a.houveEmendas = false := by
+  simp [apreciacaoLeiDelegadaValidaArt68P3]
+
 /--
 Art. 69: toda lei complementar aprovada satisfaz necessariamente maioria simples dos presentes
 em ambas as Casas (quando os votos favoráveis são de parlamentares presentes).
@@ -409,5 +539,33 @@ private def exemploIniciativaPopularValida : ProjetoIniciativaPopular :=
 theorem exemplo_iniciativa_popular_valida :
     iniciativaPopularValidaArt61P2 exemploIniciativaPopularValida := by
   refine ⟨rfl, ⟨by decide, by decide, by decide⟩, by decide⟩
+
+-- Exemplos de delegação (Art. 68): um admitido e quatro barrados
+
+private def delegacaoExemploValida : DelegacaoLegislativa :=
+  { solicitante := .presidenteRepublica
+  , forma := .resolucao
+  , emissor := .congressoNacional
+  , especificaConteudo := true
+  , especificaTermosDoExercicio := true
+  , materia := .delegavelComum
+  }
+
+/-- Dispositivos: `art68_cpt`, `art68_par2`. -/
+theorem exemplo_delegacao_valida : delegacaoValidaArt68 delegacaoExemploValida = true := rfl
+
+/-- Barrados: pedido de Deputado (caput), decreto legislativo, resolução só da Câmara e delegação
+sem os termos do exercício (§ 2º).
+
+Dispositivos: `art68_cpt`, `art68_par2`. -/
+theorem exemplos_delegacao_barrada :
+    delegacaoValidaArt68
+      { delegacaoExemploValida with solicitante := .membroOuComissaoCamara } = false ∧
+    delegacaoValidaArt68 { delegacaoExemploValida with forma := .decretoLegislativo } = false ∧
+    delegacaoValidaArt68
+      { delegacaoExemploValida with emissor := .umaSoCasa .camaraDeputados } = false ∧
+    delegacaoValidaArt68
+      { delegacaoExemploValida with especificaTermosDoExercicio := false } = false :=
+  ⟨rfl, rfl, rfl, rfl⟩
 
 end Constituicao1988.TituloIV.ProcessoLegislativo

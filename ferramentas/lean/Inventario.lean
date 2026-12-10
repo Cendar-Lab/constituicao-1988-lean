@@ -27,6 +27,9 @@ Também falha se algum teorema depender de axioma fora de `propext`, `Quot.sound
 dispositivo conta definições e tipos, teoremas, verificações e conjecturas que o citam
 (contagem estrita: citar o § 1º não conta para os incisos dele).
 
+**Recortes travados.** Também falha se algum dispositivo vigente dos artigos em `recortesTravados`
+(hoje os arts. 59 a 69) não for citado por ao menos uma definição ou tipo.
+
 Uso: `bash scripts/inventario.sh` (grava o TSV em `CF88_INVENTARIO_TSV` e a cobertura por
 dispositivo em `CF88_DISPOSITIVOS_TSV`; recorte do resumo em `CF88_ESCOPO_ARTIGOS`, padrão `59-69`).
 Convenção em `docs/10-definicoes-teoremas-provas-conjecturas.md`.
@@ -52,8 +55,12 @@ def gerada (env : Environment) (n : Name) : Bool :=
   let ultimo := match u with
     | .str _ s => s
     | _ => ""
+  -- Auxiliares de `match` têm sufixo próprio (`f.match_1.splitter`, gerado quando `simp` divide o caso).
+  let penultimo := match u with
+    | .str (.str _ s) _ => s
+    | _ => ""
   u.isInternalDetail || isAuxRecursor env n || isNoConfusion env n
-    || sufixosGerados.contains ultimo
+    || sufixosGerados.contains ultimo || penultimo.startsWith "match_"
     || ultimo.startsWith "match_" || ultimo.startsWith "proof_" || ultimo.startsWith "eq_"
     || ultimo.startsWith "inst" || ultimo.startsWith "repr" || ultimo.startsWith "decEq"
     || ultimo.startsWith "_"
@@ -176,6 +183,11 @@ def situacaoCobertura (definicoes teoremas verificacoes : Nat) : String :=
 def numeroDoArtigo (artigo : String) : Nat :=
   ((artigo.splitOn "-").headD "").toNat?.getD 0
 
+/-- Recortes travados da parte permanente (faixas de artigos). Todo dispositivo vigente neles precisa
+ser citado por ao menos uma definição ou tipo, senão o inventário falha (critério 1 do Marco 2,
+`docs/12-marco2-processo-legislativo.md`). A lista só cresce. -/
+def recortesTravados : List (Nat × Nat) := [(59, 69)]
+
 end Cf88Inventario
 
 open Cf88Inventario in
@@ -285,6 +297,8 @@ open Cf88Inventario in
   let mut noRecorte : Array (String × String) := #[]
   let mut naoVigentesNoRecorte := 0
   let mut citados := 0
+  let mut vigentesTravados := 0
+  let mut semDefinicaoTravados : Array String := #[]
   for h : k in [0:tabela.size] do
     let d := tabela[k]
     let sit := situacaoCobertura nDef[k]! nTeo[k]! nVer[k]!
@@ -296,6 +310,9 @@ open Cf88Inventario in
     if d.parte == "permanente" && ini ≤ a && a ≤ fim then
       if d.vigente then noRecorte := noRecorte.push (d.id, sit)
       else naoVigentesNoRecorte := naoVigentesNoRecorte + 1
+    if d.parte == "permanente" && d.vigente && recortesTravados.any (fun (i, f) => i ≤ a && a ≤ f) then
+      vigentesTravados := vigentesTravados + 1
+      if nDef[k]! == 0 then semDefinicaoTravados := semDefinicaoTravados.push d.id
   if let some caminho ← (IO.getEnv "CF88_DISPOSITIVOS_TSV" : IO (Option String)) then
     IO.FS.writeFile caminho
       ("dispositivo\tparte\tartigo\tvigente\tsituacao\tdefinicoes\tteoremas\tverificacoes\tconjecturas\tcitado_por\n"
@@ -309,7 +326,11 @@ open Cf88Inventario in
   logInfo s!"Conjecturas: {conjecturas.size} (provadas {conta "provada"}, refutadas {conta "refutada"}, abertas {conta "aberta"})"
   logInfo s!"Citacoes de dispositivos: {marcadas} declaracoes marcadas, {citacoesConj} citacoes em conjecturas, {citados} de {tabela.size} dispositivos citados"
   logInfo s!"Arts. {ini}-{fim} (vigentes {noRecorte.size}, nao vigentes {naoVigentesNoRecorte}): com teorema {contaSit "com teorema"} | so definicao {contaSit "com definicao"} | so verificacao {contaSit "so verificacao"} | sem declaracao {semDeclaracao.size} {semDeclaracao.toList}"
+  let recortesTxt := ", ".intercalate (recortesTravados.map fun (i, f) => s!"{i}-{f}")
+  logInfo s!"Recortes travados (arts. {recortesTxt}): {vigentesTravados - semDefinicaoTravados.size} de {vigentesTravados} vigentes com definicao ou tipo"
   unless problemas.isEmpty do
     throwError s!"Citacoes de dispositivos com problema: {problemas.toList}"
+  unless semDefinicaoTravados.isEmpty do
+    throwError s!"Dispositivos vigentes sem definicao ou tipo em recorte travado (doc 12, criterio 1): {semDefinicaoTravados.toList}"
   unless foraDaLista.isEmpty do
     throwError s!"Teoremas com axioma fora da lista permitida: {foraDaLista.toList}"

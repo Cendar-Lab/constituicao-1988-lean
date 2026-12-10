@@ -41,3 +41,15 @@ O relatório 1988 × EC 142 rotulava cada artigo acrescido com a maior EC citada
 Decisão do titular: "acima de 8.000.001" inclui 8.000.001, e em 100.000 vale o inciso I, o primeiro na ordem do texto (o inciso III começa em 300.001, o que indica que o II foi pensado a partir de 100.001). As duas escolhas viraram definições com nome (`leituraAdotada`, `incisoAdotado`), e `teto_segue_leitura_adotada` prova, para toda população, que o teto do modelo é o percentual do inciso adotado. As falhas do texto continuam provadas.
 
 **Limite:** é leitura do modelo, não interpretação oficial. Não há decisão do STF nem do TCU conferida sobre os dois casos de fronteira.
+
+## 10/12/2026 — quórum de um quinto: ADCT 114 apresentado como vigente
+
+As docstrings de `atingeUmQuinto` e de `escada_universal_sete_quoruns_cf88` davam o ADCT, art. 114, como fonte de um quórum constitucional. O artigo foi revogado pela EC 126/2022, art. 9º (errata acima). As duas docstrings agora dizem que o degrau de 1/5 era desse artigo e que nenhum dispositivo vigente usa o quórum. A busca em `fontes/dispositivos.tsv` por "um quinto", "quinta parte" e "vinte por cento" só achou composição de tribunais, lista de antiguidade, percentuais (de receita, despesa e subsídio) e ritmos de redução. O teorema não mudou: é aritmética sobre frações.
+
+## 10/12/2026 — medida provisória: prazo contado em dias corridos
+
+O campo `diasUteisDeContagemForaRecesso` de `MedidaProvisoria` sugeria dias úteis. O art. 62, §§ 3º e 4º, conta 60 dias, prorrogáveis por mais 60, a partir da publicação, com suspensão durante o recesso: dias corridos. O campo passou a `diasForaRecesso`, o nome que `mpSobrestaPauta` já usava. O cálculo não mudou.
+
+## 10/12/2026 — inventário: auxiliares de `match` contados como funções
+
+O filtro de declarações geradas reconhecia `f.match_1`, mas não `f.match_1.splitter`, que o Lean cria quando `simp` divide um `match`. Cinco desses auxiliares entravam como funções do projeto: a `main` mostrava 540 definições, e eram 535. O filtro passou a reconhecer todo nome cujo penúltimo componente começa com `match_`. A cobertura por dispositivo não mudou.
