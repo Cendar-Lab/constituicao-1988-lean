@@ -37,6 +37,7 @@ Camada 1: Núcleo Normativo (Constituicao1988/Nucleo/)
   - Estrutura.lean       : árvore normativa, RefNormativa, Emendas, Vigência
   - Deontica.lean        : modalidades normativas, sujeitos, poderes, entes
   - ClausulasPetreas.lean: Art. 60 § 4º e limites materiais do poder reformador
+  - Prazos.lean         : linha do tempo com recesso para contar prazos em dias
 ```
 
 ## Ferramentas em C (`ferramentas/c/`)

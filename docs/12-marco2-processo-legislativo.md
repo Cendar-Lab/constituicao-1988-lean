@@ -59,6 +59,18 @@ têm definição. O trancamento por medida provisória (art. 62, § 6º) já tem
 Outros números: 194 declarações marcadas e 85 dos 3.498 dispositivos citados ao menos uma vez. As lacunas que
 pesam para o Marco 1 continuam as mesmas: urgência do art. 64 (§§ 1º a 3º) e trancamento por veto (art. 66, § 6º).
 
+## Situação depois do incremento 3, parte 1 (10/12/2026)
+
+| Situação | Dispositivos | Quais |
+|---|---:|---|
+| Com teorema | 58 | os 44 do incremento 2, mais o art. 61, § 2º; o art. 62, §§ 3º, 4º e 7º; o art. 64, caput e §§ 1º a 3º; e o art. 66, caput e §§ 1º a 3º, 6º e 7º |
+| Só definição | 23 | art. 59, parágrafo único; art. 60, caput e I a III; art. 61, caput; art. 62, caput, § 1º (o próprio parágrafo, o inciso I com as alíneas "a" e "c", e os incisos II e IV), §§ 5º, 8º, 9º e 11; art. 63 inteiro; art. 65 inteiro; art. 67 |
+| Só verificação | 0 | — |
+| Sem declaração | 0 | — |
+
+Outros números: 243 declarações marcadas, 16 citações em conjecturas e 85 dos 3.498 dispositivos citados ao menos
+uma vez. As três travas de pauta do Marco 1 (arts. 62, § 6º, 64, § 2º, e 66, § 6º) têm teorema.
+
 ## O que o incremento 1 fez
 
 - **Lista de dispositivos:** `fontes/dispositivos.tsv`, gerada em C11 pelo `cf88_extrair --dispositivos` a partir da
@@ -96,13 +108,42 @@ pesam para o Marco 1 continuam as mesmas: urgência do art. 64 (§§ 1º a 3º) 
   `diasUteisDeContagemForaRecesso` virou `diasForaRecesso`, porque o prazo é em dias corridos; e o inventário deixou
   de contar como funções os auxiliares `match_N.splitter` que o Lean gera (a `main` tinha 5).
 
+## O que o incremento 3, parte 1, fez
+
+- **Prazos com recesso** (`Nucleo/Prazos.lean`, módulo novo): a linha do tempo é a lista dos dias desde o início
+  da contagem, com os dias de recesso marcados. Lemas gerais: a contagem fora do recesso soma por trechos, ignora
+  recesso em qualquer ponto, nunca passa dos dias corridos e só cresce.
+- **Art. 62, §§ 3º, 4º e 7º:** `mpVigoraNaLinhaDoTempo` aplica a contagem à medida provisória. Teoremas: o recesso
+  não consome o prazo, a perda de eficácia é definitiva, nenhuma medida provisória sem projeto de conversão passa
+  de 120 dias, e a prorrogação muda a vigência exatamente do 61º ao 120º dia.
+- **Art. 64:** `urgenciaTrancaArt64` e `sobrestadaPelaUrgenciaArt64` modelam as três etapas da urgência (Câmara e
+  Senado, 45 dias cada; emendas do Senado na Câmara, 10 dias). Teoremas: quem começa na Câmara (caput); só o
+  Presidente pede urgência, e só para projeto seu (§ 1º); a pauta tranca exatamente quando o prazo da etapa passa,
+  só na Casa da etapa, sem alcançar deliberação com prazo constitucional, e não destranca com o tempo (§§ 2º e
+  3º); recesso não conta e código fica fora nas etapas do § 2º (§ 4º).
+- **Art. 66:** `vetoValidoArt66` (prazo de 15 dias úteis e § 2º). Teoremas: sanção é aquiescência ou silêncio
+  além do prazo (caput e § 3º); sanção e veto válido se excluem; caracterização do veto válido (§§ 1º e 2º);
+  trancamento por veto depois de 30 dias, que não cai com o tempo (§ 6º); quem promulga em cada janela de 48
+  horas (§ 7º).
+- **Art. 61, § 2º:** apoio de um só Estado não faz iniciativa popular, por mais assinaturas que tenha.
+- **Três leituras com nome:** `LeituraRecessoArt62P6`, `LeituraParagrafo4Art64` e `LeituraMaioriaArt66P4`. Os
+  teoremas que dependem delas recebem a leitura como parâmetro. As conjecturas C-08, C-09 e C-10 ("a leitura não
+  muda o resultado") estão refutadas por contraexemplo. Também provado: sem recesso, as leituras do art. 62, § 6º,
+  coincidem; nas etapas do § 2º, as do art. 64, § 4º, coincidem; e quem derruba o veto contando cada Casa também o
+  derruba somando as duas.
+- **Exemplos admitidos e barrados** para cada predicado novo; em `testes/`, casos de recesso, das duas leituras e
+  da promulgação.
+- **Correções** ([erratas](erratas.md)): `urgenciaPRSobrestaCasaArt64` tratava o recesso como interruptor e
+  ignorava o § 3º; `mpSobrestaPauta` contava os 45 dias sem o recesso sem dizer que era escolha; a contagem por
+  Casa do art. 66, § 4º, não tinha nome.
+
 ## Próximos incrementos
 
 1. ~~Medição e linha de base.~~ Feito em 10/12/2026.
 2. ~~Fechar a representação (3 → 0) e travar no CI.~~ Feito em 10/12/2026.
-3. **Teoremas onde só há definição (37):** primeiro o que alimenta o Marco 1, ou seja, urgência (art. 64,
-   §§ 1º a 3º), veto (art. 66, § 6º) e prazos de medida provisória (art. 62, §§ 3º, 4º e 7º). Depois, a
-   iniciativa (art. 60, caput e I a III; art. 61, caput e § 2º) e o resto.
+3. **Teoremas onde só há definição (37 → 23):** parte 1 feita em 10/12/2026 (urgência, veto, prazos de medida
+   provisória e art. 61, § 2º). Parte 2: a iniciativa (art. 60, caput e I a III; art. 61, caput), o art. 62
+   (caput, § 1º, §§ 5º, 8º, 9º e 11), os arts. 63, 65 e 67 e o art. 59, parágrafo único.
 4. **Lista de dispositivos sem propriedade a provar,** com justificativa por item.
 5. **Verificador de tramitação** com prova de correção.
 6. **Pauta com várias travas:** os arts. 62, § 6º, 64, § 2º, e 66, § 6º, juntos num só modelo de pauta. Esse é o
@@ -113,13 +154,22 @@ pesam para o Marco 1 continuam as mesmas: urgência do art. 64 (§§ 1º a 3º) 
 - **Resolvido no incremento 2:** o campo `diasUteisDeContagemForaRecesso` da medida provisória dizia "úteis", mas
   os §§ 3º e 4º do art. 62 contam dias corridos, suspensos no recesso. Virou `diasForaRecesso`, o nome que
   `mpSobrestaPauta` já usava. O cálculo não mudou: compara a contagem com 60 dias, ou 120 com a prorrogação.
-- Os prazos do art. 64, § 2º, e do art. 66, § 4º, são contagens de dias (45 e 30). O recesso entra como sim ou não
-  no art. 64 e não entra no art. 66. Nenhum dos dois está ligado a datas de calendário.
-- O art. 66, § 4º, diz "maioria absoluta dos Deputados e Senadores", sem "de cada Casa". O modelo
-  (`vetoRejeitadoArt66P4` e, desde o incremento 2, `desfechoApreciacaoVetoArt66P5`) conta cada Casa em separado
-  (257 Deputados e 41 Senadores), como o Congresso faz. A escolha ainda não tem nome nem fonte conferida; pela
-  regra de escolhas interpretativas do [doc 10](10-definicoes-teoremas-provas-conjecturas.md), precisa ganhar os
-  dois.
+- **Resolvido no incremento 3, parte 1:** o recesso do art. 64 virou contagem na linha do tempo, não mais um
+  sim ou não. Os 30 dias do art. 66, § 4º, seguem como número de dias, sem recesso: o texto não manda suspender.
+  Nenhum prazo está ligado a datas de calendário; quem usa a linha do tempo diz onde ela começa.
+- **Decisões pendentes do titular** (as três leituras têm nome desde o incremento 3, parte 1; falta escolher):
+  1. *Art. 62, § 6º:* o recesso suspende os 45 dias? `mpSobrestaPauta` já conta sem o recesso. Recomendação:
+     adotar `suspendeComoNoParagrafo3`, que é o que o modelo faz. Fonte não conferida.
+  2. *Art. 64, § 4º:* alcança os 10 dias do § 3º? Recomendação: `alcancaParagrafo3`. Na leitura literal, um
+     projeto de código, livre de prazo nas etapas do § 2º, trancaria a pauta da Câmara se ela não apreciasse as
+     emendas do Senado em 10 dias, e esses 10 dias correriam no recesso.
+  3. *Art. 66, § 4º:* maioria absoluta de cada Casa ou da soma? O modelo conta cada Casa (257 Deputados e 41
+     Senadores). Recomendação: manter `porCasa`, a leitura mais exigente
+     (`veto_rejeitado_por_casa_implica_soma`). Fonte não conferida.
+- **Fora do modelo, por ora:** o atraso na comunicação dos motivos do veto (48 horas, art. 66, § 1º) e o veto
+  feito depois dos 15 dias úteis. `vetoValidoArt66` recusa esse veto, mas `resultaEmSancaoArt66` não o trata
+  como silêncio; o § 3º fala só em silêncio. Se o veto fora do prazo vale como sanção tácita é leitura ainda sem
+  nome.
 
 ## Como acompanhar sem ler Lean
 

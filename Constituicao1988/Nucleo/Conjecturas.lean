@@ -43,6 +43,8 @@ inductive NaturezaConjectura where
   | hierarquia
   /-- Uma grandeza nunca diminui (ou nunca aumenta) quando outra cresce. -/
   | monotonicidade
+  /-- A resposta é a mesma em todas as leituras de um trecho ambíguo. -/
+  | independenciaDeLeitura
   deriving Repr, DecidableEq
 
 /--

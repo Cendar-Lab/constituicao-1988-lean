@@ -53,3 +53,15 @@ O campo `diasUteisDeContagemForaRecesso` de `MedidaProvisoria` sugeria dias úte
 ## 10/12/2026 — inventário: auxiliares de `match` contados como funções
 
 O filtro de declarações geradas reconhecia `f.match_1`, mas não `f.match_1.splitter`, que o Lean cria quando `simp` divide um `match`. Cinco desses auxiliares entravam como funções do projeto: a `main` mostrava 540 definições, e eram 535. O filtro passou a reconhecer todo nome cujo penúltimo componente começa com `match_`. A cobertura por dispositivo não mudou.
+
+## 10/12/2026 — art. 64: recesso tratado como interruptor da urgência
+
+`urgenciaPRSobrestaCasaArt64` recebia "em recesso" como sim ou não e, quando era sim, desligava o trancamento. O § 4º diz outra coisa: os prazos do § 2º não correm no recesso. A contagem para e, passado o prazo, a pauta fica trancada "até que se ultime a votação". A função também não via a etapa do § 3º (10 dias para as emendas do Senado). Foi substituída por `urgenciaTrancaArt64`, que conta os dias numa linha do tempo com o recesso marcado e separa as três etapas. Os dois teoremas antigos viraram `codigo_nao_tranca_nas_etapas_do_par2` e `recesso_nao_conta_no_prazo_de_urgencia`.
+
+**Limite:** dizer em que dia a linha do tempo de cada etapa começa (recebimento do pedido ou do projeto) fica fora do modelo.
+
+## 10/12/2026 — art. 62, § 6º, e art. 66, § 4º: escolhas sem nome
+
+`mpSobrestaPauta` recebia os dias fora do recesso, ou seja, suspendia no recesso os 45 dias do § 6º. O § 4º só suspende "o prazo a que se refere o § 3º", o de 60 dias. E `vetoRejeitadoArt66P4` contava a maioria absoluta de cada Casa, quando o § 4º diz "maioria absoluta dos Deputados e Senadores". As duas escolhas viraram leituras com nome (`LeituraRecessoArt62P6`, `LeituraMaioriaArt66P4`), e as conjecturas C-08 e C-10 provam que a escolha muda o resultado. O cálculo das funções antigas não mudou. O art. 64, § 4º, ganhou a mesma forma (`LeituraParagrafo4Art64`, C-09), mas ali não havia escolha anterior: o modelo antigo não tinha a etapa do § 3º.
+
+**Limite:** a leitura a adotar em cada caso espera decisão do titular; as recomendações estão no [doc 12](12-marco2-processo-legislativo.md#observações-para-os-incrementos-3-e-6). Nenhuma fonte (regimento, resolução do Congresso ou decisão do STF) foi conferida.
