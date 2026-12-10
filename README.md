@@ -4,6 +4,8 @@ Repositório privado de pesquisa da **Cendar Lab** para formalizar a Constituiç
 
 Nenhum enunciado normativo conta como formalizado enquanto não estiver ancorado a uma fonte oficial verificada por SHA-256, compilado pelo kernel do Lean 4 sem `sorry` nem axiomas ocultos e auditado pelas ferramentas em C.
 
+**Ponto de pausa:** [resultado do art. 10 do ADCT e fila de retomada](docs/adct-01-a-10.md#fila-de-retomada-não-agendada-para-execução).
+
 ## Comece por aqui
 
 - [AGENTS.md](AGENTS.md) — regras obrigatórias de rigor formal, C sem Python, Git e KVM 4.
@@ -14,6 +16,7 @@ Nenhum enunciado normativo conta como formalizado enquanto não estiver ancorado
 - [docs/05-operacao-kvm4.md](docs/05-operacao-kvm4.md) — operação segura na KVM 4 sem competir com produção.
 - [docs/06-guia-didatico-lean-cf88.md](docs/06-guia-didatico-lean-cf88.md) — guia didático para ler e entender as provas em Lean 4 da CF/88.
 - [docs/07-comparacao-cruzada-e-evolucao.md](docs/07-comparacao-cruzada-e-evolucao.md) — matriz de comparação cruzada inter-títulos e evolução diacrônica 1988 ↔ EC 142/2026.
+- [Validação do art. 60](docs/08-validacao-art60.md) — o que as provas verificam, o que recebem como hipótese e o que falta na promulgação.
 - [docs/09-diagnostico-2026-12-10.md](docs/09-diagnostico-2026-12-10.md) — o que a biblioteca prova hoje, fragilidades medidas e decisões pendentes.
 - [docs/10-definicoes-teoremas-provas-conjecturas.md](docs/10-definicoes-teoremas-provas-conjecturas.md) — convenção Definição / Teorema / Prova / Conjectura e catálogo de conjecturas.
 - [docs/11-paralelos-formalizacao-de-leis.md](docs/11-paralelos-formalizacao-de-leis.md) — outros projetos de formalização de leis e o que adotamos.
@@ -24,6 +27,7 @@ Nenhum enunciado normativo conta como formalizado enquanto não estiver ancorado
 - **Profundidade (inventário em Lean):** 314 teoremas, dos quais **139 com quantificador** (`∀`, `∃`, `→`) e **175 verificações fechadas** (cálculo sobre valores fixos); 523 definições; 145 tipos; **7 conjecturas** (3 provadas, 3 refutadas, 1 aberta).
 - **Rigor:** `0 sorry`, `0 axiom`, nenhum axioma além de `propext`, `Quot.sound` e `Classical.choice`; `0` arquivos Python.
 - **Revisão:** todas as etiquetas em `formalizado`; nenhuma `revisado` ainda. Pendências de vigência e erratas no [diagnóstico](docs/09-diagnostico-2026-12-10.md).
+- **Testes de regressão (`testes/`, no CI):** [rastreio do art. 153 na EC 132](docs/rastreio-ec132-art153.md) e [PEC × lei complementar](docs/matriz-pec-lei-complementar.md). Erros de modelagem já corrigidos ficam em [erratas](docs/erratas.md).
 
 ## Mapa do repositório
 
@@ -32,7 +36,7 @@ Nenhum enunciado normativo conta como formalizado enquanto não estiver ancorado
 | `Constituicao1988.lean` | Módulo raiz da biblioteca Lean 4 (100% da CF/88 até a EC 142/2026) |
 | `Constituicao1988/Nucleo/` | Ontologia normativa (`Estrutura`), modalidades deônticas (`Deontica`) e limites materiais (`ClausulasPetreas`) |
 | `Constituicao1988/TituloI/` .. `TituloIX/` | Formalização integral dos 9 Títulos da Parte Permanente (Arts. 1º a 250 + artigos acrescidos com letra) |
-| `Constituicao1988/ADCT/` | Formalização integral dos 150 artigos do ADCT (Arts. 1º a 140 + 10 artigos letrados) |
+| `Constituicao1988/ADCT/` | 150 artigos no índice; regras selecionadas em Lean. [Conferência de profundidade dos arts. 1º–10](docs/adct-01-a-10.md) |
 | `Constituicao1988/EvolucaoDiacronica.lean` | Provas formais de evolução constitucional (05/10/1988 ↔ EC 142/2026) |
 | `Constituicao1988/AuditoriaTransversal.lean` | Provas universais de consistência inter-títulos (cláusulas pétreas, 7 quóruns, escalas monotônicas, fiscal/tributário e ADCT) |
 | `Constituicao1988/CatalogoConjecturas.lean` | Catálogo de conjecturas com situação conferida pelo kernel (`Nucleo/Conjecturas.lean` define o tipo) |
@@ -51,7 +55,7 @@ cd /srv/constituicao-1988-lean/repo
 bash scripts/ci.sh                       # C11 + ASan/UBSan + SHA-256 + comparador + Lean 4 + auditoria
 bash scripts/inventario.sh               # definições, teoremas x verificações, conjecturas (TSV em $TMPDIR)
 ./ferramentas/bin/cf88_auditar --tabela --manifesto fontes/MANIFESTO.sha256 --indice fontes/indice-oficial.tsv .
-./ferramentas/bin/cf88_extrair --comparar fontes/camara-cf88-original-1988-10-05.html fontes/camara-cf88-atualizada-2026-12-09-ec142.html
+bash scripts/comparar-1988.sh
 ```
 
 ## Stack travada

@@ -264,7 +264,7 @@ theorem estado_defesa_prisao_limite_10_dias :
 /-- Ligação inter-títulos (Arts. 136–137 ↔ Art. 60, § 1º): Estado de Defesa ou de Sítio bloqueiam PEC. -/
 theorem estado_defesa_ou_sitio_bloqueia_emenda_constitucional (t : TramitacaoPEC)
     (h : t.contexto.emEstadoDeDefesa = true ∨ t.contexto.emEstadoDeSitio = true) :
-    ¬ emendaConstitucionalValida t := by
+    ¬ pecAprovadaNoModelo t := by
   rcases h with hed | hes
   · exact pec_vedada_em_estado_defesa t hed
   · exact pec_vedada_em_estado_sitio t hes

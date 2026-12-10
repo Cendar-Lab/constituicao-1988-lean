@@ -70,7 +70,7 @@ structure ProjetoIniciativaPopular where
 def iniciativaPopularValidaArt61P2 (p : ProjetoIniciativaPopular) : Prop :=
   p.casaProtocolo = .camaraDeputados ∧
   atingeUmPorCentoNacional p.assinaturasTotais p.eleitoradoNacional ∧
-  (p.apoiosPorEstado.filter apoioEstadualAtingeTresDecimosPorCento).length ≥ 5
+  ((p.apoiosPorEstado.filter apoioEstadualAtingeTresDecimosPorCento).map (·.estadoId)).eraseDups.length ≥ 5
 
 -- === Art. 63: Vedação de Aumento de Despesa ===
 

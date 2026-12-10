@@ -365,7 +365,8 @@ static int parse_titulo_linha(const char *s, char out_titulo[16]) {
 static int e_cabecalho_adct(const char *s) {
     size_t len = strlen(s);
     if (len < 30u || len > 70u) return 0;
-    return strncmp(s, "ATO DAS DISPOSI", 15u) == 0;
+    return strcmp(s, "Ato das Disposições Constitucionais Transitórias") == 0 ||
+           strncmp(s, "ATO DAS DISPOSI", 15u) == 0;
 }
 
 static int parse_inicio_artigo(const char *s, unsigned int *out_num, char *out_suf, const char **out_resto) {
@@ -465,8 +466,8 @@ static int processar_bloco(EstadoParser *est, Cf88IndiceOficial *idx, const char
         idx->ec_max = ec_bloco;
     }
 
-    /* Transicao para o ADCT (somente apos entrar na parte permanente) */
-    if (est->em_corpo && est->parte == CF88_PARTE_PERMANENTE && e_cabecalho_adct(bloco)) {
+    /* Aceita tambem a publicacao autonoma do ADCT original. */
+    if (est->parte == CF88_PARTE_PERMANENTE && e_cabecalho_adct(bloco)) {
         est->parte = CF88_PARTE_ADCT;
         snprintf(est->titulo_atual, sizeof(est->titulo_atual), "ADCT");
         est->tem_artigo_atual = 0;
@@ -722,6 +723,8 @@ int cf88_comparar_indices(
     FILE *out_md
 ) {
     if (!base || !alvo) return -1;
+    /* Ausencia no indice pode indicar fonte incompleta ou falha de extracao. */
+    if ((base->total_adct == 0u) != (alvo->total_adct == 0u)) return -2;
 
     Cf88ResumoComparacao r;
     memset(&r, 0, sizeof(r));

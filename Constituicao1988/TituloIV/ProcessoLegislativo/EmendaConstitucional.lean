@@ -75,12 +75,7 @@ inductive SituacaoMateriaSessaoPEC where
 def admissivelIrrepetibilidadePEC (s : SituacaoMateriaSessaoPEC) : Prop :=
   s = .ineditaNaSessao
 
-/-- Órgão competente para promulgar Emenda Constitucional (Art. 60, § 3º). -/
-inductive OrgaoPromulgacaoEC where
-  | mesasCamaraESenado
-  deriving Repr, DecidableEq
-
-/-- Conjunto completo de requisitos para promulgação válida de uma Emenda Constitucional (Art. 60). -/
+/-- Dados de iniciativa, admissibilidade e votação; não incluem a promulgação. -/
 structure TramitacaoPEC where
   proposta : PropostaEmenda
   iniciativa : IniciativaPEC
@@ -88,52 +83,68 @@ structure TramitacaoPEC where
   situacaoSessao : SituacaoMateriaSessaoPEC
   votacao : VotacaoBicameralPEC
 
-def emendaConstitucionalValida (t : TramitacaoPEC) : Prop :=
+def pecAprovadaNoModelo (t : TramitacaoPEC) : Prop :=
   iniciativaPECValida t.iniciativa ∧
   semLimitacaoCircunstancial t.contexto ∧
   admissivelQuantoAClausulasPetreas t.proposta ∧
   admissivelIrrepetibilidadePEC t.situacaoSessao ∧
   aprovadaBicameralPEC t.votacao
 
+/-- Registro atribuído a esta tramitação, não autenticação de um ato real (art. 60, § 3º). -/
+structure RegistroPromulgacaoEC where
+  pelaMesaCamara : Bool
+  pelaMesaSenado : Bool
+  numeroDeOrdem : Nat
+
+/-- A ausência de registro é distinta de uma votação insuficiente. -/
+def emendaPromulgadaNoModelo (t : TramitacaoPEC) (registro : Option RegistroPromulgacaoEC) : Prop :=
+  pecAprovadaNoModelo t ∧
+    match registro with
+    | none => False
+    | some ato => ato.pelaMesaCamara = true ∧ ato.pelaMesaSenado = true
+
+theorem sem_registro_nao_promulgada (t : TramitacaoPEC) :
+    ¬ emendaPromulgadaNoModelo t none := fun h => h.2
+
 -- Teoremas normativos do Art. 60
 
 theorem pec_vedada_em_intervencao_federal (t : TramitacaoPEC)
     (h : t.contexto.emIntervencaoFederal = true) :
-    ¬ emendaConstitucionalValida t := by
+    ¬ pecAprovadaNoModelo t := by
   intro ⟨_, ⟨hif, _, _⟩, _, _, _⟩
   rw [h] at hif
   cases hif
 
 theorem pec_vedada_em_estado_defesa (t : TramitacaoPEC)
     (h : t.contexto.emEstadoDeDefesa = true) :
-    ¬ emendaConstitucionalValida t := by
+    ¬ pecAprovadaNoModelo t := by
   intro ⟨_, ⟨_, hed, _⟩, _, _, _⟩
   rw [h] at hed
   cases hed
 
 theorem pec_vedada_em_estado_sitio (t : TramitacaoPEC)
     (h : t.contexto.emEstadoDeSitio = true) :
-    ¬ emendaConstitucionalValida t := by
+    ¬ pecAprovadaNoModelo t := by
   intro ⟨_, ⟨_, _, hes⟩, _, _, _⟩
   rw [h] at hes
   cases hes
 
 theorem pec_vedada_se_abolir_petrea (t : TramitacaoPEC) (c : ClausulaPetrea)
     (h : t.proposta.efeito c = .tendenteAAbolir) :
-    ¬ emendaConstitucionalValida t := by
+    ¬ pecAprovadaNoModelo t := by
   intro ⟨_, _, hadm, _, _⟩
   exact pec_inadmissivel_se_abolir_qualquer_petrea t.proposta c h hadm
 
 theorem pec_vedada_se_rejeitada_mesma_sessao (t : TramitacaoPEC)
     (h : t.situacaoSessao = .rejeitadaNaMesmaSessao) :
-    ¬ emendaConstitucionalValida t := by
+    ¬ pecAprovadaNoModelo t := by
   intro ⟨_, _, _, hirr, _⟩
   rw [admissivelIrrepetibilidadePEC, h] at hirr
   cases hirr
 
 theorem pec_vedada_se_prejudicada_mesma_sessao (t : TramitacaoPEC)
     (h : t.situacaoSessao = .prejudicadaNaMesmaSessao) :
-    ¬ emendaConstitucionalValida t := by
+    ¬ pecAprovadaNoModelo t := by
   intro ⟨_, _, _, hirr, _⟩
   rw [admissivelIrrepetibilidadePEC, h] at hirr
   cases hirr
@@ -174,7 +185,7 @@ private def tramitacaoPECExemploQuorumInsuficiente : TramitacaoPEC :=
   }
 
 theorem exemplo_pec_valida_congresso_513_81 :
-    emendaConstitucionalValida tramitacaoPECExemploValida := by
+    pecAprovadaNoModelo tramitacaoPECExemploValida := by
   refine ⟨trivial, ⟨rfl, rfl, rfl⟩, ?_, rfl, ?_⟩
   · apply pec_admissivel_se_preserva_todas
     intro c
@@ -183,8 +194,25 @@ theorem exemplo_pec_valida_congresso_513_81 :
            senado81_tresQuintos_49, senado81_tresQuintos_49⟩
 
 theorem exemplo_pec_invalida_307_camara_turno2 :
-    ¬ emendaConstitucionalValida tramitacaoPECExemploQuorumInsuficiente := by
+    ¬ pecAprovadaNoModelo tramitacaoPECExemploQuorumInsuficiente := by
   intro ⟨_, _, _, _, ⟨_, hc2, _, _⟩⟩
   exact camara513_tresQuintos_307_falha hc2
+
+theorem exemplo_aprovada_sem_promulgacao :
+    pecAprovadaNoModelo tramitacaoPECExemploValida ∧
+    ¬ emendaPromulgadaNoModelo tramitacaoPECExemploValida none :=
+  ⟨exemplo_pec_valida_congresso_513_81, sem_registro_nao_promulgada _⟩
+
+theorem exemplo_promulgacao_duas_mesas (n : Nat) :
+    emendaPromulgadaNoModelo tramitacaoPECExemploValida (some ⟨true, true, n⟩) :=
+  ⟨exemplo_pec_valida_congresso_513_81, rfl, rfl⟩
+
+theorem promulgacao_exige_ambas_mesas (t : TramitacaoPEC) (ato : RegistroPromulgacaoEC)
+    (h : emendaPromulgadaNoModelo t (some ato)) :
+    ato.pelaMesaCamara = true ∧ ato.pelaMesaSenado = true := h.2
+
+theorem exemplo_registro_nao_supre_307_votos (ato : RegistroPromulgacaoEC) :
+    ¬ emendaPromulgadaNoModelo tramitacaoPECExemploQuorumInsuficiente (some ato) :=
+  fun h => exemplo_pec_invalida_307_camara_turno2 h.1
 
 end Constituicao1988.TituloIV.ProcessoLegislativo
