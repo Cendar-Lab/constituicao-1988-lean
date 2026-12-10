@@ -8,7 +8,8 @@
 static void imprimir_uso(const char *prog) {
     fprintf(stderr,
             "Uso:\n"
-            "  %s --entrada <fonte.html> --saida <indice.tsv> [--texto-utf8 <texto.txt>] [--revogacoes <revogacoes.tsv>]\n"
+            "  %s --entrada <fonte.html> --saida <indice.tsv> [--dispositivos <dispositivos.tsv>] [--texto-utf8 <texto.txt>]\n"
+            "      [--revogacoes <revogacoes.tsv>]\n"
             "  %s --comparar <base.html> <alvo.html> [--relatorio <relatorio.md>]\n",
             prog, prog);
 }
@@ -208,9 +209,84 @@ static int aplicar_revogacoes(Cf88IndiceOficial *idx, const char *caminho) {
     return rc;
 }
 
+/* Le uma linha de `f` (sem o '\n') para `*buf`, que cresce conforme preciso.
+   Retorna 1 se leu uma linha, 0 no fim do arquivo e -1 sem memoria. */
+static int ler_linha(FILE *f, char **buf, size_t *cap) {
+    size_t n = 0u;
+    int c;
+    while ((c = fgetc(f)) != EOF && c != '\n') {
+        if (n + 1u >= *cap) {
+            size_t novo = *cap ? *cap * 2u : 512u;
+            char *p = (char *)realloc(*buf, novo);
+            if (!p) return -1;
+            *buf = p;
+            *cap = novo;
+        }
+        (*buf)[n++] = (char)c;
+    }
+    if (c == EOF && n == 0u) return 0;
+    if (!*buf) {
+        *buf = (char *)malloc(1u);
+        if (!*buf) return -1;
+        *cap = 1u;
+    }
+    (*buf)[n] = '\0';
+    return 1;
+}
+
+/* Grava o TSV de dispositivos: cabecalho com fonte, hash e totais, seguido das linhas em `tmp`.
+   Dispositivo de artigo revogado no indice (inclusive por --revogacoes) sai como nao vigente. */
+static int gravar_dispositivos(const char *caminho, const char *fonte, const char *sha256,
+                               Cf88ResumoDispositivos *r, FILE *tmp, const Cf88IndiceOficial *idx) {
+    char *linha = NULL;
+    size_t cap = 0u;
+    int lido;
+    size_t trocas = 0u;
+    rewind(tmp);
+    while ((lido = ler_linha(tmp, &linha, &cap)) == 1) {
+        int t = cf88_dispositivo_ajustar_vigencia(linha, idx);
+        if (t < 0) {
+            fprintf(stderr, "cf88_extrair: linha de dispositivo fora do formato: %.80s\n", linha);
+            free(linha);
+            return -1;
+        }
+        trocas += (size_t)t;
+    }
+    if (lido < 0 || ferror(tmp) || trocas > r->vigentes) {
+        free(linha);
+        return -1;
+    }
+    r->vigentes -= trocas;
+
+    FILE *f = fopen(caminho, "wb");
+    if (!f) {
+        free(linha);
+        return -1;
+    }
+    fprintf(f, "# Dispositivos da CF/88 (gerado por cf88_extrair em C11): caput, paragrafos, incisos e alineas\n");
+    fprintf(f, "# Identificador: parte especifica da URN LexML (art60_par4_inc1; art29-1 = art. 29-A; "
+               "cpt = caput; par1u = paragrafo unico; aliN = alinea). ADCT: mesma forma, com parte=adct\n");
+    fprintf(f, "# fonte=%s sha256=%s total=%zu vigentes=%zu duplicados=%zu nao_identificados=%zu\n",
+            fonte, sha256, r->total, r->vigentes, r->duplicados, r->nao_identificados);
+    fprintf(f, "parte\tartigo\tdispositivo\ttipo\trotulo\tvigente\ttexto\n");
+    rewind(tmp);
+    int erro = 0;
+    while ((lido = ler_linha(tmp, &linha, &cap)) == 1) {
+        if (cf88_dispositivo_ajustar_vigencia(linha, idx) < 0 || fprintf(f, "%s\n", linha) < 0) {
+            erro = 1;
+            break;
+        }
+    }
+    if (lido < 0 || ferror(tmp)) erro = 1;
+    free(linha);
+    if (fclose(f) != 0) erro = 1;
+    return erro ? -1 : 0;
+}
+
 int main(int argc, char **argv) {
     const char *entrada = NULL;
     const char *saida = NULL;
+    const char *dispositivos = NULL;
     const char *texto_utf8 = NULL;
     const char *revogacoes = NULL;
     const char *comp_base = NULL;
@@ -226,6 +302,8 @@ int main(int argc, char **argv) {
             texto_utf8 = argv[++i];
         } else if (strcmp(argv[i], "--revogacoes") == 0 && i + 1 < argc) {
             revogacoes = argv[++i];
+        } else if (strcmp(argv[i], "--dispositivos") == 0 && i + 1 < argc) {
+            dispositivos = argv[++i];
         } else if (strcmp(argv[i], "--comparar") == 0 && i + 2 < argc) {
             comp_base = argv[++i];
             comp_alvo = argv[++i];
@@ -274,20 +352,51 @@ int main(int argc, char **argv) {
         }
     }
 
+    FILE *f_disp_tmp = NULL;
+    if (dispositivos) {
+        f_disp_tmp = tmpfile();
+        if (!f_disp_tmp) {
+            free(bytes);
+            if (f_texto) fclose(f_texto);
+            fprintf(stderr, "cf88_extrair: erro ao criar arquivo temporario de dispositivos\n");
+            return 1;
+        }
+    }
+
     Cf88IndiceOficial idx;
     cf88_indice_init(&idx);
-    int rc = cf88_extrair_html_buffer(bytes, tam, &idx, f_texto);
+    Cf88ResumoDispositivos resumo_disp;
+    memset(&resumo_disp, 0, sizeof(resumo_disp));
+    int rc = cf88_extrair_html_dispositivos(bytes, tam, &idx, f_texto, f_disp_tmp, &resumo_disp);
     free(bytes);
     if (f_texto) fclose(f_texto);
 
     if (rc != 0) {
+        if (f_disp_tmp) fclose(f_disp_tmp);
         cf88_indice_liberar(&idx);
         fprintf(stderr, "cf88_extrair: erro durante parsing HTML\n");
         return 1;
     }
     if (revogacoes && aplicar_revogacoes(&idx, revogacoes) != 0) {
+        if (f_disp_tmp) fclose(f_disp_tmp);
         cf88_indice_liberar(&idx);
         return 1;
+    }
+
+    if (f_disp_tmp) {
+        rc = gravar_dispositivos(dispositivos, entrada, sha256, &resumo_disp, f_disp_tmp, &idx);
+        fclose(f_disp_tmp);
+        if (rc != 0) {
+            cf88_indice_liberar(&idx);
+            fprintf(stderr, "cf88_extrair: erro ao gravar dispositivos em '%s'\n", dispositivos);
+            return 1;
+        }
+        printf("cf88_extrair: %zu dispositivos (%zu vigentes, %zu duplicados, %zu nao identificados) -> %s\n",
+               resumo_disp.total, resumo_disp.vigentes, resumo_disp.duplicados,
+               resumo_disp.nao_identificados, dispositivos);
+        if (resumo_disp.primeiro_problema[0] != '\0') {
+            fprintf(stderr, "cf88_extrair: primeiro problema: %s\n", resumo_disp.primeiro_problema);
+        }
     }
 
     FILE *f_out = fopen(saida, "wb");

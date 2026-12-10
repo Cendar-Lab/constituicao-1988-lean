@@ -260,6 +260,8 @@ theorem todos_artigos_tituloI_validos :
 /--
 Ligação formal entre o Art. 2º e o Art. 60, § 4º, III:
 qualquer PEC que tenda a abolir a separação dos Poderes é materialmente inadmissível.
+
+Dispositivos: `art60_par4_inc3`.
 -/
 theorem art2_separacao_protegida_contra_pec
     (pec : PropostaEmenda)
@@ -270,6 +272,8 @@ theorem art2_separacao_protegida_contra_pec
 /--
 Ligação formal entre o Art. 1º (união indissolúvel da República Federativa) e o Art. 60, § 4º, I:
 qualquer PEC que tenda a abolir a forma federativa de Estado é materialmente inadmissível.
+
+Dispositivos: `art60_par4_inc1`.
 -/
 theorem art1_federacao_protegida_contra_pec
     (pec : PropostaEmenda)

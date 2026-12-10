@@ -14,7 +14,7 @@ Leia este arquivo antes de qualquer alteração. O padrão geral de Git e máqui
 7. **Errata visível.** Erro de leitura jurídica ou falha de modelagem vira errata datada em `docs/erratas.md` (quando surgir a primeira); nunca se apaga o histórico em silêncio.
 8. **Estado gerado, nunca manual.** Não mantenha tabelas manuais de progresso. Use `./ferramentas/bin/cf88_auditar --tabela`.
 9. **Repositório público (decisão do titular em 10/12/2026).** Não registre aqui IP, hostname, credenciais nem caminhos internos além dos de `scripts/env-kvm4.sh`. Divulgação externa (posts, artigos, contato com outros projetos) segue dependendo de decisão do titular.
-10. **Definições, teoremas, provas e conjecturas seguem a convenção** de [docs/10-definicoes-teoremas-provas-conjecturas.md](docs/10-definicoes-teoremas-provas-conjecturas.md): afirmação sem prova entra como conjectura `aberta` em `Constituicao1988/CatalogoConjecturas.lean`; toda escolha interpretativa tem nome; relatórios e materiais públicos contam teoremas com quantificador separados de verificações fechadas (`bash scripts/inventario.sh`).
+10. **Definições, teoremas, provas e conjecturas seguem a convenção** de [docs/10-definicoes-teoremas-provas-conjecturas.md](docs/10-definicoes-teoremas-provas-conjecturas.md): afirmação sem prova entra como conjectura `aberta` em `Constituicao1988/CatalogoConjecturas.lean`; toda escolha interpretativa tem nome; relatórios e materiais públicos contam teoremas com quantificador separados de verificações fechadas (`bash scripts/inventario.sh`). Cada declaração cita os dispositivos que formaliza no parágrafo `Dispositivos:` da docstring, com identificadores de `fontes/dispositivos.tsv`; citação inexistente quebra o `scripts/ci.sh`.
 
 ## Operação na KVM 4
 

@@ -126,7 +126,9 @@ def cobrancaRespeitaAnterioridadeArt150
   (!sujeitoAnterioridadeAnualArt150 t || exercicioPosterior) &&
   (!sujeitoAnterioridadeNonagesimalArt150 t || decide (diasAposPublicacao ≥ prazoAnterioridadeNonagesimalDiasArt150IIIc))
 
-/-- Correspondência exata entre impostos excepcionados no Art. 62, § 2º e a dispensa de anterioridade anual. -/
+/-- Correspondência exata entre impostos excepcionados no Art. 62, § 2º e a dispensa de anterioridade anual.
+
+Dispositivos: `art62_par2`. -/
 def mapImpostoMPParaAnterioridade : ImpostoMedidaProvisoria → TributoAnterioridadeArt150
   | .impostoImportacaoArt153I           => .impostoImportacao
   | .impostoExportacaoArt153II          => .impostoExportacao
@@ -242,7 +244,9 @@ theorem assimetria_anterioridades_ir_e_ipi_art150P1 :
     sujeitoAnterioridadeNonagesimalArt150 .ipi = true :=
   ⟨rfl, rfl, rfl, rfl⟩
 
-/-- Coerência entre Art. 62, § 2º e Art. 150, § 1º: todo imposto excepcionado no Art. 62, § 2º também dispensa anterioridade anual. -/
+/-- Coerência entre Art. 62, § 2º e Art. 150, § 1º: todo imposto excepcionado no Art. 62, § 2º também dispensa anterioridade anual.
+
+Dispositivos: `art62_par2`. -/
 theorem coerencia_excecoes_art62P2_e_art150P1 (imp : ImpostoMedidaProvisoria) :
     imp.excepcionadoArt62P2 = true ↔
     sujeitoAnterioridadeAnualArt150 (mapImpostoMPParaAnterioridade imp) = false := by

@@ -47,6 +47,28 @@ int cf88_extrair_html_buffer(
     FILE *out_texto
 );
 
+/* Resumo da extracao de dispositivos (caput, paragrafos, incisos e alineas). */
+typedef struct {
+    size_t total;
+    size_t vigentes;
+    size_t duplicados;        /* identificador repetido dentro do mesmo artigo */
+    size_t nao_identificados; /* bloco reconhecido como paragrafo ou inciso sem rotulo legivel */
+    char primeiro_problema[128];
+} Cf88ResumoDispositivos;
+
+/* Igual a cf88_extrair_html_buffer. Se `out_dispositivos` != NULL, grava uma linha TSV por
+   dispositivo: parte, artigo, identificador, tipo, rotulo, vigente (1/0) e texto normalizado.
+   O identificador segue a parte especifica da URN LexML: art60_cpt, art60_par4_inc1,
+   art29-1 (art. 29-A), par1u (paragrafo unico), aliN (alinea). O cabecalho fica com quem chama. */
+int cf88_extrair_html_dispositivos(
+    const unsigned char *html,
+    size_t tamanho,
+    Cf88IndiceOficial *idx,
+    FILE *out_texto,
+    FILE *out_dispositivos,
+    Cf88ResumoDispositivos *out_resumo
+);
+
 /* Formata codigo do artigo (ex.: "1", "60", "156-A"). */
 void cf88_artigo_formatar(const Cf88ArtigoIndice *art, char out[32]);
 
@@ -102,6 +124,15 @@ int cf88_indice_revogar(
     unsigned int ec,
     const char *resumo
 );
+
+/* Vigencia de um artigo no indice: 1 vigente, 0 revogado, -1 se `codigo` (ex.: "111-A") nao existe na `parte`.
+   O cf88_extrair usa para que os dispositivos de um artigo revogado saiam como nao vigentes. */
+int cf88_indice_artigo_vigente(const Cf88IndiceOficial *idx, Cf88Parte parte, const char *codigo);
+
+/* Linha de dispositivo (parte, artigo, dispositivo, tipo, rotulo, vigente, texto, sem o '\n') cujo artigo esta
+   revogado no indice: troca vigente "1" por "0" na propria linha. Retorna 1 se trocou, 0 se nao e -1 se
+   a linha esta fora do formato ou o artigo nao existe no indice. */
+int cf88_dispositivo_ajustar_vigencia(char *linha, const Cf88IndiceOficial *idx);
 
 /* Confere no HTML de uma norma a revogacao expressa de `codigo` do ADCT: algum bloco de texto
    precisa conter "Ficam revogados", "Ato das Disposi" e o codigo como item da enumeracao

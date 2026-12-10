@@ -249,7 +249,9 @@ theorem tratado_equivalente_ec_atinge_maioria_absoluta_quatro_turnos
     atingeMaioriaAbsoluta v.votosSenadoTurno2 v.totalSenadores :=
   pec_aprovada_atinge_maioria_absoluta_quatro_turnos h.2
 
-/-- Ligação Art. 5º ↔ Art. 60, § 4º, IV: PEC tendente a abolir direitos e garantias individuais é inadmissível. -/
+/-- Ligação Art. 5º ↔ Art. 60, § 4º, IV: PEC tendente a abolir direitos e garantias individuais é inadmissível.
+
+Dispositivos: `art60_par4_inc4`. -/
 theorem direitos_individuais_art5_protegidos_como_clausula_petrea
     (pec : PropostaEmenda)
     (h : pec.efeito .direitosGarantiasIndividuais = .tendenteAAbolir) :

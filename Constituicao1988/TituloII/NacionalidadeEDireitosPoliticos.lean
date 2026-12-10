@@ -301,7 +301,9 @@ theorem hierarquia_idades_elegibilidade_art14 :
     idadeMinimaElegibilidadeArt14P3VI .governadorOuVice < idadeMinimaElegibilidadeArt14P3VI .presidenteOuViceRepublica :=
   ⟨by decide, by decide, by decide⟩
 
-/-- Ligação Art. 14 ↔ Art. 60, § 4º, II: PEC tendente a abolir o voto direto/secreto/universal/periódico é inadmissível. -/
+/-- Ligação Art. 14 ↔ Art. 60, § 4º, II: PEC tendente a abolir o voto direto/secreto/universal/periódico é inadmissível.
+
+Dispositivos: `art60_par4_inc2`. -/
 theorem voto_direto_art14_protegido_como_clausula_petrea
     (pec : PropostaEmenda)
     (h : pec.efeito .votoDiretoSecretoUniversalPeriodico = .tendenteAAbolir) :

@@ -235,6 +235,21 @@ typedef struct {
     char titulo_atual[16];
     int tem_artigo_atual;
     size_t idx_artigo_atual;
+
+    /* Dispositivos (ativo apenas se out_disp != NULL) */
+    FILE *out_disp;
+    Cf88ResumoDispositivos resumo_disp;
+    char disp_parte[16];
+    char disp_cod[32];
+    char disp_artigo[32];
+    char disp_par[32];
+    char disp_inc[32];
+    int disp_artigo_vigente;
+    int disp_par_vigente;
+    int disp_inc_vigente;
+    char (*disp_ids)[128];
+    size_t disp_n_ids;
+    size_t disp_cap_ids;
 } EstadoParser;
 
 void cf88_indice_init(Cf88IndiceOficial *idx) {
@@ -494,6 +509,238 @@ static int texto_e_revogado(const char *resto) {
     return 0;
 }
 
+/* --- Dispositivos: identificadores no padrao da parte especifica da URN LexML --- */
+
+/* Paragrafo, inciso ou alinea cujo texto inteiro e uma nota de inclusao e revogacao, como
+   "(Inciso acrescido pela Emenda Constitucional nº 86, de 2015, e revogado pela ...)". */
+static int dispositivo_revogado(const char *resto) {
+    if (texto_e_revogado(resto)) return 1;
+    if (resto[0] != '(') return 0;
+    const char *fim = strchr(resto, ')');
+    if (!fim || fim[1] != '\0') return 0;
+    for (const char *p = resto + 1; p < fim; ++p) {
+        if (comeca_com_ci_ascii(p, ", e revogad")) return 1;
+    }
+    return 0;
+}
+
+static int romano_valor(char c) {
+    switch (c) {
+        case 'I': return 1;
+        case 'V': return 5;
+        case 'X': return 10;
+        case 'L': return 50;
+        case 'C': return 100;
+        default: return 0;
+    }
+}
+
+/* Numeral romano de ate 8 caracteres; 0 se invalido. */
+static unsigned int romano_para_uint(const char *s, size_t n) {
+    int total = 0;
+    for (size_t k = 0u; k < n; ++k) {
+        int v = romano_valor(s[k]);
+        int prox = (k + 1u < n) ? romano_valor(s[k + 1u]) : 0;
+        if (v == 0) return 0u;
+        total += (v < prox) ? -v : v;
+    }
+    return total > 0 ? (unsigned int)total : 0u;
+}
+
+/* Sufixo de letra apos hifen ("-A" -> 1, "-B" -> 2), como em "§ 4º-A" ou "XLVI-A". */
+static unsigned int ler_sufixo_letra(const char **p) {
+    const char *q = *p;
+    if (q[0] == '-' && isupper((unsigned char)q[1]) &&
+        (q[2] == ' ' || q[2] == '.' || q[2] == '-' || q[2] == '\0')) {
+        *p = q + 2;
+        return (unsigned int)(q[1] - 'A' + 1);
+    }
+    return 0u;
+}
+
+static void copiar_rotulo(char dest[32], const char *ini, size_t len) {
+    if (len > 31u) len = 31u;
+    memcpy(dest, ini, len);
+    dest[len] = '\0';
+}
+
+/* "§ 4º", "§ 10.", "§ 4º-A." ou "Parágrafo único." */
+static int parse_rotulo_paragrafo(const char *s, char id[32], char rotulo[32], const char **resto) {
+    const char *p = NULL;
+    if ((unsigned char)s[0] == 0xC2u && (unsigned char)s[1] == 0xA7u) {
+        p = s + 2;
+        while (*p == ' ') ++p;
+        if (!isdigit((unsigned char)*p)) return 0;
+        unsigned int num = 0u;
+        while (isdigit((unsigned char)*p) && num < 1000u) {
+            num = num * 10u + (unsigned int)(*p - '0');
+            ++p;
+        }
+        if ((unsigned char)p[0] == 0xC2u && ((unsigned char)p[1] == 0xBAu || (unsigned char)p[1] == 0xB0u)) {
+            p += 2;
+        }
+        unsigned int suf = ler_sufixo_letra(&p);
+        copiar_rotulo(rotulo, s, (size_t)(p - s));
+        if (*p == '.') ++p;
+        if (*p != ' ' && *p != '\0') return 0;
+        while (*p == ' ') ++p;
+        if (suf) {
+            snprintf(id, 32u, "par%u-%u", num, suf);
+        } else {
+            snprintf(id, 32u, "par%u", num);
+        }
+        *resto = p;
+        return 1;
+    }
+    if (strncmp(s, "Par\xC3\xA1grafo \xC3\xBAnico", 17u) == 0) {
+        p = s + 17;
+    } else if (strncmp(s, "Paragrafo unico", 15u) == 0) {
+        p = s + 15;
+    } else {
+        return 0;
+    }
+    copiar_rotulo(rotulo, s, (size_t)(p - s));
+    if (*p == '.') ++p;
+    while (*p == ' ') ++p;
+    snprintf(id, 32u, "par1u");
+    *resto = p;
+    return 1;
+}
+
+/* "IV - texto", "XLVI-A - texto" (hifen, meia-risca ou travessao) */
+static int parse_rotulo_inciso(const char *s, char id[32], char rotulo[32], const char **resto) {
+    size_t n = 0u;
+    while (s[n] == 'I' || s[n] == 'V' || s[n] == 'X' || s[n] == 'L' || s[n] == 'C') ++n;
+    if (n == 0u || n > 8u) return 0;
+    unsigned int num = romano_para_uint(s, n);
+    if (num == 0u) return 0;
+    const char *p = s + n;
+    unsigned int suf = ler_sufixo_letra(&p);
+    copiar_rotulo(rotulo, s, (size_t)(p - s));
+    while (*p == ' ') ++p;
+    if (*p == '-') {
+        ++p;
+    } else if ((unsigned char)p[0] == 0xE2u && (unsigned char)p[1] == 0x80u &&
+               ((unsigned char)p[2] == 0x93u || (unsigned char)p[2] == 0x94u)) {
+        p += 3;
+    } else {
+        return 0;
+    }
+    while (*p == ' ') ++p;
+    if (suf) {
+        snprintf(id, 32u, "inc%u-%u", num, suf);
+    } else {
+        snprintf(id, 32u, "inc%u", num);
+    }
+    *resto = p;
+    return 1;
+}
+
+static void disp_registrar_problema(EstadoParser *est, const char *motivo, const char *detalhe) {
+    if (est->resumo_disp.primeiro_problema[0] == '\0') {
+        snprintf(est->resumo_disp.primeiro_problema, sizeof(est->resumo_disp.primeiro_problema),
+                 "%s %s art. %s: %.40s", motivo, est->disp_parte, est->disp_cod, detalhe);
+    }
+}
+
+static int disp_emitir(EstadoParser *est, const char *id, const char *tipo, const char *rotulo,
+                       int vigente, const char *texto) {
+    for (size_t k = 0u; k < est->disp_n_ids; ++k) {
+        if (strcmp(est->disp_ids[k], id) == 0) {
+            est->resumo_disp.duplicados++;
+            disp_registrar_problema(est, "duplicado", id);
+            break;
+        }
+    }
+    if (est->disp_n_ids == est->disp_cap_ids) {
+        size_t nova = est->disp_cap_ids ? est->disp_cap_ids * 2u : 64u;
+        char (*novo)[128] = realloc(est->disp_ids, nova * sizeof(*novo));
+        if (!novo) return -1;
+        est->disp_ids = novo;
+        est->disp_cap_ids = nova;
+    }
+    snprintf(est->disp_ids[est->disp_n_ids], sizeof(est->disp_ids[0]), "%s", id);
+    est->disp_n_ids++;
+
+    est->resumo_disp.total++;
+    if (vigente) est->resumo_disp.vigentes++;
+    fprintf(est->out_disp, "%s\t%s\t%s\t%s\t%s\t%d\t", est->disp_parte, est->disp_cod, id, tipo, rotulo,
+            vigente ? 1 : 0);
+    for (const char *p = texto; *p; ++p) {
+        fputc((*p == '\t' || *p == '\r' || *p == '\n') ? ' ' : *p, est->out_disp);
+    }
+    fputc('\n', est->out_disp);
+    return 0;
+}
+
+static int disp_iniciar_artigo(EstadoParser *est, const Cf88ArtigoIndice *art, const char *bloco) {
+    snprintf(est->disp_parte, sizeof(est->disp_parte), "%s",
+             art->parte == CF88_PARTE_ADCT ? "adct" : "permanente");
+    cf88_artigo_formatar(art, est->disp_cod);
+    if (art->sufixo) {
+        snprintf(est->disp_artigo, sizeof(est->disp_artigo), "art%u-%u", art->numero,
+                 (unsigned int)(art->sufixo - 'A' + 1));
+    } else {
+        snprintf(est->disp_artigo, sizeof(est->disp_artigo), "art%u", art->numero);
+    }
+    snprintf(est->disp_par, sizeof(est->disp_par), "cpt");
+    est->disp_inc[0] = '\0';
+    est->disp_artigo_vigente = art->vigente;
+    est->disp_par_vigente = art->vigente;
+    est->disp_inc_vigente = art->vigente;
+    est->disp_n_ids = 0u;
+
+    char id[128];
+    snprintf(id, sizeof(id), "%s_cpt", est->disp_artigo);
+    return disp_emitir(est, id, "caput", "caput", art->vigente, bloco);
+}
+
+static int disp_paragrafo(EstadoParser *est, const char *bloco) {
+    char rel[32], rotulo[32], id[128];
+    const char *resto = NULL;
+    if (!parse_rotulo_paragrafo(bloco, rel, rotulo, &resto)) {
+        est->resumo_disp.nao_identificados++;
+        disp_registrar_problema(est, "paragrafo sem rotulo", bloco);
+        return 0;
+    }
+    snprintf(est->disp_par, sizeof(est->disp_par), "%s", rel);
+    est->disp_inc[0] = '\0';
+    est->disp_par_vigente = est->disp_artigo_vigente && !dispositivo_revogado(resto);
+    est->disp_inc_vigente = est->disp_par_vigente;
+    snprintf(id, sizeof(id), "%s_%s", est->disp_artigo, est->disp_par);
+    return disp_emitir(est, id, "paragrafo", rotulo, est->disp_par_vigente, bloco);
+}
+
+static int disp_inciso(EstadoParser *est, const char *bloco) {
+    char rel[32], rotulo[32], id[128];
+    const char *resto = NULL;
+    if (!parse_rotulo_inciso(bloco, rel, rotulo, &resto)) {
+        est->resumo_disp.nao_identificados++;
+        disp_registrar_problema(est, "inciso sem rotulo", bloco);
+        return 0;
+    }
+    snprintf(est->disp_inc, sizeof(est->disp_inc), "%s", rel);
+    est->disp_inc_vigente = est->disp_par_vigente && !dispositivo_revogado(resto);
+    snprintf(id, sizeof(id), "%s_%s_%s", est->disp_artigo, est->disp_par, est->disp_inc);
+    return disp_emitir(est, id, "inciso", rotulo, est->disp_inc_vigente, bloco);
+}
+
+static int disp_alinea(EstadoParser *est, const char *bloco) {
+    char id[128], rotulo[32];
+    unsigned int ordem = (unsigned int)(bloco[0] - 'a' + 1);
+    copiar_rotulo(rotulo, bloco, 1u);
+    const char *resto = bloco + 2;
+    while (*resto == ' ') ++resto;
+    int pai_vigente = est->disp_inc[0] ? est->disp_inc_vigente : est->disp_par_vigente;
+    int vigente = pai_vigente && !dispositivo_revogado(resto);
+    if (est->disp_inc[0]) {
+        snprintf(id, sizeof(id), "%s_%s_%s_ali%u", est->disp_artigo, est->disp_par, est->disp_inc, ordem);
+    } else {
+        snprintf(id, sizeof(id), "%s_%s_ali%u", est->disp_artigo, est->disp_par, ordem);
+    }
+    return disp_emitir(est, id, "alinea", rotulo, vigente, bloco);
+}
+
 static int processar_bloco(EstadoParser *est, Cf88IndiceOficial *idx, const char *bloco, FILE *out_texto) {
     if (out_texto) {
         fprintf(out_texto, "%s\n", bloco);
@@ -560,6 +807,9 @@ static int processar_bloco(EstadoParser *est, Cf88IndiceOficial *idx, const char
         }
         est->tem_artigo_atual = 1;
         est->idx_artigo_atual = idx->n_artigos - 1u;
+        if (est->out_disp && disp_iniciar_artigo(est, &art, bloco) != 0) {
+            return -1;
+        }
         return 0;
     }
 
@@ -571,12 +821,19 @@ static int processar_bloco(EstadoParser *est, Cf88IndiceOficial *idx, const char
         if (ec_bloco > atual->ec_ref) {
             atual->ec_ref = ec_bloco;
         }
+        int rc_disp = 0;
         if (e_paragrafo_inicio(bloco)) {
             atual->paragrafos++;
+            if (est->out_disp) rc_disp = disp_paragrafo(est, bloco);
         } else if (e_inciso_inicio(bloco)) {
             atual->incisos++;
+            if (est->out_disp) rc_disp = disp_inciso(est, bloco);
         } else if (e_alinea_inicio(bloco)) {
             atual->alineas++;
+            if (est->out_disp) rc_disp = disp_alinea(est, bloco);
+        }
+        if (rc_disp != 0) {
+            return -1;
         }
     }
 
@@ -589,10 +846,45 @@ int cf88_extrair_html_buffer(
     Cf88IndiceOficial *idx,
     FILE *out_texto
 ) {
-    StrBuf bloco = {0};
+    return cf88_extrair_html_dispositivos(html, tamanho, idx, out_texto, NULL, NULL);
+}
+
+static int extrair_com_estado(
+    const unsigned char *html,
+    size_t tamanho,
+    Cf88IndiceOficial *idx,
+    FILE *out_texto,
+    EstadoParser *pest
+);
+
+int cf88_extrair_html_dispositivos(
+    const unsigned char *html,
+    size_t tamanho,
+    Cf88IndiceOficial *idx,
+    FILE *out_texto,
+    FILE *out_dispositivos,
+    Cf88ResumoDispositivos *out_resumo
+) {
     EstadoParser est;
     memset(&est, 0, sizeof(est));
     est.parte = CF88_PARTE_PERMANENTE;
+    est.out_disp = out_dispositivos;
+    int rc = extrair_com_estado(html, tamanho, idx, out_texto, &est);
+    free(est.disp_ids);
+    if (out_resumo) {
+        *out_resumo = est.resumo_disp;
+    }
+    return rc;
+}
+
+static int extrair_com_estado(
+    const unsigned char *html,
+    size_t tamanho,
+    Cf88IndiceOficial *idx,
+    FILE *out_texto,
+    EstadoParser *pest
+) {
+    StrBuf bloco = {0};
 
     int nivel_ignorado = 0;
     size_t i = 0u;
@@ -660,7 +952,7 @@ int cf88_extrair_html_buffer(
             if (nivel_ignorado == 0 && tag_e_bloco(nome_tag)) {
                 sb_trim_fim(&bloco);
                 if (bloco.len > 0u) {
-                    if (processar_bloco(&est, idx, bloco.dados, out_texto) != 0) {
+                    if (processar_bloco(pest, idx, bloco.dados, out_texto) != 0) {
                         free(bloco.dados);
                         return -1;
                     }
@@ -696,7 +988,7 @@ int cf88_extrair_html_buffer(
 
     sb_trim_fim(&bloco);
     if (bloco.len > 0u) {
-        if (processar_bloco(&est, idx, bloco.dados, out_texto) != 0) {
+        if (processar_bloco(pest, idx, bloco.dados, out_texto) != 0) {
             free(bloco.dados);
             return -1;
         }
@@ -906,6 +1198,49 @@ int cf88_indice_revogar(
         return 0;
     }
     return -1;
+}
+
+int cf88_indice_artigo_vigente(const Cf88IndiceOficial *idx, Cf88Parte parte, const char *codigo) {
+    if (!idx || !codigo) return -1;
+    for (size_t i = 0u; i < idx->n_artigos; ++i) {
+        const Cf88ArtigoIndice *a = &idx->artigos[i];
+        if (a->parte != parte) continue;
+        char cod[32];
+        cf88_artigo_formatar(a, cod);
+        if (strcmp(cod, codigo) == 0) return a->vigente ? 1 : 0;
+    }
+    return -1;
+}
+
+int cf88_dispositivo_ajustar_vigencia(char *linha, const Cf88IndiceOficial *idx) {
+    char *col[7];
+    size_t n = 0u;
+    char *p = linha;
+    col[n++] = p;
+    while (n < 7u && (p = strchr(p, '\t')) != NULL) {
+        col[n++] = ++p;
+    }
+    if (n != 7u) return -1;
+    char artigo[32];
+    size_t tam_art = (size_t)(col[2] - col[1] - 1);
+    if (tam_art == 0u || tam_art >= sizeof(artigo)) return -1;
+    memcpy(artigo, col[1], tam_art);
+    artigo[tam_art] = '\0';
+    Cf88Parte parte;
+    if (strncmp(col[0], "adct\t", 5u) == 0) {
+        parte = CF88_PARTE_ADCT;
+    } else if (strncmp(col[0], "permanente\t", 11u) == 0) {
+        parte = CF88_PARTE_PERMANENTE;
+    } else {
+        return -1;
+    }
+    int vig = cf88_indice_artigo_vigente(idx, parte, artigo);
+    if (vig < 0) return -1;
+    if (vig == 0 && col[5][0] == '1' && col[5][1] == '\t') {
+        col[5][0] = '0';
+        return 1;
+    }
+    return 0;
 }
 
 static int item_de_enumeracao(const char *inicio, const char *pos, size_t len) {

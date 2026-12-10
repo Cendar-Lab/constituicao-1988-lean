@@ -23,7 +23,9 @@ inductive CasaCongresso where
   | senadoFederal
   deriving Repr, DecidableEq
 
-/-- Retorna a outra Casa no fluxo bicameral (Art. 65). -/
+/-- Retorna a outra Casa no fluxo bicameral (Art. 65).
+
+Dispositivos: `art65_cpt`. -/
 def CasaCongresso.outra : CasaCongresso → CasaCongresso
   | .camaraDeputados => .senadoFederal
   | .senadoFederal   => .camaraDeputados
@@ -92,20 +94,26 @@ def atingeTresQuintosDec (votosFavoraveis totalMembros : Nat) : Bool :=
 def atingeMaisDaMetade (favoraveis total : Nat) : Prop :=
   total > 0 ∧ favoraveis ≤ total ∧ 2 * favoraveis > total
 
-/-- Registro numérico de assinaturas de iniciativa popular num Estado (Art. 61, § 2º). -/
+/-- Registro numérico de assinaturas de iniciativa popular num Estado (Art. 61, § 2º).
+
+Dispositivos: `art61_par2`. -/
 structure ApoioEstadualIniciativaPopular where
   estadoId : String
   eleitoradoEstadual : Nat
   assinaturasValidas : Nat
   deriving Repr, DecidableEq
 
-/-- Verifica o piso de 0,3% (três décimos por cento) dos eleitores de um Estado (Art. 61, § 2º). -/
+/-- Verifica o piso de 0,3% (três décimos por cento) dos eleitores de um Estado (Art. 61, § 2º).
+
+Dispositivos: `art61_par2`. -/
 def apoioEstadualAtingeTresDecimosPorCento (a : ApoioEstadualIniciativaPopular) : Bool :=
   decide (a.eleitoradoEstadual > 0) &&
   decide (a.assinaturasValidas ≤ a.eleitoradoEstadual) &&
   decide (1000 * a.assinaturasValidas ≥ 3 * a.eleitoradoEstadual)
 
-/-- Verifica o piso de 1% do eleitorado nacional (Art. 61, § 2º). -/
+/-- Verifica o piso de 1% do eleitorado nacional (Art. 61, § 2º).
+
+Dispositivos: `art61_par2`. -/
 def atingeUmPorCentoNacional (assinaturasTotais eleitoradoNacional : Nat) : Prop :=
   eleitoradoNacional > 0 ∧
   assinaturasTotais ≤ eleitoradoNacional ∧

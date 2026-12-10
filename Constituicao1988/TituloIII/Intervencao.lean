@@ -129,6 +129,8 @@ theorem intervencao_ordem_publica_exige_submissao_24h (d : DecretoIntervencaoFed
 Teorema inter-títulos (Art. 34 + Art. 36 → Art. 60, § 1º):
 estando em vigor uma intervenção federal válida, nenhuma Proposta de Emenda à Constituição
 pode ser validamente aprovada enquanto perdurar a intervenção.
+
+Dispositivos: `art60_par1`.
 -/
 theorem intervencao_federal_vigente_bloqueia_emenda_constitucional
     (t : TramitacaoPEC)
