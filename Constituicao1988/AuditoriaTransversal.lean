@@ -33,7 +33,8 @@ que conectam o Núcleo Normativo, todos os nove Títulos da Parte Permanente (27
 2. **Caracterização exata (`↔`) do Poder Reformador (Art. 60 + Títulos I, II, III, IV e V):**
    limites circunstanciais (Intervenção Federal, Estado de Defesa, Estado de Sítio) e limites
    materiais (as 4 Cláusulas Pétreas);
-3. **Escada universal dos 7 quóruns constitucionais (Títulos III, IV, VIII e ADCT):**
+3. **Escada universal de 7 quóruns (Títulos III, IV e VIII; o de 1/5 era do ADCT, art. 114,
+   revogado pela EC 126/2022):**
    `2/3 → 3/5 → maioria absoluta → 2/5 → 1/3 → 1/5 → 1/10`, provada para todo `votos` e `total`;
 4. **Monotonicidade universal de escalas constitucionais (Títulos III e IV):**
    - fórmula de Deputados Estaduais (Art. 27 ↔ Art. 45);
@@ -182,7 +183,7 @@ theorem quatro_clausulas_petreas_protegidas_transversalmente
   · exact art2_separacao_protegida_contra_pec pec hSep
   · exact direitos_individuais_art5_protegidos_como_clausula_petrea pec hDir
 
--- === 3. Escada universal dos 7 quóruns constitucionais ===
+-- === 3. Escada universal de 7 quóruns (6 vigentes e o de 1/5, do ADCT 114 revogado) ===
 
 /-- Dois terços (Arts. 29, 51 I, 52 PU, 103-A, 105 § 2º) implica sempre três quintos (Art. 60 § 2º). -/
 theorem doisTercos_implica_tresQuintos {v t : Nat}
@@ -191,10 +192,11 @@ theorem doisTercos_implica_tresQuintos {v t : Nat}
   exact ⟨ht, hle, by omega⟩
 
 /--
-Escada universal dos 7 quóruns constitucionais da CF/88 (para **todo** `v` e **todo** `t`):
+Escada universal de 7 quóruns da CF/88 (para **todo** `v` e **todo** `t`):
 atingir 2/3 (impeachment/Súmula Vinculante/Lei Orgânica) implica simultaneamente atingir
 3/5 (PEC/Tratado DH), maioria absoluta (LC/Estado de Defesa/Sítio/veto), 2/5 (radiodifusão),
-1/3 (CPI/iniciativa PEC), 1/5 (ADCT Art. 114) e 1/10 (recurso de comissão Art. 58 § 2º I).
+1/3 (CPI/iniciativa PEC), 1/5 e 1/10 (recurso de comissão Art. 58 § 2º I). O degrau de 1/5 era
+o quórum do ADCT, art. 114, revogado pela EC 126/2022; nenhum dispositivo vigente o usa.
 -/
 theorem escada_universal_sete_quoruns_cf88 {v t : Nat}
     (h23 : atingeDoisTerco v t) :

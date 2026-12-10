@@ -34,4 +34,13 @@ example (t : TramitacaoPEC) (n : Nat) :
 #guard destinoAposRevisaoArt65 .aprovouComEmendas == .retornarACasaIniciadora
 #guard !vetoParcialValidoArt66P2 .trechoOuPalavraIsolada
 #guard !resultaEmSancaoArt66 (.vetoTotal .inconstitucionalidade 10)
+
+-- Art. 66, § 5º: o veto só cai com maioria absoluta em cada Casa; sobra numa Casa não compensa a outra.
+#guard desfechoApreciacaoVetoArt66P5 513 513 40 81 == .vetoMantido
+#guard desfechoApreciacaoVetoArt66P5 256 513 81 81 == .vetoMantido
+
+-- Art. 68, caput: quem não é o Presidente não pede delegação, ainda que o resto do ato esteja certo.
+example (d : DelegacaoLegislativa) (h : d.solicitante = .cidadaosIniciativaPopular) :
+    delegacaoValidaArt68 d = false := by
+  simp [delegacaoValidaArt68, pedidoDelegacaoValidoArt68, h]
 end Teste.Processo6069

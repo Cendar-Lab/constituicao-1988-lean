@@ -57,6 +57,9 @@ def vetoSobrestaPautaArt66P6 (diasDesdeRecebimento : Nat) : Bool := ...
 - **Conferência:** o inventário falha se um identificador não existir na lista ou se o parágrafo vier vazio. Ele grava,
   por dispositivo, quantas definições, teoremas, verificações e conjecturas o citam, e a situação: `com teorema`,
   `com definição`, `só verificação` ou `sem declaração`.
+- **Recortes travados:** nos artigos de `recortesTravados` (em `ferramentas/lean/Inventario.lean`; hoje os arts. 59
+  a 69), todo dispositivo vigente precisa ser citado por ao menos uma definição ou tipo, senão o inventário falha.
+  Citação só em teorema não basta. A lista só cresce, quando outro recorte fechar a representação.
 - **Alcance em 10/12/2026:** marcados os arts. 59 a 69, onde quer que estejam formalizados (inclusive teoremas
   transversais de outros títulos). Os demais artigos entram nos incrementos seguintes; até lá, uma declaração fora
   desse recorte pode ter docstring sem o parágrafo.
@@ -137,7 +140,8 @@ sinal de que "entre a e b" inclui os extremos.
 - **Inventário:** `bash scripts/inventario.sh` imprime o resumo e grava dois TSVs: o de declarações (`classe`, `nome`,
   `modulo`, `detalhe`, `dependencias`) e o de cobertura por dispositivo (`CF88_DISPOSITIVOS_TSV`). Falha se algum
   teorema depender de axioma fora de `propext`, `Quot.sound` e `Classical.choice`, ou se alguma citação de dispositivo
-  não existir. Roda no `ci.sh` (etapa 5) desde 10/12/2026.
+  não existir. Também falha se um dispositivo vigente de um recorte travado (`recortesTravados`; hoje os arts. 59
+  a 69) não for citado por ao menos uma definição ou tipo. Roda no `ci.sh` (etapa 5) desde 10/12/2026.
 - **Blueprint:** o `leanblueprint` foi descartado porque exige Python. Verso Blueprint e LeanArchitect são escritos
   em Lean, mas em 10/12/2026 seguiam a linha 4.37. Avaliar mais tarde como pacote Lake separado, sem mexer no núcleo.
   O inventário já entrega o grafo de dependências em TSV.

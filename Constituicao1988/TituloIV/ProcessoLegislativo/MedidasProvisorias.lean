@@ -126,7 +126,7 @@ structure MedidaProvisoria where
   pressupostosAtendidos : Bool -- juízo prévio do § 5º (parametrizado explicitamente)
   parecerComissaoMista : Bool  -- exigência do § 9º
   casaInicio : CasaCongresso   -- exigência do § 8º (Câmara dos Deputados)
-  diasUteisDeContagemForaRecesso : Nat
+  diasForaRecesso : Nat        -- §§ 3º e 4º: dias corridos desde a publicação, sem o recesso
   prorrogadaUmaVez : Bool
   projetoLeiConversaoAprovadoPendenteSancao : Bool
   deriving Repr, DecidableEq
@@ -164,7 +164,7 @@ def mpSobrestaPauta (diasForaRecesso : Nat) : Bool :=
 Dispositivos: `art62_par3`, `art62_par4`, `art62_par7`, `art62_par12`. -/
 def mpMantemVigencia (mp : MedidaProvisoria) : Bool :=
   mp.projetoLeiConversaoAprovadoPendenteSancao ||
-  decide (mp.diasUteisDeContagemForaRecesso ≤ prazoLimiteVigenciaMP mp.prorrogadaUmaVez)
+  decide (mp.diasForaRecesso ≤ prazoLimiteVigenciaMP mp.prorrogadaUmaVez)
 
 /--
 Art. 62, § 11: não editado o decreto legislativo em até 60 dias após rejeição ou perda de eficácia,
@@ -270,7 +270,7 @@ private def mpExemploValida : MedidaProvisoria :=
   , pressupostosAtendidos := true
   , parecerComissaoMista := true
   , casaInicio := .camaraDeputados
-  , diasUteisDeContagemForaRecesso := 30
+  , diasForaRecesso := 30
   , prorrogadaUmaVez := false
   , projetoLeiConversaoAprovadoPendenteSancao := false
   }
