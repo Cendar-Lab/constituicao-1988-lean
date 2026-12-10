@@ -1,14 +1,17 @@
 -- Biblioteca raiz da formalização da Constituição Federal de 1988 em Lean 4.
--- Re-exporta o núcleo normativo, todos os nove Títulos, o ADCT e a auditoria transversal.
+-- Re-exporta o núcleo normativo, todos os nove Títulos, o ADCT, a auditoria transversal
+-- e o catálogo de conjecturas (docs/10-definicoes-teoremas-provas-conjecturas.md).
 import Constituicao1988.Nucleo.Estrutura
 import Constituicao1988.Nucleo.Deontica
 import Constituicao1988.Nucleo.ClausulasPetreas
+import Constituicao1988.Nucleo.Conjecturas
 import Constituicao1988.TituloI.PrincipiosFundamentais
 import Constituicao1988.TituloII.DireitosEGarantiasIndividuais
 import Constituicao1988.TituloII.DireitosSociais
 import Constituicao1988.TituloII.NacionalidadeEDireitosPoliticos
 import Constituicao1988.TituloIII.FederacaoECompetencias
 import Constituicao1988.TituloIII.EntesFederados
+import Constituicao1988.TituloIII.FaixasArt29A
 import Constituicao1988.TituloIII.Intervencao
 import Constituicao1988.TituloIII.AdministracaoPublica
 import Constituicao1988.TituloIV.ProcessoLegislativo.Quoruns
@@ -16,6 +19,7 @@ import Constituicao1988.TituloIV.ProcessoLegislativo.DisposicaoGeral
 import Constituicao1988.TituloIV.ProcessoLegislativo.EmendaConstitucional
 import Constituicao1988.TituloIV.ProcessoLegislativo.MedidasProvisorias
 import Constituicao1988.TituloIV.ProcessoLegislativo.Leis
+import Constituicao1988.TituloIV.ProcessoLegislativo.PoderReformador
 import Constituicao1988.TituloIV.PoderLegislativoETCU
 import Constituicao1988.TituloIV.PoderExecutivo
 import Constituicao1988.TituloIV.PoderJudiciario
@@ -29,3 +33,4 @@ import Constituicao1988.TituloIX.DisposicoesGerais
 import Constituicao1988.ADCT.DisposicoesTransitorias
 import Constituicao1988.EvolucaoDiacronica
 import Constituicao1988.AuditoriaTransversal
+import Constituicao1988.CatalogoConjecturas
