@@ -39,19 +39,27 @@ open Constituicao1988.TituloIV.ProcessoLegislativo
 /--
 **Definição 1 (estado reformável).** Recorte do texto relevante para o poder reformador:
 para cada núcleo do § 4º, se o núcleo vigora no texto e se o § 4º ainda o protege.
+
+Dispositivos: `art60_par4`.
 -/
 structure EstadoReforma where
   vigora : ClausulaPetrea → Bool
   protegido : ClausulaPetrea → Bool
 
 /-- **Definição 2 (estado de 1988).** Os quatro núcleos vigoram e estão protegidos (redação
-original do § 4º, mantida até a EC 142). -/
+original do § 4º, mantida até a EC 142).
+
+Dispositivos: `art60_par4`.
+-/
 def estadoCF88 : EstadoReforma where
   vigora := fun _ => true
   protegido := fun _ => true
 
 /-- **Definição 3 (efeito de uma emenda).** Para cada núcleo: se a emenda o abole e se a
-emenda o retira do rol do § 4º. -/
+emenda o retira do rol do § 4º.
+
+Dispositivos: `art60_par4`.
+-/
 structure EfeitoEmenda where
   abole : ClausulaPetrea → Bool
   retiraDoRol : ClausulaPetrea → Bool
@@ -68,22 +76,33 @@ def aplicarTodas : EstadoReforma → List EfeitoEmenda → EstadoReforma
   | s, e :: es => aplicarTodas (aplicar s e) es
 
 /-- **Definição 5 (leitura do § 4º).** Critério que diz, em cada estado, se a proposta pode ser
-objeto de deliberação. -/
+objeto de deliberação.
+
+Dispositivos: `art60_par4`.
+-/
 abbrev Leitura := EstadoReforma → EfeitoEmenda → Prop
 
 /-- **Definição 6 (leitura literal).** Só é barrada a emenda que abole núcleo ainda protegido.
-Retirar o núcleo do rol não conta, por si, como tendente a aboli-lo. -/
+Retirar o núcleo do rol não conta, por si, como tendente a aboli-lo.
+
+Dispositivos: `art60_par4`.
+-/
 def leituraLiteral : Leitura :=
   fun s e => ∀ c, s.protegido c = true → e.abole c = false
 
 /-- **Definição 7 (hipótese interpretativa: limite implícito).** Também é barrada a emenda que
 retira do rol um núcleo protegido: o próprio § 4º fica fora do alcance do poder reformador.
 Leitura associada, na doutrina brasileira, aos limites materiais implícitos do poder de reforma.
-O texto não a enuncia; por isso ela é hipótese, não regra. -/
+O texto não a enuncia; por isso ela é hipótese, não regra.
+
+Dispositivos: `art60_par4`.
+-/
 def leituraLimiteImplicito : Leitura :=
   fun s e => ∀ c, s.protegido c = true → e.abole c = false ∧ e.retiraDoRol c = false
 
-/-- Sequência admissível: cada emenda é admissível no estado em que é votada. -/
+/-- Sequência admissível: cada emenda é admissível no estado em que é votada.
+
+Dispositivos: `art60_par4`. -/
 def sequenciaAdmissivel (L : Leitura) : EstadoReforma → List EfeitoEmenda → Prop
   | _, [] => True
   | s, e :: es => L s e ∧ sequenciaAdmissivel L (aplicar s e) es
@@ -107,13 +126,18 @@ def abolirFederacao : EfeitoEmenda where
 
 /-! ## Teoremas -/
 
-/-- **Lema 1.** A leitura do limite implícito é mais exigente que a literal. -/
+/-- **Lema 1.** A leitura do limite implícito é mais exigente que a literal.
+
+Dispositivos: `art60_par4`. -/
 theorem limiteImplicito_implica_literal (s : EstadoReforma) (e : EfeitoEmenda)
     (h : leituraLimiteImplicito s e) : leituraLiteral s e :=
   fun c hc => (h c hc).1
 
 /-- **Lema 2 (não-vacuidade).** As duas leituras admitem alguma emenda e barram alguma emenda:
-nenhuma das duas é trivialmente verdadeira ou falsa. -/
+nenhuma das duas é trivialmente verdadeira ou falsa.
+
+Dispositivos: `art60_par4`.
+-/
 theorem leituras_nao_vacuas :
     leituraLimiteImplicito estadoCF88 emendaNeutra ∧
     leituraLiteral estadoCF88 retirarFederacaoDoRol ∧
@@ -132,6 +156,9 @@ theorem leituras_nao_vacuas :
 admissível abole um núcleo.
 
 *Prova.* Em 1988 todo núcleo está protegido; a leitura literal barra abolir núcleo protegido.
+
+Dispositivos: `art60_par4`, `art60_par4_inc1`, `art60_par4_inc2`, `art60_par4_inc3`,
+`art60_par4_inc4`.
 -/
 theorem uma_emenda_nao_abole (e : EfeitoEmenda) (h : leituraLiteral estadoCF88 e)
     (c : ClausulaPetrea) : (aplicar estadoCF88 e).vigora c = true := by
@@ -144,6 +171,8 @@ votada, abolem a forma federativa de Estado.
 
 *Prova.* Testemunha explícita: `retirarFederacaoDoRol` e depois `abolirFederacao`. A primeira não
 abole nada. Depois dela a Federação deixa de estar protegida, e a segunda só abole a Federação.
+
+Dispositivos: `art60_par4`, `art60_par4_inc1`.
 -/
 theorem dupla_revisao_literal :
     sequenciaAdmissivel leituraLiteral estadoCF88 [retirarFederacaoDoRol, abolirFederacao] ∧
@@ -161,6 +190,8 @@ do limite implícito, um núcleo protegido e vigente continua protegido e vigent
 
 *Prova.* Indução na sequência. Em cada passo a leitura barra abolir e retirar do rol o núcleo
 protegido, então as duas marcas se mantêm no estado seguinte.
+
+Dispositivos: `art60_par4`.
 -/
 theorem invariancia_limite_implicito :
     ∀ (es : List EfeitoEmenda) (s : EstadoReforma) (c : ClausulaPetrea),
@@ -175,7 +206,11 @@ theorem invariancia_limite_implicito :
       exact invariancia_limite_implicito es (aplicar s e) c hes hp' hv'
 
 /-- **Corolário 3.1.** Sob o limite implícito, nenhuma sequência admissível de emendas abole,
-a partir de 1988, qualquer dos quatro núcleos do § 4º. -/
+a partir de 1988, qualquer dos quatro núcleos do § 4º.
+
+Dispositivos: `art60_par4`, `art60_par4_inc1`, `art60_par4_inc2`, `art60_par4_inc3`,
+`art60_par4_inc4`.
+-/
 theorem nucleos_perpetuos_limite_implicito (es : List EfeitoEmenda)
     (h : sequenciaAdmissivel leituraLimiteImplicito estadoCF88 es) (c : ClausulaPetrea) :
     (aplicarTodas estadoCF88 es).vigora c = true :=
@@ -184,12 +219,17 @@ theorem nucleos_perpetuos_limite_implicito (es : List EfeitoEmenda)
 /-! ## Enunciados de conjecturas (registradas em `Constituicao1988.Catalogo`) -/
 
 /-- Enunciado da conjectura C-01: na leitura literal, toda sequência admissível preserva a
-forma federativa. -/
+forma federativa.
+
+Dispositivos: `art60_par4`, `art60_par4_inc1`.
+-/
 def invarianciaLiteral : Prop :=
   ∀ es : List EfeitoEmenda, sequenciaAdmissivel leituraLiteral estadoCF88 es →
     (aplicarTodas estadoCF88 es).vigora .formaFederativaEstado = true
 
-/-- **Teorema 4 (refutação de C-01).** Segue do Teorema 2. -/
+/-- **Teorema 4 (refutação de C-01).** Segue do Teorema 2.
+
+Dispositivos: `art60_par4`, `art60_par4_inc1`. -/
 theorem invarianciaLiteral_falsa : ¬ invarianciaLiteral := by
   intro h
   have hdup := dupla_revisao_literal
@@ -198,12 +238,18 @@ theorem invarianciaLiteral_falsa : ¬ invarianciaLiteral := by
   cases hv
 
 /-- Enunciado da conjectura C-02: sob o limite implícito, toda sequência admissível preserva os
-quatro núcleos. -/
+quatro núcleos.
+
+Dispositivos: `art60_par4`, `art60_par4_inc1`, `art60_par4_inc2`, `art60_par4_inc3`,
+`art60_par4_inc4`.
+-/
 def invarianciaLimiteImplicito : Prop :=
   ∀ (es : List EfeitoEmenda) (c : ClausulaPetrea),
     sequenciaAdmissivel leituraLimiteImplicito estadoCF88 es →
     (aplicarTodas estadoCF88 es).vigora c = true
 
+/-- Dispositivos: `art60_par4`, `art60_par4_inc1`, `art60_par4_inc2`, `art60_par4_inc3`,
+`art60_par4_inc4`. -/
 theorem invarianciaLimiteImplicito_verdadeira : invarianciaLimiteImplicito :=
   fun es c h => nucleos_perpetuos_limite_implicito es h c
 
@@ -214,6 +260,8 @@ um núcleo exige retirá-lo antes do rol: a dupla revisão é necessária, não 
 
 Plano de prova: indução na sequência, generalizando o estado, com o lema de que a proteção,
 uma vez perdida, não volta (`aplicar` só desliga `protegido`).
+
+Dispositivos: `art60_par4`.
 -/
 def precedenciaDaRetirada : Prop :=
   ∀ (es : List EfeitoEmenda) (c : ClausulaPetrea),
@@ -230,7 +278,10 @@ def votacaoMaioriaAbsolutaSemTresQuintos : VotacaoBicameralPEC :=
 
 /-- Enunciado da conjectura C-04: o rito de emenda exige estritamente mais que o de lei
 complementar. Toda aprovação de PEC alcança, no primeiro turno de cada Casa, a maioria absoluta
-do Art. 69; e há votação com maioria absoluta nas duas Casas sem os três quintos do Art. 60, § 2º. -/
+do Art. 69; e há votação com maioria absoluta nas duas Casas sem os três quintos do Art. 60, § 2º.
+
+Dispositivos: `art60_par2`, `art69_cpt`.
+-/
 def rigidezEstrita : Prop :=
   (∀ v : VotacaoBicameralPEC, aprovadaBicameralPEC v →
       aprovadaLeiComplementarArt69 v.votosCamaraTurno1 v.totalDeputados
@@ -245,6 +296,8 @@ def rigidezEstrita : Prop :=
 
 *Prova.* Primeira parte: três quintos implicam maioria absoluta (`tresQuintos_implica_maioriaAbsoluta`).
 Segunda parte: 257/513 e 41/81 alcançam a maioria absoluta, mas 5 × 257 = 1.285 < 3 × 513 = 1.539.
+
+Dispositivos: `art60_par2`, `art69_cpt`.
 -/
 theorem rigidez_estrita : rigidezEstrita := by
   refine ⟨fun v h => ⟨tresQuintos_implica_maioriaAbsoluta h.1,

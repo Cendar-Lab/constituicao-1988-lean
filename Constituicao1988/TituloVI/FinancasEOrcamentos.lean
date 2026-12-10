@@ -175,7 +175,9 @@ theorem precatorios_meta_primaria_ec136_trajetoria :
     percentualPrecatoriosMetaPrimariaArt165P21 2036 = 100 :=
   ⟨rfl, rfl, rfl, rfl⟩
 
-/-- Ligação inter-títulos (Art. 167, § 3º ↔ Art. 62, § 1º, I, "d"): crédito extraordinário regular é admissível em MP; crédito comum é vedado. -/
+/-- Ligação inter-títulos (Art. 167, § 3º ↔ Art. 62, § 1º, I, "d"): crédito extraordinário regular é admissível em MP; crédito comum é vedado.
+
+Dispositivos: `art62_par1_inc1_ali4`. -/
 theorem credito_extraordinario_coerencia_art167P3_art62P1Id (c : CreditoExtraordinarioArt167P3) :
     materiaVedadaMP (.orcamentoPpaLdoCreditos (creditoExtraordinarioAdmissivelArt167P3 c)) = false ↔
     (c.imprevisivel = true ∧ c.urgente = true) := by

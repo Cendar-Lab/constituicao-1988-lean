@@ -209,6 +209,23 @@ static void testar_revogacoes_sem_nota(void) {
     VERIFICAR(cf88_indice_revogar(&idx, CF88_PARTE_PERMANENTE, "113", 126u, "x") == -1,
               "a parte permanente nao e confundida com o ADCT");
     VERIFICAR(idx.artigos[0].vigente == 1, "o art. 111 permanente segue vigente");
+    VERIFICAR(cf88_indice_artigo_vigente(&idx, CF88_PARTE_ADCT, "111-A") == 0, "consulta: 111-A revogado");
+    VERIFICAR(cf88_indice_artigo_vigente(&idx, CF88_PARTE_ADCT, "113") == 1, "consulta: 113 do ADCT vigente");
+    VERIFICAR(cf88_indice_artigo_vigente(&idx, CF88_PARTE_PERMANENTE, "111") == 1,
+              "consulta: 111 permanente vigente");
+    VERIFICAR(cf88_indice_artigo_vigente(&idx, CF88_PARTE_ADCT, "999") == -1, "consulta: artigo inexistente");
+    char l1[] = "adct\t111-A\tart111-1_cpt\tcaput\tcaput\t1\tArt. 111-A. Texto.";
+    VERIFICAR(cf88_dispositivo_ajustar_vigencia(l1, &idx) == 1 && strstr(l1, "\t0\tArt. 111-A") != NULL,
+              "dispositivo de artigo revogado sai como nao vigente");
+    char l2[] = "adct\t113\tart113_cpt\tcaput\tcaput\t1\tArt. 113. Controle.";
+    VERIFICAR(cf88_dispositivo_ajustar_vigencia(l2, &idx) == 0 && strstr(l2, "\t1\tArt. 113") != NULL,
+              "dispositivo de artigo vigente nao muda");
+    char l3[] = "permanente\t111\tart111_cpt\tcaput\tcaput\t1\tArt. 111.";
+    VERIFICAR(cf88_dispositivo_ajustar_vigencia(l3, &idx) == 0, "o 111 permanente nao herda a revogacao do ADCT");
+    char l4[] = "adct\t999\tart999_cpt\tcaput\tcaput\t1\tx";
+    VERIFICAR(cf88_dispositivo_ajustar_vigencia(l4, &idx) == -1, "artigo fora do indice e erro");
+    char l5[] = "adct\t111-A\tsem colunas";
+    VERIFICAR(cf88_dispositivo_ajustar_vigencia(l5, &idx) == -1, "linha fora do formato e erro");
     cf88_indice_liberar(&idx);
 
     const char *ec =
@@ -271,6 +288,113 @@ static void testar_ec_de_inclusao(void) {
     }
     cf88_indice_liberar(&b);
     cf88_indice_liberar(&a);
+}
+
+/* Le todo o conteudo de um FILE* temporario para um buffer terminado em '\0'. */
+static char *ler_tmpfile(FILE *f) {
+    if (fseek(f, 0, SEEK_END) != 0) return NULL;
+    long tam = ftell(f);
+    if (tam < 0) return NULL;
+    rewind(f);
+    char *buf = (char *)malloc((size_t)tam + 1u);
+    if (!buf) return NULL;
+    size_t lidos = fread(buf, 1u, (size_t)tam, f);
+    buf[lidos] = '\0';
+    return buf;
+}
+
+static void testar_dispositivos_lexml(void) {
+    const char *html =
+        "<p>T&Iacute;TULO I</p>"
+        "<p>Art. 29-A. Caput com faixas:</p>"
+        "<p>I - primeiro;</p>"
+        "<p>XLVI-A - inciso com letra;</p>"
+        "<p>&sect; 1&ordm; Paragrafo um:</p>"
+        "<p>a) alinea direta;</p>"
+        "<p>&sect; 4&ordm;-A. Paragrafo com letra.</p>"
+        "<p>&sect; 10. Paragrafo dez:</p>"
+        "<p>II - (Inciso acrescido pela Emenda Constitucional n&ordm; 86, de 2015, "
+        "e revogado pela Emenda Constitucional n&ordm; 100, de 2019)</p>"
+        "<p>III - inciso vigente:</p>"
+        "<p>b) (Revogada pela Emenda Constitucional n&ordm; 40, de 2003)</p>"
+        "<p>Subse&ccedil;&atilde;o II</p>"
+        "<p>Art. 62. Caput.</p>"
+        "<p>&sect; 3&ordm; (Revogado pela Emenda Constitucional n&ordm; 1, de 1992)</p>"
+        "<p>&sect; s. sem numero</p>"
+        "<p>Par&aacute;grafo &uacute;nico. Unico.</p>"
+        "<h1>ATO DAS DISPOSI&Ccedil;&Otilde;ES CONSTITUCIONAIS TRANSIT&Oacute;RIAS</h1>"
+        "<p>Art. 1&ordm; Caput do ADCT.</p>"
+        "<p>I - inciso do ADCT;</p>"
+        "<p>I - inciso repetido;</p>";
+
+    /* Linhas esperadas, na ordem: parte, artigo, identificador, tipo, rotulo, vigente. */
+    const char *esperadas[] = {
+        "permanente\t29-A\tart29-1_cpt\tcaput\tcaput\t1\tArt. 29-A.",
+        "permanente\t29-A\tart29-1_cpt_inc1\tinciso\tI\t1\t",
+        "permanente\t29-A\tart29-1_cpt_inc46-1\tinciso\tXLVI-A\t1\t",
+        "permanente\t29-A\tart29-1_par1\tparagrafo\t\xC2\xA7 1\xC2\xBA\t1\t",
+        "permanente\t29-A\tart29-1_par1_ali1\talinea\ta\t1\t",
+        "permanente\t29-A\tart29-1_par4-1\tparagrafo\t\xC2\xA7 4\xC2\xBA-A\t1\t",
+        "permanente\t29-A\tart29-1_par10\tparagrafo\t\xC2\xA7 10\t1\t",
+        "permanente\t29-A\tart29-1_par10_inc2\tinciso\tII\t0\t",
+        "permanente\t29-A\tart29-1_par10_inc3\tinciso\tIII\t1\t",
+        "permanente\t29-A\tart29-1_par10_inc3_ali2\talinea\tb\t0\t",
+        "permanente\t62\tart62_cpt\tcaput\tcaput\t1\t",
+        "permanente\t62\tart62_par3\tparagrafo\t\xC2\xA7 3\xC2\xBA\t0\t",
+        "permanente\t62\tart62_par1u\tparagrafo\tPar\xC3\xA1grafo \xC3\xBAnico\t1\t",
+        "adct\t1\tart1_cpt\tcaput\tcaput\t1\t",
+        "adct\t1\tart1_cpt_inc1\tinciso\tI\t1\t",
+        "adct\t1\tart1_cpt_inc1\tinciso\tI\t1\t",
+    };
+    const size_t n_esperadas = sizeof(esperadas) / sizeof(esperadas[0]);
+
+    FILE *tmp = tmpfile();
+    VERIFICAR(tmp != NULL, "tmpfile para dispositivos");
+    if (!tmp) return;
+
+    Cf88IndiceOficial idx;
+    cf88_indice_init(&idx);
+    Cf88ResumoDispositivos r;
+    memset(&r, 0, sizeof(r));
+    VERIFICAR(cf88_extrair_html_dispositivos((const unsigned char *)html, strlen(html), &idx, NULL, tmp, &r) == 0,
+              "extracao de dispositivos executa sem erro");
+    VERIFICAR(r.total == n_esperadas, "um dispositivo por caput, paragrafo, inciso e alinea legiveis");
+    VERIFICAR(r.vigentes == n_esperadas - 3u, "tres dispositivos revogados (nota simples e composta)");
+    VERIFICAR(r.duplicados == 1u, "inciso repetido no mesmo artigo deve ser contado como duplicado");
+    VERIFICAR(r.nao_identificados == 1u, "paragrafo sem numero deve ser contado, nao inventado");
+
+    char *saida = ler_tmpfile(tmp);
+    VERIFICAR(saida != NULL, "leitura do TSV de dispositivos");
+    if (saida) {
+        const char *pos = saida;
+        for (size_t k = 0u; k < n_esperadas; ++k) {
+            const char *achado = strstr(pos, esperadas[k]);
+            VERIFICAR(achado != NULL && (achado == saida || achado[-1] == '\n'),
+                      "linha de dispositivo esperada, na ordem do texto");
+            if (achado) pos = achado + 1;
+        }
+        VERIFICAR(strstr(saida, "Subse") == NULL, "titulo de subsecao nao e dispositivo");
+        free(saida);
+    }
+    fclose(tmp);
+
+    /* A extracao de dispositivos nao altera o indice por artigo. */
+    Cf88IndiceOficial idx2;
+    cf88_indice_init(&idx2);
+    VERIFICAR(cf88_extrair_html_buffer((const unsigned char *)html, strlen(html), &idx2, NULL) == 0,
+              "indice sem dispositivos executa sem erro");
+    VERIFICAR(idx.n_artigos == idx2.n_artigos && idx.n_artigos == 3u, "mesmos artigos com ou sem dispositivos");
+    if (idx.n_artigos == 3u && idx2.n_artigos == 3u) {
+        for (size_t k = 0u; k < 3u; ++k) {
+            VERIFICAR(idx.artigos[k].paragrafos == idx2.artigos[k].paragrafos &&
+                      idx.artigos[k].incisos == idx2.artigos[k].incisos &&
+                      idx.artigos[k].alineas == idx2.artigos[k].alineas &&
+                      idx.artigos[k].vigente == idx2.artigos[k].vigente,
+                      "contagens do indice iguais com ou sem dispositivos");
+        }
+    }
+    cf88_indice_liberar(&idx2);
+    cf88_indice_liberar(&idx);
 }
 
 static void testar_parser_win1252(void) {
@@ -384,6 +508,7 @@ int main(void) {
     testar_notas_de_revogacao_adct();
     testar_revogacoes_sem_nota();
     testar_ec_de_inclusao();
+    testar_dispositivos_lexml();
     testar_parser_win1252();
     testar_auditor_manifesto_e_indice();
     testar_comparacao_diacronica_e_metricas();

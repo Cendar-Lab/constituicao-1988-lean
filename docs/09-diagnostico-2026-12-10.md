@@ -50,7 +50,7 @@ Teoremas por parte:
 
 | # | Fragilidade | Evidência | Encaminhamento |
 |---|---|---|---|
-| F1 | "100%" mede o índice, não o conteúdo | 385 de 428 artigos entram por etiqueta de faixa; o ADCT tem 8 verificações e nenhum teorema para 150 artigos. Após a consolidação: 382 por faixa; o ADCT ganhou 6 teoremas (arts. 3º, 6º e 10, PR #4) | Publicar as duas métricas lado a lado (cobertura do índice e profundidade do inventário) |
+| F1 | "100%" mede o índice, não o conteúdo | 385 de 428 artigos entram por etiqueta de faixa; o ADCT tem 8 verificações e nenhum teorema para 150 artigos. Após a consolidação: 382 por faixa; o ADCT ganhou 6 teoremas (arts. 3º, 6º e 10, PR #4) | Publicar as duas métricas lado a lado (cobertura do índice e profundidade do inventário). Desde 10/12/2026 o inventário também mede por dispositivo; arts. 59 a 69 no [doc 12](12-marco2-processo-legislativo.md) |
 | F2 | A ligação texto ↔ código é só comentário | Nenhuma checagem mecânica de que o trecho citado no código é igual à fonte travada | Onda 9: texto como dado e conferência de citação |
 | F3 | Ambiguidade resolvida em silêncio | Art. 29-A: 100.000 habitantes cabem nos incisos I e II; 8.000.001 não cabe em nenhum se "acima de" for estrito. `tetoDespesaCamaraPorMilArt29A` escolhe o inciso I e o VI sem declarar | Provado nesta entrega (`FaixasArt29A.lean`, C-05 a C-07); falta errata e decisão de leitura |
 | F4 | Verificação contada como teorema | 165 de 292 (57%) são cálculos fechados, como `155 + 45 = 200`. Após a consolidação: 176 de 325 (54%) | Inventário separa as duas classes; README passa a mostrar as duas |

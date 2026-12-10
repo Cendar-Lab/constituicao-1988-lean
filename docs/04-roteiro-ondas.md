@@ -75,7 +75,21 @@ O diagnóstico que fundamenta a ordem está em [09-diagnostico-2026-12-10.md](09
 - [x] Exemplos trabalhados: dupla revisão do art. 60, § 4º (`PoderReformador.lean`) e faixas do art. 29-A (`FaixasArt29A.lean`).
 - [x] Inventário em Lean (`ferramentas/lean/Inventario.lean`, `scripts/inventario.sh`): teoremas × verificações, dependências de prova, conjecturas e axiomas.
 
+### Marco 2, incremento 1 — medição por dispositivo (10/12/2026)
+- [x] `fontes/dispositivos.tsv`: 3.498 dispositivos (caput, parágrafos, incisos e alíneas) extraídos em C11 da fonte travada, com identificador LexML e vigência; o CI confere a reprodução byte a byte.
+- [x] Parágrafo `Dispositivos:` em 178 declarações que formalizam os arts. 59 a 69, inclusive teoremas transversais de outros títulos.
+- [x] Inventário no `ci.sh`: falha com citação inexistente e grava a cobertura por dispositivo. Linha de base dos arts. 59 a 69: 35 com teorema, 43 só definição, 3 sem declaração ([Marco 2](12-marco2-processo-legislativo.md)).
+
 ## Próximas etapas
+
+### Marcos (ordem do titular em 10/12/2026: 2 → 1 → 4 → 3)
+
+As ondas abaixo continuam valendo como lista de trabalho; os marcos dizem a ordem.
+
+- [ ] **Marco 2 — processo legislativo completo (arts. 59 a 69):** critério de pronto, linha de base e incrementos em [doc 12](12-marco2-processo-legislativo.md). Próximo: fechar os 3 dispositivos sem declaração e trancar a representação no CI.
+- [ ] **Marco 1 — achado real provado em Lean:** candidata principal é a pauta com várias travas (art. 62, § 6º; art. 64, § 2º; art. 66, § 6º). Precedentes a conferir antes de afirmar qualquer coisa: MS 27.931 e MS 31.816 no STF.
+- [ ] **Marco 4 — linha do tempo das emendas:** vigência por data (Onda 9), começando pelo art. 60, § 1º, contra as intervenções federais de 2018 (RJ e RR) e de 2023 (DF). Datas ainda não conferidas.
+- [ ] **Marco 3 — auditoria de respostas de IA:** usa os marcos anteriores como base de conferência; sem data.
 
 ### Consolidação (antes da Onda 8)
 - [x] Titular decide os PRs #3 e #4: mesclados em 10/12/2026, junto com o #5, com CI verde a cada passo.
@@ -85,7 +99,8 @@ O diagnóstico que fundamenta a ordem está em [09-diagnostico-2026-12-10.md](09
 - [ ] Errata do art. 29-A e decisão sobre a leitura de "acima de" (C-06 × C-07).
 - [ ] Jornada semanal: patamar de 42h e de 40h da EC 141/2026 com parâmetro de data.
 - [x] Métricas honestas no README: cobertura do índice e profundidade lado a lado (PR #5).
-- [ ] Métricas honestas no NotebookLM (o caderno é público); inventário dentro do `ci.sh`.
+- [ ] Métricas honestas no NotebookLM (o caderno é público).
+- [x] Inventário dentro do `ci.sh` (10/12/2026, com a conferência das citações de dispositivos).
 
 Aceite: CI verde na KVM 4; índice com as revogações certas; `scripts/inventario.sh` sem axioma fora da lista; README com cobertura do índice e profundidade lado a lado.
 

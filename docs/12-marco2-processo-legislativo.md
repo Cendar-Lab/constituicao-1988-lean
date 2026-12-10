@@ -1,0 +1,98 @@
+# Marco 2 — Processo legislativo completo (arts. 59 a 69)
+
+Ordem dos marcos escolhida pelo titular em 10/12/2026: **2 → 1 → 4 → 3**.
+
+| Marco | O que entrega | Depende de |
+|---|---|---|
+| **2** | Arts. 59 a 69 formalizados por inteiro, com zero `sorry` | — |
+| **1** | Uma lacuna, inconsistência ou armadilha real provada em Lean (candidata: travas de pauta) | Marco 2 |
+| **4** | Linha do tempo das emendas, com vigência por data | Marco 2 (rito de PEC) |
+| **3** | Motor de auditoria para respostas de IA sobre a CF/88 | Marcos 2, 1 e 4 |
+
+O processo legislativo vem primeiro porque é pequeno (81 dispositivos vigentes), já tem a maior parte
+modelada e é a base dos outros três.
+
+## Quando o Marco 2 está completo
+
+1. **Representação:** cada um dos 81 dispositivos vigentes dos arts. 59 a 69 é citado por ao menos uma definição
+   ou tipo.
+2. **Teorema:** cada dispositivo é citado por ao menos um teorema com quantificador. A exceção é uma lista explícita
+   de dispositivos sem propriedade a provar, com justificativa por item. Antes de pôr um item nessa lista, tente um
+   teorema geral que percorra a enumeração inteira (como `parlamentar_nao_pode_iniciar_materia_privativa_pr`, que
+   cobre o art. 61, § 1º, com todos os incisos e alíneas).
+3. **Verificador de tramitação:** função computável que recebe os atos de uma proposição (PEC, lei complementar,
+   lei ordinária, medida provisória) e diz se o rito foi cumprido, com prova de que ela devolve `true` exatamente
+   quando o predicado do rito vale.
+4. **Não-vacuidade:** todo predicado restritivo tem exemplo admitido e exemplo barrado (regra 3 do
+   [doc 10](10-definicoes-teoremas-provas-conjecturas.md)).
+5. **O CI trava o resultado:** o inventário falha se algum dos 81 perder a definição e, no fim, o teorema.
+6. Zero `sorry`, `axiom` e `native_decide`, como no resto do projeto.
+
+## Linha de base medida (incremento 1, 10/12/2026)
+
+Medida com `bash scripts/inventario.sh` sobre a `main` mais este incremento. Contagem estrita: citar um parágrafo não
+conta para os incisos dele.
+
+| Situação | Dispositivos | Quais |
+|---|---:|---|
+| Com teorema | 35 | art. 59, caput e I a VII; art. 60, §§ 1º a 5º e § 4º, I a IV; art. 61, § 1º, com incisos e alíneas; art. 62, § 1º, I, "b" e "d", § 1º, III, §§ 2º, 6º, 10 e 12; art. 64, § 4º; art. 69 |
+| Só definição | 43 | art. 59, parágrafo único; art. 60, caput e I a III; art. 61, caput e § 2º; art. 62, caput, § 1º (o próprio parágrafo, o inciso I com as alíneas "a" e "c", e os incisos II e IV), §§ 3º, 4º, 5º, 7º, 8º, 9º e 11; art. 63 inteiro; art. 64, caput e §§ 1º a 3º; art. 65 inteiro; art. 66, caput e §§ 1º a 4º, 6º e 7º; art. 67; art. 68, § 1º com incisos, e § 3º |
+| Só verificação | 0 | — |
+| Sem declaração | 3 | art. 66, § 5º (veto rejeitado vai à promulgação); art. 68, caput (o Presidente pede a delegação); art. 68, § 2º (resolução do Congresso fixa conteúdo e termos) |
+
+Outros números do incremento: 178 declarações marcadas, 11 citações no catálogo de conjecturas e 82 dos 3.498
+dispositivos da CF/88 citados ao menos uma vez.
+
+Lacunas que pesam para o Marco 1: a urgência do art. 64 (§§ 1º a 3º) e o trancamento por veto (art. 66, § 6º) só
+têm definição. O trancamento por medida provisória (art. 62, § 6º) já tem teorema.
+
+## O que o incremento 1 fez
+
+- **Lista de dispositivos:** `fontes/dispositivos.tsv`, gerada em C11 pelo `cf88_extrair --dispositivos` a partir da
+  fonte travada. São 3.498 dispositivos (caput, parágrafos, incisos e alíneas), com identificador LexML, vigência e
+  texto. O CI confere que ela se reproduz byte a byte.
+- **Citações:** parágrafo `Dispositivos:` na docstring de 178 declarações. Estão nos seis módulos do processo
+  legislativo, em `Nucleo/ClausulasPetreas.lean` e em teoremas transversais de sete módulos de outros títulos.
+  Convenção no [doc 10](10-definicoes-teoremas-provas-conjecturas.md#citação-de-dispositivos).
+- **Inventário no CI:** confere as citações contra a lista, grava a cobertura por dispositivo e falha com
+  identificador inexistente. O teste de mutação (`art69_cpt` trocado por `art69_par9`) derrubou a execução, como
+  devia.
+- **Catálogo:** C-04 cita `art69_cpt` no lugar de `art69`, que não é dispositivo.
+- **Sem mudança de conteúdo:** nenhum enunciado, definição ou prova mudou. O incremento mexe só em docstrings,
+  ferramentas e documentação.
+
+## Próximos incrementos
+
+1. ~~Medição e linha de base.~~ Feito em 10/12/2026.
+2. **Fechar a representação (3 → 0):** definir o art. 66, § 5º, o art. 68, caput, e o art. 68, § 2º, com exemplo
+   admitido e barrado. Depois, ligar no CI a exigência de que nenhum dos 81 volte a ficar sem declaração.
+3. **Teoremas onde só há definição (43):** primeiro o que alimenta o Marco 1, ou seja, urgência (art. 64,
+   §§ 1º a 3º), veto (art. 66, §§ 4º e 6º) e prazos de medida provisória (art. 62, §§ 3º, 4º e 7º). Depois, a
+   iniciativa (art. 60, caput e I a III; art. 61, caput e § 2º) e o resto.
+4. **Lista de dispositivos sem propriedade a provar,** com justificativa por item.
+5. **Verificador de tramitação** com prova de correção.
+6. **Pauta com várias travas:** os arts. 62, § 6º, 64, § 2º, e 66, § 6º, juntos num só modelo de pauta. Esse é o
+   ponto de partida do Marco 1.
+
+## Observações para os incrementos 3 e 6
+
+- O campo `diasUteisDeContagemForaRecesso` da medida provisória diz "úteis". Os §§ 3º e 4º do art. 62 contam dias
+  corridos, suspensos no recesso. O nome precisa ser revisto, e o efeito no modelo conferido.
+- Os prazos do art. 64, § 2º, e do art. 66, § 4º, são contagens de dias (45 e 30). O recesso entra como sim ou não
+  no art. 64 e não entra no art. 66. Nenhum dos dois está ligado a datas de calendário.
+
+## Como acompanhar sem ler Lean
+
+- `bash scripts/inventario.sh` (roda também no CI): a última linha do resumo traz a contagem dos arts. 59 a 69, e o
+  TSV de cobertura lista quem cita cada dispositivo.
+- "Com teorema" quer dizer que existe um enunciado geral, conferido pelo kernel, sobre aquele dispositivo. Não diz
+  se é o teorema mais importante; essa escolha é revisão humana.
+
+## Limites
+
+- **Presença, não profundidade.** Um teorema estrutural (`todasEspeciesNormativas_exaustivo`) conta igual a um
+  teorema normativo.
+- **Citação manual.** O inventário confere que o identificador existe. Não confere se a declaração modela de fato
+  aquele dispositivo. Cada incremento revisa as citações por amostragem.
+- **Recorte.** Fora dos arts. 59 a 69, as citações ainda não são sistemáticas. Os teoremas transversais citam só a
+  parte do art. 60 ou do art. 62.

@@ -31,7 +31,35 @@ quantificador é verificação. Para cada teorema, o TSV lista as declarações 
 6. **Dispositivos pela URN LexML** no campo `dispositivos` das conjecturas:
    `urn:lex:br:federal:constituicao:1988-10-05;1988!art60_par4_inc1` (art. 60, § 4º, I).
    Artigo com letra usa número: `art29-1` é o art. 29-A. Caput é `cpt` (`art29-1_cpt_inc6`); parágrafo único é `par1u`;
-   alínea é `ali`; item é `ite`.
+   alínea é `ali`; item é `ite`. A parte depois do `!` precisa existir em `fontes/dispositivos.tsv`: cite o
+   dispositivo, não o artigo (`art69_cpt`, não `art69`).
+7. **Cada declaração diz quais dispositivos formaliza**, num parágrafo final da docstring (detalhes abaixo).
+
+## Citação de dispositivos
+
+Definições, tipos, teoremas e verificações citam os dispositivos num parágrafo próprio, no fim da docstring:
+
+```lean
+/-- Art. 66, § 6º (EC 32/2001): esgotado o prazo de 30 dias sem deliberação, o veto sobresta a pauta.
+
+Dispositivos: `art66_par6`. -/
+def vetoSobrestaPautaArt66P6 (diasDesdeRecebimento : Nat) : Bool := ...
+```
+
+- **Identificador:** a parte específica da URN, igual à coluna `dispositivo` de `fontes/dispositivos.tsv`
+  (gerada pelo `cf88_extrair` a partir da fonte travada). No ADCT, use o prefixo `adct:` (`adct:art2_cpt`); a URN
+  LexML do ADCT ainda não foi confirmada.
+- **O que citar:** o dispositivo cujo conteúdo a declaração modela ou afirma. Um teorema `∀ m : MateriaPrivativa...`
+  cita o § 1º e cada inciso e alínea que a variável percorre. Aritmética comum (`atingeFracao`, `Quoruns.lean`),
+  equivalências internas genéricas e valores de exemplo não citam; quem cita é a definição que aplica o quórum ao
+  dispositivo.
+- **Contagem estrita:** citar o § 1º não conta para os incisos dele. Cada inciso precisa ser citado.
+- **Conferência:** o inventário falha se um identificador não existir na lista ou se o parágrafo vier vazio. Ele grava,
+  por dispositivo, quantas definições, teoremas, verificações e conjecturas o citam, e a situação: `com teorema`,
+  `com definição`, `só verificação` ou `sem declaração`.
+- **Alcance em 10/12/2026:** marcados os arts. 59 a 69, onde quer que estejam formalizados (inclusive teoremas
+  transversais de outros títulos). Os demais artigos entram nos incrementos seguintes; até lá, uma declaração fora
+  desse recorte pode ter docstring sem o parágrafo.
 
 ## Conjecturas
 
@@ -106,9 +134,10 @@ sinal de que "entre a e b" inclui os extremos.
 
 ## Ferramentas
 
-- **Inventário:** `bash scripts/inventario.sh` imprime o resumo e grava o TSV (`classe`, `nome`, `modulo`, `detalhe`,
-  `dependencias`). Também falha se algum teorema depender de axioma fora de `propext`, `Quot.sound` e
-  `Classical.choice`. Fica fora do `ci.sh` até a próxima onda.
+- **Inventário:** `bash scripts/inventario.sh` imprime o resumo e grava dois TSVs: o de declarações (`classe`, `nome`,
+  `modulo`, `detalhe`, `dependencias`) e o de cobertura por dispositivo (`CF88_DISPOSITIVOS_TSV`). Falha se algum
+  teorema depender de axioma fora de `propext`, `Quot.sound` e `Classical.choice`, ou se alguma citação de dispositivo
+  não existir. Roda no `ci.sh` (etapa 5) desde 10/12/2026.
 - **Blueprint:** o `leanblueprint` foi descartado porque exige Python. Verso Blueprint e LeanArchitect são escritos
   em Lean, mas em 10/12/2026 seguiam a linha 4.37. Avaliar mais tarde como pacote Lake separado, sem mexer no núcleo.
   O inventário já entrega o grafo de dependências em TSV.

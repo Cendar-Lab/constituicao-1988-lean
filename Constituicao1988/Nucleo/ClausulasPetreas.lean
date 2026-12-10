@@ -15,7 +15,10 @@ mantida até a EC 142):
 
 namespace Constituicao1988.Nucleo
 
-/-- Os quatro núcleos materiais protegidos pelo Art. 60, § 4º, I a IV. -/
+/-- Os quatro núcleos materiais protegidos pelo Art. 60, § 4º, I a IV.
+
+Dispositivos: `art60_par4`, `art60_par4_inc1`, `art60_par4_inc2`, `art60_par4_inc3`,
+`art60_par4_inc4`. -/
 inductive ClausulaPetrea where
   | formaFederativaEstado
   | votoDiretoSecretoUniversalPeriodico
@@ -23,7 +26,10 @@ inductive ClausulaPetrea where
   | direitosGarantiasIndividuais
   deriving Repr, DecidableEq
 
-/-- Lista exaustiva das cláusulas pétreas expressas no Art. 60, § 4º. -/
+/-- Lista exaustiva das cláusulas pétreas expressas no Art. 60, § 4º.
+
+Dispositivos: `art60_par4`, `art60_par4_inc1`, `art60_par4_inc2`, `art60_par4_inc3`,
+`art60_par4_inc4`. -/
 def todasClausulasPetreas : List ClausulaPetrea :=
   [ .formaFederativaEstado
   , .votoDiretoSecretoUniversalPeriodico
@@ -31,14 +37,18 @@ def todasClausulasPetreas : List ClausulaPetrea :=
   , .direitosGarantiasIndividuais
   ]
 
-/-- Mapeia cada cláusula pétrea ao respectivo inciso do Art. 60, § 4º. -/
+/-- Mapeia cada cláusula pétrea ao respectivo inciso do Art. 60, § 4º.
+
+Dispositivos: `art60_par4_inc1`, `art60_par4_inc2`, `art60_par4_inc3`, `art60_par4_inc4`. -/
 def ClausulaPetrea.referencia : ClausulaPetrea → RefNormativa
   | .formaFederativaEstado               => refParagrafoInciso 60 4 1
   | .votoDiretoSecretoUniversalPeriodico => refParagrafoInciso 60 4 2
   | .separacaoDosPoderes                 => refParagrafoInciso 60 4 3
   | .direitosGarantiasIndividuais        => refParagrafoInciso 60 4 4
 
-/-- Classificação do efeito de uma proposta de emenda sobre uma cláusula pétrea. -/
+/-- Classificação do efeito de uma proposta de emenda sobre uma cláusula pétrea.
+
+Dispositivos: `art60_par4`. -/
 inductive EfeitoSobreClausula where
   | neutro
   | reforca
@@ -49,40 +59,56 @@ inductive EfeitoSobreClausula where
 /--
 Representação analítica de uma Proposta de Emenda à Constituição (PEC)
 quanto ao seu impacto material sobre cada cláusula pétrea.
+
+Dispositivos: `art60_par4`.
 -/
 structure PropostaEmenda where
   identificacao : String
   ano : Nat
   efeito : ClausulaPetrea → EfeitoSobreClausula
 
-/-- Proposição: a PEC tende a abolir ao menos uma cláusula pétrea. -/
+/-- Proposição: a PEC tende a abolir ao menos uma cláusula pétrea.
+
+Dispositivos: `art60_par4`. -/
 def tendeAAbolirClausulaPetrea (pec : PropostaEmenda) : Prop :=
   ∃ c : ClausulaPetrea, pec.efeito c = .tendenteAAbolir
 
-/-- Versão computável/decidível da verificação de tendência abolicionista. -/
+/-- Versão computável/decidível da verificação de tendência abolicionista.
+
+Dispositivos: `art60_par4`. -/
 def tendeAAbolirDec (pec : PropostaEmenda) : Bool :=
   todasClausulasPetreas.any (fun c => decide (pec.efeito c = .tendenteAAbolir))
 
-/-- Proposição: a PEC é materialmente admissível para deliberação segundo o Art. 60, § 4º. -/
+/-- Proposição: a PEC é materialmente admissível para deliberação segundo o Art. 60, § 4º.
+
+Dispositivos: `art60_par4`. -/
 def admissivelQuantoAClausulasPetreas (pec : PropostaEmenda) : Prop :=
   ¬ tendeAAbolirClausulaPetrea pec
 
-/-- Função computável de admissibilidade material frente às cláusulas pétreas. -/
+/-- Função computável de admissibilidade material frente às cláusulas pétreas.
+
+Dispositivos: `art60_par4`. -/
 def admissivelDec (pec : PropostaEmenda) : Bool :=
   !tendeAAbolirDec pec
 
+/-- Dispositivos: `art60_par4`, `art60_par4_inc1`, `art60_par4_inc2`, `art60_par4_inc3`,
+`art60_par4_inc4`. -/
 theorem todasClausulasPetreas_exaustivo (c : ClausulaPetrea) :
     c ∈ todasClausulasPetreas := by
   cases c <;> simp [todasClausulasPetreas]
 
+/-- Dispositivos: `art60_par4`. -/
 theorem todasClausulasPetreas_contagem :
     todasClausulasPetreas.length = 4 := rfl
 
-/-- Cláusulas pétreas distintas correspondem a incisos distintos do Art. 60, § 4º. -/
+/-- Cláusulas pétreas distintas correspondem a incisos distintos do Art. 60, § 4º.
+
+Dispositivos: `art60_par4_inc1`, `art60_par4_inc2`, `art60_par4_inc3`, `art60_par4_inc4`. -/
 theorem clausulaPetrea_referencia_injetiva (a b : ClausulaPetrea)
     (h : a.referencia = b.referencia) : a = b := by
   cases a <;> cases b <;> first | rfl | (simp [ClausulaPetrea.referencia, refParagrafoInciso] at h)
 
+/-- Dispositivos: `art60_par4`. -/
 theorem tendeAAbolirDec_eq_true_iff (pec : PropostaEmenda) :
     tendeAAbolirDec pec = true ↔ tendeAAbolirClausulaPetrea pec := by
   constructor
@@ -95,6 +121,7 @@ theorem tendeAAbolirDec_eq_true_iff (pec : PropostaEmenda) :
     simp [tendeAAbolirDec, List.any_eq_true]
     exact ⟨c, todasClausulasPetreas_exaustivo c, hc⟩
 
+/-- Dispositivos: `art60_par4`. -/
 theorem admissivelDec_eq_true_iff (pec : PropostaEmenda) :
     admissivelDec pec = true ↔ admissivelQuantoAClausulasPetreas pec := by
   simp [admissivelDec, admissivelQuantoAClausulasPetreas, ← tendeAAbolirDec_eq_true_iff]
@@ -102,6 +129,9 @@ theorem admissivelDec_eq_true_iff (pec : PropostaEmenda) :
 /--
 Teorema central do Art. 60, § 4º: basta que uma PEC tenda a abolir uma única
 cláusula pétrea para que não possa ser objeto de deliberação.
+
+Dispositivos: `art60_par4`, `art60_par4_inc1`, `art60_par4_inc2`, `art60_par4_inc3`,
+`art60_par4_inc4`.
 -/
 theorem pec_inadmissivel_se_abolir_qualquer_petrea
     (pec : PropostaEmenda) (c : ClausulaPetrea)
@@ -110,7 +140,9 @@ theorem pec_inadmissivel_se_abolir_qualquer_petrea
   intro hadm
   exact hadm ⟨c, h⟩
 
-/-- Se a PEC não tende a abolir nenhuma cláusula pétrea, ela é admissível neste critério. -/
+/-- Se a PEC não tende a abolir nenhuma cláusula pétrea, ela é admissível neste critério.
+
+Dispositivos: `art60_par4`. -/
 theorem pec_admissivel_se_preserva_todas
     (pec : PropostaEmenda)
     (h : ∀ c : ClausulaPetrea, pec.efeito c ≠ .tendenteAAbolir) :
@@ -133,20 +165,24 @@ private def pecExemploAbolirFederacao : PropostaEmenda :=
       | .formaFederativaEstado => .tendenteAAbolir
       | _                      => .neutro }
 
+/-- Dispositivos: `art60_par4`. -/
 theorem exemplo_pec_admissivel_valida :
     admissivelQuantoAClausulasPetreas pecExemploAdmissivel := by
   apply pec_admissivel_se_preserva_todas
   intro c
   cases c <;> decide
 
+/-- Dispositivos: `art60_par4_inc1`. -/
 theorem exemplo_pec_abolir_federacao_inadmissivel :
     ¬ admissivelQuantoAClausulasPetreas pecExemploAbolirFederacao := by
   exact pec_inadmissivel_se_abolir_qualquer_petrea
     pecExemploAbolirFederacao .formaFederativaEstado rfl
 
+/-- Dispositivos: `art60_par4`. -/
 theorem exemplo_pec_decidivel_admissivel :
     admissivelDec pecExemploAdmissivel = true := rfl
 
+/-- Dispositivos: `art60_par4_inc1`. -/
 theorem exemplo_pec_decidivel_inadmissivel :
     admissivelDec pecExemploAbolirFederacao = false := rfl
 

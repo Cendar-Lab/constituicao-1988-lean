@@ -135,6 +135,8 @@ theorem artigos_revogados_listados_marcados_nao_vigentes :
 Teorema transversal das limitações circunstanciais (Título III + Título V → Título IV, Art. 60, § 1º):
 qualquer dos três regimes de exceção (intervenção federal, estado de defesa ou estado de sítio)
 torna constitucionalmente inválida a aprovação de Emenda à Constituição.
+
+Dispositivos: `art60_par1`.
 -/
 theorem qualquer_regime_excecao_bloqueia_emenda_constitucional (t : TramitacaoPEC)
     (h : t.contexto.emIntervencaoFederal = true ∨
@@ -148,6 +150,8 @@ theorem qualquer_regime_excecao_bloqueia_emenda_constitucional (t : TramitacaoPE
 /--
 Caracterização bicondicional (`↔`) do Art. 60, § 1º: a Constituição pode ser emendada quanto
 ao contexto circunstancial se e somente se não vigorar nenhum dos três regimes de exceção.
+
+Dispositivos: `art60_par1`.
 -/
 theorem sem_limitacao_circunstancial_iff_nenhuma_excecao (ctx : ContextoCircunstancialArt60) :
     semLimitacaoCircunstancial ctx ↔
@@ -161,6 +165,9 @@ Teorema transversal das quatro Cláusulas Pétreas (Art. 60, § 4º, I a IV ↔ 
 qualquer proposta de emenda tendente a abolir a Federação (Art. 1º), o voto direto/secreto/
 universal/periódico (Art. 14), a separação dos Poderes (Art. 2º) ou os direitos e garantias
 individuais (Art. 5º) é inadmissível para deliberação.
+
+Dispositivos: `art60_par4`, `art60_par4_inc1`, `art60_par4_inc2`, `art60_par4_inc3`,
+`art60_par4_inc4`.
 -/
 theorem quatro_clausulas_petreas_protegidas_transversalmente
     (pec : PropostaEmenda)
@@ -288,6 +295,8 @@ theorem gatilho_fiscal_95_implica_supera_85 (desp rec : Nat)
 Teorema transversal de coerência fiscal-legislativa (Título IV ↔ Título VI):
 as exceções de anterioridade de impostos do Art. 62, § 2º espelham exatamente o Art. 150, § 1º,
 e a exceção orçamentária do Art. 62, § 1º, I, "d" espelha exatamente os pressupostos do Art. 167, § 3º.
+
+Dispositivos: `art62_par2`, `art62_par1_inc1_ali4`.
 -/
 theorem coerencia_tributaria_e_orcamentaria_titulo4_titulo6
     (imp : ImpostoMedidaProvisoria) (c : CreditoExtraordinarioArt167P3) :
