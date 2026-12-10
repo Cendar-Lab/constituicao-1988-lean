@@ -16,7 +16,8 @@ Todo módulo dentro de `Constituicao1988/` segue a mesma anatomia:
    - `structure` representa um **registro com campos obrigatórios** (ex.: uma `TramitacaoPEC` contém proposta, iniciativa, contexto circunstancial, histórico na sessão e votação nos 4 turnos).
 3. **Regras (`def`) — o que a Constituição manda ou proíbe**
    - Funções que retornam **`Bool`** (`true`/`false`) servem para decisões computáveis instantâneas (ex.: `incideIPVAArt155P6III`).
-   - Predicados que retornam **`Prop`** expressam propriedades lógicas gerais (ex.: `emendaConstitucionalValida`, `atingeTresQuintos`), sobre as quais escrevemos provas válidas para **qualquer** entrada possível.
+   - Predicados que retornam **`Prop`** expressam propriedades lógicas gerais (ex.: `pecAprovadaNoModelo`, `atingeTresQuintos`), sobre as quais escrevemos provas válidas para **qualquer** entrada possível.
+   - Art. 60: `pecAprovadaNoModelo` verifica a aprovação; `emendaPromulgadaNoModelo` exige também registro com número de ordem e as duas Mesas. O registro é informado, não autenticado; o modelo não verifica a sequência dos números.
 4. **Teoremas (`theorem`) — garantias verificadas pelo kernel do Lean 4**
    Um `theorem` só compila se a prova for 100% válida segundo a lógica do kernel. Como nosso auditor em C11 (`cf88_auditar`) proíbe `sorry`, `admit`, `axiom`, `native_decide`, `unsafe` e `partial`, **nenhuma afirmação passa sem demonstração real**.
 

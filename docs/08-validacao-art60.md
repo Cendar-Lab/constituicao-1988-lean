@@ -13,6 +13,14 @@ Leitura técnica de 09/12/2026 no commit `e91e737`. Base: [publicação original
 | § 4º, I–IV | Enumera forma federativa, voto direto/secreto/universal/periódico, separação dos Poderes e direitos e garantias individuais. Classificar o efeito como tendente a abolir qualquer um deles impede a admissibilidade material. | `PropostaEmenda.efeito` é uma entrada interpretativa. O teorema não classifica o texto de uma PEC real. |
 | § 5º | Rejeição ou prejuízo na mesma sessão impedem nova proposta no modelo. | `SituacaoMateriaSessaoPEC` é fornecida; não compara textos nem determina identidade de matéria ou sessão. |
 
+> **Atualização de 10/12/2026 (PR #4).** A tabela acima descreve o commit `e91e737`. Depois do PR #4, `OrgaoPromulgacaoEC` saiu do modelo, e `emendaConstitucionalValida` passou a se chamar `pecAprovadaNoModelo`, que verifica só a aprovação. `emendaPromulgadaNoModelo` exige também um `RegistroPromulgacaoEC` com as duas Mesas. Os critérios do incremento abaixo estão em teoremas de [EmendaConstitucional.lean](../Constituicao1988/TituloIV/ProcessoLegislativo/EmendaConstitucional.lean):
+>
+> - aprovada sem registro não é promulgada: `exemplo_aprovada_sem_promulgacao`;
+> - as duas Mesas são exigidas: `promulgacao_exige_ambas_mesas`;
+> - o registro não supre os 307 votos: `exemplo_registro_nao_supre_307_votos`.
+>
+> O comparativo com o art. 69 está em [testes/Processo6069.lean](../testes/Processo6069.lean) e na [matriz PEC × lei complementar](matriz-pec-lei-complementar.md). A base histórica do ADCT veio da publicação original do Senado ([fontes](../fontes/README.md)); o comparador agora recusa base sem ADCT. Continua sem verificação: o número de ordem é aceito como informado (qualquer valor, inclusive 0), e o modelo não confere a sequência entre emendas.
+
 ## Primeiro incremento proposto
 
 Separar o predicado de aprovação do registro de promulgação. Critérios: uma PEC com quatro votações suficientes pode estar aprovada sem estar promulgada; o registro da promulgação deve representar as duas Mesas e o número de ordem; sua ausência não deve invalidar a votação já realizada. Preservar o contraexemplo de 307 votos. Não inferir validade jurídica geral a partir desses testes.

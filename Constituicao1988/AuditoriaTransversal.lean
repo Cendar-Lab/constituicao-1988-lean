@@ -134,7 +134,7 @@ theorem qualquer_regime_excecao_bloqueia_emenda_constitucional (t : TramitacaoPE
     (h : t.contexto.emIntervencaoFederal = true ∨
          t.contexto.emEstadoDeDefesa = true ∨
          t.contexto.emEstadoDeSitio = true) :
-    ¬ emendaConstitucionalValida t := by
+    ¬ pecAprovadaNoModelo t := by
   rcases h with hInt | hDefSit
   · exact intervencao_federal_vigente_bloqueia_emenda_constitucional t hInt
   · exact estado_defesa_ou_sitio_bloqueia_emenda_constitucional t hDefSit

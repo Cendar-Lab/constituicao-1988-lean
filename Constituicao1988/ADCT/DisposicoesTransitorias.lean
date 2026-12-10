@@ -16,7 +16,7 @@ import Constituicao1988.TituloVIII.OrdemSocial
 /-!
 # Ato das Disposições Constitucionais Transitórias — ADCT (150 artigos: Arts. 1º a 140 + 10 artigos letrados)
 
-Formalização integral conferida contra `fontes/camara-cf88-atualizada-2026-12-09-ec142.html`
+Seleção de regras, constantes e provas. O panorama abaixo inclui disposições apenas descritas, não necessariamente implementadas. Fonte textual: `fontes/camara-cf88-atualizada-2026-12-09-ec142.html`
 (atualizada até a **EC 142, de 03/12/2026**):
 - **Transição Originária de 1988 (Arts. 1º–70 e 18-A, 54-A, 60-A):**
   - Plebiscito de 1993 (Art. 2º), revisão constitucional em 5 anos por maioria absoluta unicameral

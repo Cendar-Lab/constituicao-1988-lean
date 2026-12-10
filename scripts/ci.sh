@@ -30,10 +30,22 @@ if ! cmp -s "$INDICE_TMP" "$INDICE_OFICIAL"; then
   exit 1
 fi
 echo "cf88_extrair: $INDICE_OFICIAL reproduzido byte a byte."
-./ferramentas/bin/cf88_extrair --comparar "$FONTE_ORIGINAL" "$FONTE_ATUAL"
+if SAIDA_SEM_ADCT=$(./ferramentas/bin/cf88_extrair --comparar "$FONTE_ORIGINAL" "$FONTE_ATUAL" 2>&1); then
+  echo "ERRO: aceitou comparar uma base sem ADCT com o texto completo" >&2
+  exit 1
+fi
+case "$SAIDA_SEM_ADCT" in
+  *"ADCT ausente"*) echo "cf88_extrair: base sem ADCT recusada, como esperado." ;;
+  *) echo "ERRO: a comparacao sem ADCT falhou por outro motivo: $SAIDA_SEM_ADCT" >&2; exit 1 ;;
+esac
+bash scripts/comparar-1988.sh
 
 echo "== [5/6] Compilando biblioteca Lean 4 ($(lean --version | head -n 1)) =="
 nice -n 19 ionice -c 3 lake build
+echo "== Teste de rastreio documental: art. 153, VIII =="
+nice -n 19 ionice -c 3 lake env lean testes/Rastreio153.lean
+echo "== Teste comparativo: PEC e lei complementar =="
+nice -n 19 ionice -c 3 lake env lean testes/Processo6069.lean
 
 echo "== [6/6] Auditando Lean 4, tags @cf88, manifesto, indice oficial e ausencia de Python =="
 ./ferramentas/bin/cf88_auditar \
