@@ -142,6 +142,46 @@ static void testar_parser_html_constitucional(void) {
     cf88_indice_liberar(&idx);
 }
 
+static void testar_notas_de_revogacao_adct(void) {
+    const char *html =
+        "<p>T&Iacute;TULO I</p>"
+        "<p>Art. 91. Dispositivo permanente com o mesmo numero.</p>"
+        "<h1>ATO DAS DISPOSI&Ccedil;&Otilde;ES CONSTITUCIONAIS TRANSIT&Oacute;RIAS</h1>"
+        "<p>Art. 1&ordm; Caput vigente.</p>"
+        "<p>&sect; 1&ordm; (Par&aacute;grafo acrescido pela Emenda Constitucional "
+        "n&ordm; 99, de 2017, e revogado pela Emenda Constitucional n&ordm; 109, de 2021)</p>"
+        "<p>I - (Revogado pela Emenda Constitucional n&ordm; 113, de 2021)</p>"
+        "<p>Art. 91. <i>(Artigo\nacrescido pela Emenda Constitucional "
+        "n&ordm; 42, de 2003,</i> <b>e</b> <a>revogado\npela Emenda Constitucional "
+        "n&ordm; 109, de 2021)</a></p>"
+        "<p>Art. 92. (Artigo acrescido pela Emenda Constitucional n&ordm; 42, de 2003)</p>"
+        "<p>Art. 108. <i>(Artigo acrescido pela Emenda Constitucional "
+        "n&ordm; 95, de 2016,</i> <b>e</b> <a>revogado pela Emenda Constitucional "
+        "n&ordm; 113, de 2021)</a></p>";
+    Cf88IndiceOficial idx;
+    cf88_indice_init(&idx);
+    VERIFICAR(cf88_extrair_html_buffer((const unsigned char *)html, strlen(html), &idx, NULL) == 0,
+              "deve ler notas compostas do ADCT");
+    VERIFICAR(idx.n_artigos == 5u && idx.total_permanente == 1u && idx.total_adct == 4u,
+              "deve manter artigos revogados no indice e distinguir as duas partes");
+    VERIFICAR(idx.total_revogados == 2u, "apenas ADCT 91 e 108 foram integralmente revogados");
+    if (idx.n_artigos == 5u) {
+        VERIFICAR(idx.artigos[0].numero == 91u && idx.artigos[0].vigente == 1,
+                  "art. 91 permanente permanece vigente");
+        VERIFICAR(idx.artigos[1].numero == 1u && idx.artigos[1].vigente == 1,
+                  "revogacao de paragrafo ou inciso nao revoga o caput");
+        VERIFICAR(idx.artigos[2].parte == CF88_PARTE_ADCT && idx.artigos[2].numero == 91u &&
+                  idx.artigos[2].vigente == 0 && idx.artigos[2].ec_ref == 109u,
+                  "ADCT 91 deve apontar a revogacao pela EC 109");
+        VERIFICAR(idx.artigos[3].numero == 92u && idx.artigos[3].vigente == 1,
+                  "nota de acrescimo sem revogacao nao altera a vigencia");
+        VERIFICAR(idx.artigos[4].parte == CF88_PARTE_ADCT && idx.artigos[4].numero == 108u &&
+                  idx.artigos[4].vigente == 0 && idx.artigos[4].ec_ref == 113u,
+                  "ADCT 108 deve apontar a revogacao pela EC 113");
+    }
+    cf88_indice_liberar(&idx);
+}
+
 static void testar_parser_win1252(void) {
     /* Bytes Windows-1252: 0xBA = º, 0xE7 = ç, 0xE3 = ã, 0xA7 = § */
     const unsigned char raw[] =
@@ -250,6 +290,7 @@ int main(void) {
     testar_lexer_lean_proibidos();
     testar_tag_regras();
     testar_parser_html_constitucional();
+    testar_notas_de_revogacao_adct();
     testar_parser_win1252();
     testar_auditor_manifesto_e_indice();
     testar_comparacao_diacronica_e_metricas();

@@ -1,5 +1,5 @@
 # Indice estruturado oficial da CF/88 (gerado por cf88_extrair em C11)
-# fonte=fontes/camara-cf88-atualizada-2026-12-09-ec142.html sha256=a7a0b393853d908e6f9dd32bf7fa7bb32dcf8918bb60c177f7d6a90c428dd3c3 ec_max=142 permanente=278 adct=150 revogados=3
+# fonte=fontes/camara-cf88-atualizada-2026-12-09-ec142.html sha256=a7a0b393853d908e6f9dd32bf7fa7bb32dcf8918bb60c177f7d6a90c428dd3c3 ec_max=142 permanente=278 adct=150 revogados=5
 parte	artigo	titulo	vigente	paragrafos	incisos	alineas	ec_ref	resumo
 permanente	1	I	1	1	5	0	original	A República Federativa do Brasil, formada pela união indissolúvel dos Estados e Municípios e do Distrito Federal, constitui-se em Estado
 permanente	2	I	1	0	0	0	original	São Poderes da União, independentes e harmônicos entre si, o Legislativo, o Executivo e o Judiciário.
@@ -374,7 +374,7 @@ adct	87	ADCT	1	1	2	0	EC-37	Para efeito do que dispõem o § 3º do art. 100 da C
 adct	88	ADCT	1	0	2	0	EC-37	Enquanto lei complementar não disciplinar o disposto nos incisos I e III do § 3º do art. 156 da Constituição Federal, o imposto a que s
 adct	89	ADCT	1	2	0	0	EC-60	Os integrantes da carreira policial militar e os servidores municipais do ex-Território Federal de Rondônia que, comprovadamente, se encon
 adct	90	ADCT	1	2	0	0	EC-42	O prazo previsto no caput do art. 84 deste Ato das Disposições Constitucionais Transitórias fica prorrogado até 31 de dezembro de 2007.
-adct	91	ADCT	1	0	0	0	EC-109	(Artigo acrescido pela Emenda Constitucional nº 42, de 2003, e revogado pela Emenda Constitucional nº 109, de 2021)
+adct	91	ADCT	0	0	0	0	EC-109	(Artigo acrescido pela Emenda Constitucional nº 42, de 2003, e revogado pela Emenda Constitucional nº 109, de 2021)
 adct	92	ADCT	1	0	0	0	EC-42	São acrescidos dez anos ao prazo fixado no art. 40 deste Ato das Disposições Constitucionais Transitórias. (Artigo acrescido pela Emenda
 adct	92-A	ADCT	1	0	0	0	EC-83	São acrescidos 50 (cinquenta) anos ao prazo fixado pelo art. 92 deste Ato das Disposições Constitucionais Transitórias. (Artigo acrescid
 adct	92-B	ADCT	1	7	2	0	EC-132	As leis instituidoras dos tributos previstos nos arts. 156-A e 195, V, da Constituição Federal estabelecerão os mecanismos necessários, 
@@ -394,7 +394,7 @@ adct	105	ADCT	1	3	0	0	EC-99	Enquanto viger o regime de pagamento de precatórios
 adct	106	ADCT	1	0	0	0	EC-126	Fica instituído o Novo Regime Fiscal no âmbito dos Orçamentos Fiscal e da Seguridade Social da União, que vigorará por vinte exercício
 adct	107	ADCT	1	17	16	0	EC-127	Ficam estabelecidos, para cada exercício, limites individualizados para as despesas primárias: (“Caput” do artigo acrescido pela Emend
 adct	107-A	ADCT	1	8	8	0	EC-126	Até o fim de 2026, fica estabelecido, para cada exercício financeiro, limite para alocação na proposta orçamentária das despesas com p
-adct	108	ADCT	1	0	0	0	EC-113	(Artigo acrescido pela Emenda Constitucional nº 95, de 2016, e revogado pela Emenda Constitucional nº 113, de 2021)
+adct	108	ADCT	0	0	0	0	EC-113	(Artigo acrescido pela Emenda Constitucional nº 95, de 2016, e revogado pela Emenda Constitucional nº 113, de 2021)
 adct	109	ADCT	1	5	14	4	EC-126	Se verificado, na aprovação da lei orçamentária, que, no âmbito das despesas sujeitas aos limites do art. 107 deste Ato das Disposiçõ
 adct	110	ADCT	1	0	2	0	EC-126	Na vigência do Novo Regime Fiscal, as aplicações mínimas em ações e serviços públicos de saúde e em manutenção e desenvolvimento 
 adct	111	ADCT	1	0	0	0	EC-126	A partir do exercício financeiro de 2018, até o exercício financeiro de 2022, a aprovação e a execução previstas nos §§ 9º e 11 do

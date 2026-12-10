@@ -448,9 +448,22 @@ static int e_alinea_inicio(const char *s) {
 }
 
 static int texto_e_revogado(const char *resto) {
-    return comeca_com_ci_ascii(resto, "(Revogad") ||
-           comeca_com_ci_ascii(resto, "(Suprimid") ||
-           comeca_com_ci_ascii(resto, "(Vetad");
+    if (comeca_com_ci_ascii(resto, "(Revogad") ||
+        comeca_com_ci_ascii(resto, "(Suprimid") ||
+        comeca_com_ci_ascii(resto, "(Vetad")) {
+        return 1;
+    }
+
+    /* No ADCT, a Camara conserva notas de inclusao e revogacao no mesmo bloco. */
+    const char *inicio = "(Artigo acrescido pela Emenda Constitucional ";
+    const char *revogacao = ", e revogado pela Emenda Constitucional ";
+    if (!comeca_com_ci_ascii(resto, inicio)) return 0;
+    const char *fim = strchr(resto, ')');
+    if (!fim || fim[1] != '\0') return 0;
+    for (const char *p = resto + strlen(inicio); p < fim; ++p) {
+        if (comeca_com_ci_ascii(p, revogacao)) return 1;
+    }
+    return 0;
 }
 
 static int processar_bloco(EstadoParser *est, Cf88IndiceOficial *idx, const char *bloco, FILE *out_texto) {
