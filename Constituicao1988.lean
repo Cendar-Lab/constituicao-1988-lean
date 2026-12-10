@@ -5,6 +5,7 @@ import Constituicao1988.Nucleo.Estrutura
 import Constituicao1988.Nucleo.Deontica
 import Constituicao1988.Nucleo.ClausulasPetreas
 import Constituicao1988.Nucleo.Conjecturas
+import Constituicao1988.Nucleo.Prazos
 import Constituicao1988.TituloI.PrincipiosFundamentais
 import Constituicao1988.TituloII.DireitosEGarantiasIndividuais
 import Constituicao1988.TituloII.DireitosSociais

@@ -43,4 +43,30 @@ example (t : TramitacaoPEC) (n : Nat) :
 example (d : DelegacaoLegislativa) (h : d.solicitante = .cidadaosIniciativaPopular) :
     delegacaoValidaArt68 d = false := by
   simp [delegacaoValidaArt68, pedidoDelegacaoValidoArt68, h]
+
+-- Art. 61, § 2º: muitas assinaturas de um só Estado não fazem iniciativa popular.
+example : ¬ iniciativaPopularValidaArt61P2 ⟨1000, 1000, [⟨"SP", 1000, 1000⟩], .camaraDeputados⟩ :=
+  iniciativa_popular_de_um_so_estado_invalida _ "SP" (by simp)
+
+-- Art. 64, § 4º: 40 dias de sessão e 10 de recesso não trancam a Câmara na etapa do § 2º.
+#guard !urgenciaTrancaArt64 .alcancaParagrafo3
+  ⟨.presidenteRepublica, .presidenteRepublica, false, .camara,
+   List.replicate 40 false ++ List.replicate 10 true⟩
+-- Etapa das emendas do Senado (§ 3º), 5 dias de sessão e 6 de recesso: só a leitura literal tranca.
+#guard urgenciaTrancaArt64 .literal
+  ⟨.presidenteRepublica, .presidenteRepublica, false, .emendasDoSenado,
+   List.replicate 5 false ++ List.replicate 6 true⟩
+#guard !urgenciaTrancaArt64 .alcancaParagrafo3
+  ⟨.presidenteRepublica, .presidenteRepublica, false, .emendasDoSenado,
+   List.replicate 5 false ++ List.replicate 6 true⟩
+
+-- Art. 62, § 6º: a mesma linha do tempo tranca ou não, conforme a leitura do recesso.
+#guard mpTrancaPautaNaLinhaDoTempo .literal (List.replicate 40 false ++ List.replicate 10 true)
+#guard !mpTrancaPautaNaLinhaDoTempo .suspendeComoNoParagrafo3
+  (List.replicate 40 false ++ List.replicate 10 true)
+
+-- Art. 66: veto parcial de artigo inteiro no 16º dia útil não vale; promulgação nas 48 horas.
+#guard !vetoValidoArt66 (.vetoParcial .inconstitucionalidade .textoIntegralArtigo 16)
+#guard autoridadePromulgadoraArt66P7 48 0 == .presidenteRepublica
+#guard autoridadePromulgadoraArt66P7 49 48 == .presidenteSenado
 end Teste.Processo6069

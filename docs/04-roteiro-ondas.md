@@ -86,13 +86,19 @@ O diagnóstico que fundamenta a ordem está em [09-diagnostico-2026-12-10.md](09
 - [x] Trava no inventário (`recortesTravados`): nos arts. 59 a 69, todo dispositivo vigente precisa de definição ou tipo que o cite; o teste de mutação derrubou o CI. Contagem: 44 com teorema, 37 só definição, 0 sem declaração.
 - [x] Correções registradas em [erratas](erratas.md): quórum de um quinto (ADCT 114 revogado), campo `diasForaRecesso` da medida provisória e auxiliares `match_N.splitter` fora da contagem de definições.
 
+### Marco 2, incremento 3, parte 1 — teoremas para as travas de pauta (10/12/2026)
+- [x] `Nucleo/Prazos.lean`: linha do tempo com dias de recesso e lemas de contagem.
+- [x] Art. 62, §§ 3º, 4º e 7º; art. 64, caput e §§ 1º a 3º; art. 66, caput e §§ 1º a 3º, 6º e 7º; art. 61, § 2º: teoremas gerais, com exemplos admitidos e barrados. As três travas de pauta do Marco 1 têm teorema.
+- [x] Três leituras com nome (recesso no art. 62, § 6º; alcance do art. 64, § 4º; maioria do art. 66, § 4º) e conjecturas C-08 a C-10, refutadas. A escolha entre as leituras espera o titular ([doc 12](12-marco2-processo-legislativo.md#observações-para-os-incrementos-3-e-6)).
+- [x] Contagem: 58 com teorema, 23 só definição. Correções em [erratas](erratas.md).
+
 ## Próximas etapas
 
 ### Marcos (ordem do titular em 10/12/2026: 2 → 1 → 4 → 3)
 
 As ondas abaixo continuam valendo como lista de trabalho; os marcos dizem a ordem.
 
-- [ ] **Marco 2 — processo legislativo completo (arts. 59 a 69):** critério de pronto, linha de base e incrementos em [doc 12](12-marco2-processo-legislativo.md). Representação completa e travada no CI desde o incremento 2. Próximo: teoremas para os 37 dispositivos que só têm definição, começando pela urgência (art. 64, §§ 1º a 3º) e pelo trancamento por veto (art. 66, § 6º).
+- [ ] **Marco 2 — processo legislativo completo (arts. 59 a 69):** critério de pronto, linha de base e incrementos em [doc 12](12-marco2-processo-legislativo.md). Representação completa e travada no CI desde o incremento 2. Próximo: teoremas para os 23 dispositivos que ainda só têm definição (incremento 3, parte 2: iniciativa, art. 62, arts. 63, 65 e 67).
 - [ ] **Marco 1 — achado real provado em Lean:** candidata principal é a pauta com várias travas (art. 62, § 6º; art. 64, § 2º; art. 66, § 6º). Precedentes a conferir antes de afirmar qualquer coisa: MS 27.931 e MS 31.816 no STF.
 - [ ] **Marco 4 — linha do tempo das emendas:** vigência por data (Onda 9), começando pelo art. 60, § 1º, contra as intervenções federais de 2018 (RJ e RR) e de 2023 (DF). Datas ainda não conferidas.
 - [ ] **Marco 3 — auditoria de respostas de IA:** usa os marcos anteriores como base de conferência; sem data.

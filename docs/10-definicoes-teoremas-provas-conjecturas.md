@@ -13,7 +13,7 @@ e `Constituicao1988/TituloIII/FaixasArt29A.lean`.
 | **Teorema** | `theorem` cujo enunciado tem `∀`, `∃` ou `→` | `**Teorema N (nome).**`; `Lema` e `Corolário` seguem a mesma regra | `invariancia_limite_implicito` |
 | **Verificação** | `theorem` fechado sobre valores fixos (`rfl`, `decide`) | Sem numeração; serve de teste de regressão do modelo | `lacuna_oito_milhoes_e_um` |
 | **Prova** | O termo Lean, conferido pelo kernel | Docstring com `*Prova.*` explicando a ideia em português | Teoremas 1 a 5 de `PoderReformador.lean` |
-| **Conjectura** | Enunciado `Prop` com nome + entrada em `Constituicao1988.Catalogo.conjecturas` | Situação `aberta`, `provada h` ou `refutada h`, conferida pelo kernel | C-01 a C-07 |
+| **Conjectura** | Enunciado `Prop` com nome + entrada em `Constituicao1988.Catalogo.conjecturas` | Situação `aberta`, `provada h` ou `refutada h`, conferida pelo kernel | C-01 a C-10 |
 
 O inventário (`bash scripts/inventario.sh`) separa teorema de verificação pelo enunciado: depois de desdobrar uma
 vez os predicados do projeto, conta `∀`, `∃` e `→` no nível lógico (atravessando `∧`, `∨`, `¬` e `↔`). Zero
@@ -76,7 +76,8 @@ structure Conjectura where
   id : String
   titulo : String
   dispositivos : List String   -- URNs LexML
-  natureza : NaturezaConjectura -- consistência, cobertura, partição, invariância, hierarquia, monotonicidade
+  natureza : NaturezaConjectura -- consistência, cobertura, partição, invariância, hierarquia,
+                                --   monotonicidade, independência de leitura
   hipoteses : List String      -- leituras assumidas, em português
   enunciado : Prop
   situacao : SituacaoConjectura enunciado
@@ -123,6 +124,19 @@ sinal de que "entre a e b" inclui os extremos.
 - Conjecturas: C-05 (partição) refutada, C-06 (cobertura, leitura estrita) refutada, C-07 (cobertura, leitura
   inclusiva) provada.
 
+## Exemplo 3: arts. 62, 64 e 66 — leituras de prazo e de quórum
+
+- `LeituraRecessoArt62P6`: o art. 62, § 4º, suspende no recesso só "o prazo a que se refere o § 3º"; o § 6º conta
+  45 dias "de sua publicação". Com 40 dias de sessão e 10 de recesso, uma leitura tranca a pauta e a outra não
+  (`leituras_recesso_art62P6_divergem`).
+- `LeituraParagrafo4Art64`: o art. 64, § 4º, fala dos "prazos do § 2º", e o § 3º remete ao "parágrafo anterior".
+  As leituras coincidem nas etapas do § 2º (`leituras_paragrafo4_coincidem_nas_etapas_do_par2`) e divergem nas
+  emendas do Senado (`leituras_paragrafo4_art64_divergem`).
+- `LeituraMaioriaArt66P4`: "maioria absoluta dos Deputados e Senadores". Contar cada Casa implica contar a soma
+  (`veto_rejeitado_por_casa_implica_soma`); o contrário falha com 300 de 513 e 40 de 81.
+- Conjecturas: C-08, C-09 e C-10, de independência de leitura, refutadas. `mpSobrestaPauta` já contava sem o
+  recesso e `vetoRejeitadoArt66P4` já contava por Casa; a escolha formal de cada leitura espera o titular.
+
 ## Catálogo em 10/12/2026
 
 | Id | Afirmação | Natureza | Situação | Por quê |
@@ -134,6 +148,9 @@ sinal de que "entre a e b" inclui os extremos.
 | C-05 | Alguma leitura dá um único percentual a cada população (art. 29-A) | partição | refutada | `particao_falsa` (100.000) |
 | C-06 | Art. 29-A cobre toda população com "acima de" estrito | cobertura | refutada | `cobertura_estrita_falsa` (8.000.001) |
 | C-07 | Art. 29-A cobre toda população com "acima de" inclusivo | cobertura | provada | `cobertura_inclusiva` |
+| C-08 | A leitura do recesso não muda quando a medida provisória tranca a pauta (art. 62, § 6º) | independência de leitura | refutada | `leituras_recesso_art62P6_divergem` (40 dias de sessão e 10 de recesso) |
+| C-09 | A leitura do art. 64, § 4º, não muda quando a urgência tranca a pauta | independência de leitura | refutada | `leituras_paragrafo4_art64_divergem` (código, 11 dias nas emendas do Senado) |
+| C-10 | A leitura da maioria absoluta do art. 66, § 4º, não muda quando o veto cai | independência de leitura | refutada | `leituras_maioria_art66P4_divergem` (300 de 513 e 40 de 81) |
 
 ## Ferramentas
 
