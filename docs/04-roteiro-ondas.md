@@ -7,7 +7,7 @@ O diagnóstico que fundamenta a ordem está em [09-diagnostico-2026-12-10.md](09
 
 ## Etapas realizadas
 
-> **Ressalva medida em 10/12/2026.** O "100%" das Ondas 6 e 7 é cobertura do índice oficial por etiquetas `@cf88`
+> **Ressalva medida em 10/12/2026, sobre `e91e737`.** O "100%" das Ondas 6 e 7 é cobertura do índice oficial por etiquetas `@cf88`
 > (385 dos 428 artigos entram por etiqueta de faixa). Dos 292 teoremas, 127 têm quantificador e 165 são verificações
 > fechadas; o ADCT tem 8 verificações e nenhum teorema. Detalhes em [09](09-diagnostico-2026-12-10.md), seção 3.
 
@@ -63,9 +63,9 @@ O diagnóstico que fundamenta a ordem está em [09-diagnostico-2026-12-10.md](09
 - [x] Aprofundar `AuditoriaTransversal.lean` com motor de indução estrutural `escada_monotona` provando monotonicidade universal das 24 faixas de Vereadores (Art. 29, IV) e 9 faixas de Precatórios (Art. 100, § 23), bicondicional do Art. 60 § 1º e cadeia universal de nacionalidade originária.
 - [x] Publicar documentação didática e de referência cruzada (`docs/06-guia-didatico-lean-cf88.md` e `docs/07-comparacao-cruzada-e-evolucao.md`).
 
-### Revisão de 09/12/2026 (fora da `main`)
-- [x] PR #3 `docs/revisao-art60`: limites da prova do art. 60 e roteiro de validação (aguarda decisão do titular).
-- [x] PR #4 `feat/promulgacao-pec`: aprovação separada da promulgação, `docs/erratas.md`, fonte do ADCT original (aguarda decisão do titular).
+### Revisão de 09/12/2026 (mesclada em 10/12/2026)
+- [x] PR #3 `docs/revisao-art60`: limites da prova do art. 60 e roteiro de validação. Mesclado em 10/12/2026 (`e340099`).
+- [x] PR #4 `feat/promulgacao-pec`: aprovação separada da promulgação, `docs/erratas.md`, fonte do ADCT original, ADCT arts. 3º, 6º e 10, testes de rastreio. Mesclado em 10/12/2026 (`33703dc`).
 - [x] Plano de execução e revisão (Drive): P0 da vigência do ADCT, piloto de remissões e revisão semântica. Patch P0 preparado, não aplicado.
 
 ### Diagnóstico e convenção D/T/P/C (10/12/2026)
@@ -78,13 +78,14 @@ O diagnóstico que fundamenta a ordem está em [09-diagnostico-2026-12-10.md](09
 ## Próximas etapas
 
 ### Consolidação (antes da Onda 8)
-- [ ] Titular decide os PRs #3 e #4.
+- [x] Titular decide os PRs #3 e #4: mesclados em 10/12/2026, junto com o #5, com CI verde a cada passo.
 - [ ] Aplicar o patch P0: ADCT 91 e 108 revogados (EC 109/2021 e EC 113/2021), corrigido no C11 com testes; índice regenerado byte a byte.
 - [ ] Entrega separada: ADCT 106, 107, 109, 110, 111, 111-A, 112 e 114 revogados pela EC 126/2022, art. 9º (após a LC 200/2023), com 107-A e 113 como controles. Restringir o nome de `todos_artigos_revogados_cf88_marcados_nao_vigentes` aos 5 casos que ele cobre.
 - [ ] Comparador: usar a EC de inclusão nos artigos acrescidos (hoje erra 29-A, 103-B, 111-A, 130-A, 149-A, 212-A e 246), com teste.
 - [ ] Errata do art. 29-A e decisão sobre a leitura de "acima de" (C-06 × C-07).
 - [ ] Jornada semanal: patamar de 42h e de 40h da EC 141/2026 com parâmetro de data.
-- [ ] Métricas honestas no README e no NotebookLM; inventário dentro do `ci.sh`.
+- [x] Métricas honestas no README: cobertura do índice e profundidade lado a lado (PR #5).
+- [ ] Métricas honestas no NotebookLM (o caderno é público); inventário dentro do `ci.sh`.
 
 Aceite: CI verde na KVM 4; índice com as revogações certas; `scripts/inventario.sh` sem axioma fora da lista; README com cobertura do índice e profundidade lado a lado.
 
