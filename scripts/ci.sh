@@ -11,6 +11,7 @@ source "$RAIZ/scripts/env-kvm4.sh"
 FONTE_ORIGINAL="fontes/camara-cf88-original-1988-10-05.html"
 FONTE_ATUAL="fontes/camara-cf88-atualizada-2026-12-09-ec142.html"
 INDICE_OFICIAL="fontes/indice-oficial.tsv"
+REVOGACOES="fontes/revogacoes-sem-nota.tsv"
 
 echo "== [1/6] Compilando ferramentas C (C11 estrito) =="
 nice -n 19 ionice -c 3 make -C ferramentas/c clean all
@@ -24,7 +25,7 @@ echo "== [3/6] Verificando manifesto SHA-256 das fontes oficiais =="
 echo "== [4/6] Validando reprodutibilidade do indice oficial (cf88_extrair) =="
 INDICE_TMP="$TMPDIR/indice-ci-$$.tsv"
 trap 'rm -f "$INDICE_TMP"' EXIT
-./ferramentas/bin/cf88_extrair --entrada "$FONTE_ATUAL" --saida "$INDICE_TMP"
+./ferramentas/bin/cf88_extrair --entrada "$FONTE_ATUAL" --saida "$INDICE_TMP" --revogacoes "$REVOGACOES"
 if ! cmp -s "$INDICE_TMP" "$INDICE_OFICIAL"; then
   echo "ERRO: $INDICE_OFICIAL diverge da saida atual de cf88_extrair. Regenere-o." >&2
   exit 1

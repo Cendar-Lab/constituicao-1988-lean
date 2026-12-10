@@ -19,3 +19,11 @@ Em `ec4b6ad`, `iniciativaPopularValidaArt61P2` contava registros que atingiam o 
 O extrator só reconhecia a revogação quando a nota do caput começava por "(Revogado". No ADCT, a Câmara grava inclusão e revogação na mesma nota: "(Artigo acrescido pela Emenda Constitucional nº 42, de 2003, e revogado pela Emenda Constitucional nº 109, de 2021)". O `cf88_parser_lib.c` passou a reconhecer essa forma, com teste que separa artigo, parágrafo e inciso. O índice foi regenerado: `revogados=5` (arts. 117, 171 e 233 e ADCT 91 e 108). O Lean já marcava os dois como revogados.
 
 **Limite:** a EC 126/2022, art. 9º, revoga os ADCT 106, 107, 109, 110, 111, 111-A, 112 e 114 após a sanção da lei complementar do seu art. 6º. O texto compilado da Câmara mantém esses artigos com a nota "(Vide art. 9º da Emenda Constitucional nº 126, de 2022)", sem marca de revogação. O extrator não tem como inferir a condição a partir do texto. Fica para a entrega da EC 126.
+
+## 10/12/2026 — índice e Lean: ADCT 106 a 114 constavam vigentes
+
+A EC 126/2022, art. 9º, revogou os arts. 106, 107, 109, 110, 111, 111-A, 112 e 114 do ADCT "após a sanção da lei complementar prevista no art. 6º". A condição se cumpriu com a LC 200, sancionada em 30/08/2023. A compilação da Câmara (EC 142) ainda traz o texto dos oito artigos; a do Planalto já os marca como revogados.
+
+Correção: as publicações originais da EC 126 e da LC 200 entraram em `fontes/` com hash no manifesto. `fontes/revogacoes-sem-nota.tsv` lista os oito artigos, e `cf88_extrair --revogacoes` só aplica cada linha se a fonte citada enumerar o artigo em "Ficam revogados ... do Ato das Disposições Constitucionais Transitórias" e se a compilação ainda o trouxer vigente. Se a Câmara passar a anotar a revogação, o CI falha até a linha sair do arquivo. O índice passou a `revogados=13`. No Lean, `adct_novo_regime_fiscal_revogado_ec126` prova os oito como não vigentes e 107-A e 113 como vigentes; `todos_artigos_revogados_cf88_marcados_nao_vigentes` virou `artigos_revogados_listados_marcados_nao_vigentes`, porque cobre uma lista, não prova que ela é completa.
+
+**Limite:** o momento exato da revogação (sanção em 30/08/2023 ou publicação em 31/08/2023) não é modelado; o estado representado é o da EC 142, posterior às duas datas.

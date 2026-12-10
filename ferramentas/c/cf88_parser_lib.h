@@ -30,6 +30,7 @@ typedef struct {
     size_t total_adct;
     size_t total_revogados;
     unsigned int ec_max;
+    char revogacoes_info[256]; /* linha de proveniencia das revogacoes externas ('' se nenhuma) */
 } Cf88IndiceOficial;
 
 void cf88_indice_init(Cf88IndiceOficial *idx);
@@ -88,5 +89,22 @@ int cf88_comparar_indices(
     Cf88ResumoComparacao *out_resumo,
     FILE *out_md
 );
+
+/* Revogacoes que a compilacao nao anota no proprio artigo (ex.: EC 126/2022, art. 9o).
+   Marca `codigo` (ex.: "106", "111-A") da `parte` como revogado pela EC `ec` e grava `resumo`.
+   Retorna 0 em sucesso, -1 se o artigo nao existe no indice e -2 se a fonte ja o registra como revogado
+   (a entrada externa ficou obsoleta e deve sair do arquivo de revogacoes). */
+int cf88_indice_revogar(
+    Cf88IndiceOficial *idx,
+    Cf88Parte parte,
+    const char *codigo,
+    unsigned int ec,
+    const char *resumo
+);
+
+/* Confere no HTML de uma norma a revogacao expressa de `codigo` do ADCT: algum bloco de texto
+   precisa conter "Ficam revogados", "Ato das Disposi" e o codigo como item da enumeracao
+   ("111" nao casa com "111-A"). Retorna 1 se encontrou, 0 se nao, -1 em erro. */
+int cf88_norma_revoga_artigo_adct(const unsigned char *html, size_t tamanho, const char *codigo);
 
 #endif /* CF88_PARSER_LIB_H */

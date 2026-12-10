@@ -686,6 +686,9 @@ int cf88_indice_escrever_tsv(
             caminho_fonte ? caminho_fonte : "desconhecida",
             sha256_fonte ? sha256_fonte : "desconhecido",
             idx->ec_max, idx->total_permanente, idx->total_adct, idx->total_revogados);
+    if (idx->revogacoes_info[0] != '\0') {
+        fprintf(out, "# %s\n", idx->revogacoes_info);
+    }
     fprintf(out, "parte\tartigo\ttitulo\tvigente\tparagrafos\tincisos\talineas\tec_ref\tresumo\n");
 
     for (size_t i = 0u; i < idx->n_artigos; ++i) {
@@ -842,4 +845,81 @@ int cf88_comparar_indices(
     }
 
     return 0;
+}
+
+int cf88_indice_revogar(
+    Cf88IndiceOficial *idx,
+    Cf88Parte parte,
+    const char *codigo,
+    unsigned int ec,
+    const char *resumo
+) {
+    if (!idx || !codigo || !resumo) return -1;
+    for (size_t i = 0u; i < idx->n_artigos; ++i) {
+        Cf88ArtigoIndice *a = &idx->artigos[i];
+        if (a->parte != parte) continue;
+        char cod[32];
+        cf88_artigo_formatar(a, cod);
+        if (strcmp(cod, codigo) != 0) continue;
+        if (!a->vigente) return -2;
+        a->vigente = 0;
+        a->ec_ref = ec;
+        copiar_resumo_utf8(a->resumo, resumo);
+        idx->total_revogados++;
+        return 0;
+    }
+    return -1;
+}
+
+static int item_de_enumeracao(const char *inicio, const char *pos, size_t len) {
+    if (pos == inicio || pos[-1] != ' ') return 0;
+    char depois = pos[len];
+    return depois == ',' || depois == ' ' || depois == '\0';
+}
+
+static int linha_revoga_codigo(const char *linha, const char *codigo) {
+    const char *rev = strstr(linha, "Ficam revogados");
+    if (!rev || !strstr(rev, "Ato das Disposi")) return 0;
+    size_t len = strlen(codigo);
+    if (len == 0u) return 0;
+    for (const char *p = strstr(rev, codigo); p; p = strstr(p + 1, codigo)) {
+        if (item_de_enumeracao(rev, p, len)) return 1;
+    }
+    return 0;
+}
+
+int cf88_norma_revoga_artigo_adct(const unsigned char *html, size_t tamanho, const char *codigo) {
+    if (!html || !codigo) return -1;
+    FILE *tmp = tmpfile();
+    if (!tmp) return -1;
+    Cf88IndiceOficial idx;
+    cf88_indice_init(&idx);
+    int rc = cf88_extrair_html_buffer(html, tamanho, &idx, tmp);
+    cf88_indice_liberar(&idx);
+    if (rc != 0 || fseek(tmp, 0L, SEEK_SET) != 0) {
+        fclose(tmp);
+        return -1;
+    }
+    StrBuf linha = {0};
+    int achou = 0;
+    int ch;
+    while (!achou && (ch = fgetc(tmp)) != EOF) {
+        if (ch == '\n') {
+            if (linha.dados && linha_revoga_codigo(linha.dados, codigo)) achou = 1;
+            linha.len = 0u;
+            if (linha.dados) linha.dados[0] = '\0';
+            continue;
+        }
+        if (sb_garantir(&linha, 1u) != 0) {
+            free(linha.dados);
+            fclose(tmp);
+            return -1;
+        }
+        linha.dados[linha.len++] = (char)ch;
+        linha.dados[linha.len] = '\0';
+    }
+    if (!achou && linha.dados && linha.len > 0u && linha_revoga_codigo(linha.dados, codigo)) achou = 1;
+    free(linha.dados);
+    fclose(tmp);
+    return achou;
 }

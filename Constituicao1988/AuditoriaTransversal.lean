@@ -108,20 +108,26 @@ private theorem escada_monotona :
 -- === 1. Vigência histórica integral (Parte Permanente + ADCT) ===
 
 /--
-Os três artigos integralmente revogados da Parte Permanente da CF/88 (Arts. 117, 171 e 233)
-e os dois artigos revogados do ADCT (Arts. 91 e 108) estão todos formalmente marcados como não vigentes.
+Os 13 artigos integralmente revogados listados no índice oficial (`revogados=13`) estão marcados como não
+vigentes: arts. 117, 171 e 233 da Parte Permanente; arts. 91 e 108 do ADCT; e os oito artigos do ADCT
+revogados pela EC 126/2022, art. 9º. O teorema cobre esta lista; a conferência de que ela coincide com o
+índice é feita fora do Lean, pelo `cf88_extrair` (contagem) e pelo CI.
 -/
-theorem todos_artigos_revogados_cf88_marcados_nao_vigentes :
+theorem artigos_revogados_listados_marcados_nao_vigentes :
     vigenciaArt117.vigente = false ∧
     vigenciaArt171.vigente = false ∧
     vigenciaArt233.vigente = false ∧
     vigenciaADCT91.vigente = false ∧
-    vigenciaADCT108.vigente = false :=
+    vigenciaADCT108.vigente = false ∧
+    (∀ a ∈ artigosRevogadosEC126Art9, (vigenciaADCTNovoRegimeFiscal a).vigente = false) ∧
+    3 + 2 + artigosRevogadosEC126Art9.length = 13 :=
   ⟨ art117_revogado_nao_vigente
   , art171_revogado_nao_vigente
   , art233_revogado_nao_vigente
   , adct91_e_adct108_revogados_nao_vigentes.1
-  , adct91_e_adct108_revogados_nao_vigentes.2 ⟩
+  , adct91_e_adct108_revogados_nao_vigentes.2
+  , adct_novo_regime_fiscal_revogado_ec126.1
+  , rfl ⟩
 
 -- === 2. Poder Reformador: limitações circunstanciais e cláusulas pétreas ===
 

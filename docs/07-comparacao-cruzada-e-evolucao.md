@@ -20,7 +20,7 @@ Cada teorema abaixo liga formalmente módulos de Títulos diferentes e é verifi
 | **Tributário + MP + Orçamento** | Art. 62, § 1º I "d" e § 2º (T. IV) ↔ Art. 150, § 1º e Art. 167, § 3º (T. VI) | `coerencia_tributaria_e_orcamentaria_titulo4_titulo6` | Exceções de anterioridade da MP coincidem exatamente com o Art. 150 § 1º; crédito extraordinário coincide com o Art. 167 § 3º. |
 | **Gatilhos fiscais** | Art. 167-A, caput e § 1º (T. VI) | `gatilho_fiscal_95_implica_supera_85` | Todo ente no gatilho crítico (`> 95%`) já ultrapassou o patamar facultativo (`> 85%`). |
 | **Permanente ↔ ADCT** | Art. 212-A V + Art. 144 § 12 ↔ ADCT Arts. 60, 76 § 6º, 128–131, 139–140 | `coerencia_permanente_e_adct_emendas_estruturantes` | Convergência do Fundeb em 23% (2026), extinção ICMS/ISS (2033), zeramento IBS (2078+) e blindagem FNSP/FUNPEN (50%, sem DRU). |
-| **Revogações históricas** | Arts. 117, 171 e 233 + ADCT Arts. 91 e 108 | `todos_artigos_revogados_cf88_marcados_nao_vigentes` | Todos os artigos integralmente revogados têm `vigente = false`. |
+| **Revogações históricas** | Arts. 117, 171 e 233 + ADCT Arts. 91, 108 e os oito revogados pela EC 126/2022 | `artigos_revogados_listados_marcados_nao_vigentes` | Os 13 artigos da lista têm `vigente = false`; a lista coincide com `revogados=13` do índice, conferido fora do Lean. |
 
 ---
 

@@ -1,5 +1,6 @@
 # Indice estruturado oficial da CF/88 (gerado por cf88_extrair em C11)
-# fonte=fontes/camara-cf88-atualizada-2026-12-09-ec142.html sha256=a7a0b393853d908e6f9dd32bf7fa7bb32dcf8918bb60c177f7d6a90c428dd3c3 ec_max=142 permanente=278 adct=150 revogados=5
+# fonte=fontes/camara-cf88-atualizada-2026-12-09-ec142.html sha256=a7a0b393853d908e6f9dd32bf7fa7bb32dcf8918bb60c177f7d6a90c428dd3c3 ec_max=142 permanente=278 adct=150 revogados=13
+# revogacoes=fontes/revogacoes-sem-nota.tsv sha256=008dc074193dc88542d707ef47e6addea84489d9b9081adf20d832138a32b14e aplicadas=8
 parte	artigo	titulo	vigente	paragrafos	incisos	alineas	ec_ref	resumo
 permanente	1	I	1	1	5	0	original	A República Federativa do Brasil, formada pela união indissolúvel dos Estados e Municípios e do Distrito Federal, constitui-se em Estado
 permanente	2	I	1	0	0	0	original	São Poderes da União, independentes e harmônicos entre si, o Legislativo, o Executivo e o Judiciário.
@@ -391,17 +392,17 @@ adct	102	ADCT	1	2	0	0	EC-99	Enquanto viger o regime especial previsto nesta Emen
 adct	103	ADCT	1	1	0	0	EC-99	Enquanto os Estados, o Distrito Federal e os Municípios estiverem efetuando o pagamento da parcela mensal devida como previsto no caput do 
 adct	104	ADCT	1	1	4	0	EC-132	Se os recursos referidos no art. 101 deste Ato das Disposições Constitucionais Transitórias para o pagamento de precatórios não forem t
 adct	105	ADCT	1	3	0	0	EC-99	Enquanto viger o regime de pagamento de precatórios previsto no art. 101 deste Ato das Disposições Constitucionais Transitórias, é facu
-adct	106	ADCT	1	0	0	0	EC-126	Fica instituído o Novo Regime Fiscal no âmbito dos Orçamentos Fiscal e da Seguridade Social da União, que vigorará por vinte exercício
-adct	107	ADCT	1	17	16	0	EC-127	Ficam estabelecidos, para cada exercício, limites individualizados para as despesas primárias: (“Caput” do artigo acrescido pela Emend
+adct	106	ADCT	0	0	0	0	EC-126	(Revogado pela EC 126/2022, art. 9º, após a sanção da LC 200/2023 em 30/08/2023; sem nota na compilação da Câmara)
+adct	107	ADCT	0	17	16	0	EC-126	(Revogado pela EC 126/2022, art. 9º, após a sanção da LC 200/2023 em 30/08/2023; sem nota na compilação da Câmara)
 adct	107-A	ADCT	1	8	8	0	EC-126	Até o fim de 2026, fica estabelecido, para cada exercício financeiro, limite para alocação na proposta orçamentária das despesas com p
 adct	108	ADCT	0	0	0	0	EC-113	(Artigo acrescido pela Emenda Constitucional nº 95, de 2016, e revogado pela Emenda Constitucional nº 113, de 2021)
-adct	109	ADCT	1	5	14	4	EC-126	Se verificado, na aprovação da lei orçamentária, que, no âmbito das despesas sujeitas aos limites do art. 107 deste Ato das Disposiçõ
-adct	110	ADCT	1	0	2	0	EC-126	Na vigência do Novo Regime Fiscal, as aplicações mínimas em ações e serviços públicos de saúde e em manutenção e desenvolvimento 
-adct	111	ADCT	1	0	0	0	EC-126	A partir do exercício financeiro de 2018, até o exercício financeiro de 2022, a aprovação e a execução previstas nos §§ 9º e 11 do
-adct	111-A	ADCT	1	0	0	0	EC-126	A partir do exercício financeiro de 2024, até o último exercício de vigência do Novo Regime Fiscal, a aprovação e a execução previs
-adct	112	ADCT	1	0	2	0	EC-126	As disposições introduzidas pelo Novo Regime Fiscal: (Vide art. 9º da Emenda Constitucional nº 126, de 2022)
+adct	109	ADCT	0	5	14	4	EC-126	(Revogado pela EC 126/2022, art. 9º, após a sanção da LC 200/2023 em 30/08/2023; sem nota na compilação da Câmara)
+adct	110	ADCT	0	0	2	0	EC-126	(Revogado pela EC 126/2022, art. 9º, após a sanção da LC 200/2023 em 30/08/2023; sem nota na compilação da Câmara)
+adct	111	ADCT	0	0	0	0	EC-126	(Revogado pela EC 126/2022, art. 9º, após a sanção da LC 200/2023 em 30/08/2023; sem nota na compilação da Câmara)
+adct	111-A	ADCT	0	0	0	0	EC-126	(Revogado pela EC 126/2022, art. 9º, após a sanção da LC 200/2023 em 30/08/2023; sem nota na compilação da Câmara)
+adct	112	ADCT	0	0	2	0	EC-126	(Revogado pela EC 126/2022, art. 9º, após a sanção da LC 200/2023 em 30/08/2023; sem nota na compilação da Câmara)
 adct	113	ADCT	1	0	0	0	EC-95	A proposição legislativa que crie ou altere despesa obrigatória ou renúncia de receita deverá ser acompanhada da estimativa do seu impa
-adct	114	ADCT	1	0	0	0	EC-126	A tramitação de proposição elencada no caput do art. 59 da Constituição Federal, ressalvada a referida no seu inciso V, quando acarret
+adct	114	ADCT	0	0	0	0	EC-126	(Revogado pela EC 126/2022, art. 9º, após a sanção da LC 200/2023 em 30/08/2023; sem nota na compilação da Câmara)
 adct	115	ADCT	1	3	4	0	EC-136	Fica excepcionalmente autorizado o parcelamento das contribuições previdenciárias e dos demais débitos dos Estados, do Distrito Federal 
 adct	116	ADCT	1	12	13	7	EC-136	Fica excepcionalmente autorizado o parcelamento dos débitos decorrentes de contribuições previdenciárias dos Municípios, incluídas sua
 adct	116-A	ADCT	1	1	0	0	EC-136	Fica excepcionalmente autorizado o parcelamento dos débitos decorrentes de contribuições previdenciárias dos consórcios públicos inter

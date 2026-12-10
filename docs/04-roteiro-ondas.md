@@ -80,7 +80,7 @@ O diagnóstico que fundamenta a ordem está em [09-diagnostico-2026-12-10.md](09
 ### Consolidação (antes da Onda 8)
 - [x] Titular decide os PRs #3 e #4: mesclados em 10/12/2026, junto com o #5, com CI verde a cada passo.
 - [x] Aplicar o patch P0: ADCT 91 e 108 revogados (EC 109/2021 e EC 113/2021), corrigido no C11 com testes; índice regenerado byte a byte (`revogados=5`). Feito em 10/12/2026; ver [erratas](erratas.md).
-- [ ] Entrega separada: ADCT 106, 107, 109, 110, 111, 111-A, 112 e 114 revogados pela EC 126/2022, art. 9º (após a LC 200/2023), com 107-A e 113 como controles. Restringir o nome de `todos_artigos_revogados_cf88_marcados_nao_vigentes` aos 5 casos que ele cobre.
+- [x] Entrega separada: ADCT 106, 107, 109, 110, 111, 111-A, 112 e 114 revogados pela EC 126/2022, art. 9º (após a LC 200/2023), com 107-A e 113 como controles. O teorema virou `artigos_revogados_listados_marcados_nao_vigentes` (13 artigos). Feito em 10/12/2026; ver [erratas](erratas.md).
 - [ ] Comparador: usar a EC de inclusão nos artigos acrescidos (hoje erra 29-A, 103-B, 111-A, 130-A, 149-A, 212-A e 246), com teste.
 - [ ] Errata do art. 29-A e decisão sobre a leitura de "acima de" (C-06 × C-07).
 - [ ] Jornada semanal: patamar de 42h e de 40h da EC 141/2026 com parâmetro de data.

@@ -8,7 +8,7 @@
 static void imprimir_uso(const char *prog) {
     fprintf(stderr,
             "Uso:\n"
-            "  %s --entrada <fonte.html> --saida <indice.tsv> [--texto-utf8 <texto.txt>]\n"
+            "  %s --entrada <fonte.html> --saida <indice.tsv> [--texto-utf8 <texto.txt>] [--revogacoes <revogacoes.tsv>]\n"
             "  %s --comparar <base.html> <alvo.html> [--relatorio <relatorio.md>]\n",
             prog, prog);
 }
@@ -113,10 +113,106 @@ static int executar_comparacao(const char *base_path, const char *alvo_path, con
     return 0;
 }
 
+/* Divide `linha` em ate `max` campos separados por TAB (modifica a linha). */
+static size_t dividir_tab(char *linha, char **campos, size_t max) {
+    size_t n = 0u;
+    char *p = linha;
+    while (n < max) {
+        campos[n++] = p;
+        char *tab = strchr(p, '\t');
+        if (!tab) break;
+        *tab = '\0';
+        p = tab + 1;
+    }
+    return n;
+}
+
+/* Aplica fontes/revogacoes-sem-nota.tsv: parte, artigo, ec, fonte, resumo.
+   Cada revogacao precisa estar expressa na fonte citada e o artigo precisa constar vigente no indice. */
+static int aplicar_revogacoes(Cf88IndiceOficial *idx, const char *caminho) {
+    unsigned char *bytes = NULL;
+    size_t tam = 0u;
+    if (carregar_bytes(caminho, &bytes, &tam) != 0) {
+        fprintf(stderr, "cf88_extrair: erro ao ler revogacoes '%s'\n", caminho);
+        return -1;
+    }
+    char sha256[65];
+    if (cf88_sha256_buffer_hex(bytes, tam, sha256) != 0) {
+        free(bytes);
+        return -1;
+    }
+    size_t aplicadas = 0u;
+    int rc = 0;
+    char *cursor = (char *)bytes;
+    unsigned int num_linha = 0u;
+    while (rc == 0 && cursor && *cursor) {
+        char *fim = strchr(cursor, '\n');
+        if (fim) *fim = '\0';
+        char *linha = cursor;
+        cursor = fim ? fim + 1 : NULL;
+        ++num_linha;
+        size_t len = strlen(linha);
+        if (len > 0u && linha[len - 1u] == '\r') linha[--len] = '\0';
+        if (len == 0u || linha[0] == '#') continue;
+
+        char *c[5];
+        if (dividir_tab(linha, c, 5u) != 5u) {
+            fprintf(stderr, "cf88_extrair: %s:%u: esperava 5 colunas\n", caminho, num_linha);
+            rc = -1;
+            break;
+        }
+        if (strcmp(c[0], "adct") != 0) {
+            fprintf(stderr, "cf88_extrair: %s:%u: so o ADCT e suportado\n", caminho, num_linha);
+            rc = -1;
+            break;
+        }
+        char *fim_ec = NULL;
+        unsigned long ec = strtoul(c[2], &fim_ec, 10);
+        if (!fim_ec || *fim_ec != '\0' || ec == 0ul || ec > 9999ul) {
+            fprintf(stderr, "cf88_extrair: %s:%u: EC invalida '%s'\n", caminho, num_linha, c[2]);
+            rc = -1;
+            break;
+        }
+        unsigned char *norma = NULL;
+        size_t tam_norma = 0u;
+        if (carregar_bytes(c[3], &norma, &tam_norma) != 0) {
+            fprintf(stderr, "cf88_extrair: %s:%u: fonte '%s' ausente\n", caminho, num_linha, c[3]);
+            rc = -1;
+            break;
+        }
+        int expressa = cf88_norma_revoga_artigo_adct(norma, tam_norma, c[1]);
+        free(norma);
+        if (expressa != 1) {
+            fprintf(stderr, "cf88_extrair: %s:%u: '%s' nao revoga expressamente o art. %s do ADCT\n",
+                    caminho, num_linha, c[3], c[1]);
+            rc = -1;
+            break;
+        }
+        int r = cf88_indice_revogar(idx, CF88_PARTE_ADCT, c[1], (unsigned int)ec, c[4]);
+        if (r == -1) {
+            fprintf(stderr, "cf88_extrair: %s:%u: art. %s do ADCT nao existe na fonte\n", caminho, num_linha, c[1]);
+            rc = -1;
+        } else if (r == -2) {
+            fprintf(stderr, "cf88_extrair: %s:%u: a fonte ja registra o art. %s do ADCT como revogado; "
+                            "retire a linha\n", caminho, num_linha, c[1]);
+            rc = -1;
+        } else {
+            ++aplicadas;
+        }
+    }
+    free(bytes);
+    if (rc == 0) {
+        snprintf(idx->revogacoes_info, sizeof(idx->revogacoes_info),
+                 "revogacoes=%s sha256=%s aplicadas=%zu", caminho, sha256, aplicadas);
+    }
+    return rc;
+}
+
 int main(int argc, char **argv) {
     const char *entrada = NULL;
     const char *saida = NULL;
     const char *texto_utf8 = NULL;
+    const char *revogacoes = NULL;
     const char *comp_base = NULL;
     const char *comp_alvo = NULL;
     const char *relatorio_md = NULL;
@@ -128,6 +224,8 @@ int main(int argc, char **argv) {
             saida = argv[++i];
         } else if (strcmp(argv[i], "--texto-utf8") == 0 && i + 1 < argc) {
             texto_utf8 = argv[++i];
+        } else if (strcmp(argv[i], "--revogacoes") == 0 && i + 1 < argc) {
+            revogacoes = argv[++i];
         } else if (strcmp(argv[i], "--comparar") == 0 && i + 2 < argc) {
             comp_base = argv[++i];
             comp_alvo = argv[++i];
@@ -185,6 +283,10 @@ int main(int argc, char **argv) {
     if (rc != 0) {
         cf88_indice_liberar(&idx);
         fprintf(stderr, "cf88_extrair: erro durante parsing HTML\n");
+        return 1;
+    }
+    if (revogacoes && aplicar_revogacoes(&idx, revogacoes) != 0) {
+        cf88_indice_liberar(&idx);
         return 1;
     }
 

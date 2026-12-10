@@ -7,7 +7,7 @@
 -- @cf88: id=adct-art-92-A-zfm-50-anos art=adct-92-A status=formalizado ec=EC-83 fonte=camara-cf88-atualizada-2026-12-09-ec142.html
 -- @cf88: id=adct-art-92-B-zfm-ibs-cbs art=adct-92-B status=formalizado ec=EC-132 fonte=camara-cf88-atualizada-2026-12-09-ec142.html
 -- @cf88: id=adct-art-107-A-teto-precatorios art=adct-107-A status=formalizado ec=EC-126 fonte=camara-cf88-atualizada-2026-12-09-ec142.html
--- @cf88: id=adct-art-111-A-emendas-2024 art=adct-111-A status=formalizado ec=EC-126 fonte=camara-cf88-atualizada-2026-12-09-ec142.html
+-- @cf88: id=adct-art-111-A-revogado-ec126 art=adct-111-A status=formalizado ec=EC-126 fonte=camara-cf88-atualizada-2026-12-09-ec142.html
 -- @cf88: id=adct-art-116-A-consorcios-previdencia art=adct-116-A status=formalizado ec=EC-136 fonte=camara-cf88-atualizada-2026-12-09-ec142.html
 import Constituicao1988.Nucleo.Estrutura
 import Constituicao1988.TituloV.DefesaDoEstado
@@ -34,8 +34,10 @@ Seleção de regras, constantes e provas. O panorama abaixo inclui disposições
   - DRU (30% até 2032, excluindo seguridade, salário-educação, transferências e **FNSP/FUNPEN**
     pela **EC 142/2026**), DRE Estados/DF (30% até 2032) e DRM Municípios (**50%** até 2026 e
     **30%** de 2027 a 2032 pela **EC 136/2025**);
-- **Dispositivos revogados no ADCT:** `Art. 91` (revogado pela EC 109/2021) e `Art. 108` (revogado
-  pela EC 113/2021);
+- **Dispositivos revogados no ADCT:** `Art. 91` (revogado pela EC 109/2021), `Art. 108` (revogado
+  pela EC 113/2021) e os arts. 106, 107, 109, 110, 111, 111-A, 112 e 114 (Novo Regime Fiscal da
+  EC 95/2016), revogados pela EC 126/2022, art. 9º, após a sanção da LC 200/2023 (30/08/2023). A
+  compilação da Câmara ainda traz o texto desses oito; a revogação vem de `fontes/revogacoes-sem-nota.tsv`;
 - **Precatórios, Regime Fiscal e Parcelamentos Previdenciários (Arts. 86–87, 97, 101–117, 107-A, 111-A, 116-A):**
   - RPV subsidiária (40 SM Estados/DF, 30 SM Municípios — Arts. 87 e 97 § 12), atualização IPCA + 2% a.a.
     limitada à Selic (Art. 97 §§ 16 e 16-A — EC 136/2025), estimativa obrigatória de impacto (Art. 113),
@@ -112,6 +114,23 @@ def vigenciaADCT91 : EstadoVigencia :=
 /-- Art. 108 do ADCT: expressamente revogado pela Emenda Constitucional nº 113, de 2021. -/
 def vigenciaADCT108 : EstadoVigencia :=
   .revogadaPor { numero := 113, ano := 2021 }
+
+/-- EC 126/2022, art. 9º: "Ficam revogados os arts. 106, 107, 109, 110, 111, 111-A, 112 e 114 do Ato
+das Disposições Constitucionais Transitórias após a sanção da lei complementar prevista no art. 6º".
+A condição se cumpriu com a LC 200, de 30/08/2023 (`fontes/camara-lc200-2023-08-30-original.html`).
+O estado modelado é o da EC 142 (2026), posterior à condição. -/
+def ecRevogacaoNovoRegimeFiscal : EmendaConstitucional := { numero := 126, ano := 2022 }
+
+/-- Artigos do ADCT revogados pela EC 126/2022, art. 9º, na ordem da enumeração. -/
+def artigosRevogadosEC126Art9 : List String := ["106", "107", "109", "110", "111", "111-A", "112", "114"]
+
+/-- Vigência, no estado da EC 142, de um artigo do bloco dos arts. 106 a 114 do ADCT (Novo Regime Fiscal
+da EC 95/2016). `107-A` (EC 114/2021) e `113` (EC 95/2016) ficam fora da enumeração do art. 9º. -/
+def vigenciaADCTNovoRegimeFiscal (artigo : String) : EstadoVigencia :=
+  if artigo ∈ artigosRevogadosEC126Art9 then .revogadaPor ecRevogacaoNovoRegimeFiscal
+  else if artigo = "107-A" then .incluidaPor { numero := 114, ano := 2021 }
+  else if artigo = "113" then .incluidaPor { numero := 95, ano := 2016 }
+  else .redacaoOriginal
 
 -- === Precatórios, RPV Subsidiária e Parcelamentos Previdenciários (Arts. 87, 97, 115–117 e 116-A) ===
 
@@ -200,6 +219,17 @@ theorem drm_municipios_ec136_trajetoria :
 theorem adct91_e_adct108_revogados_nao_vigentes :
     vigenciaADCT91.vigente = false ∧ vigenciaADCT108.vigente = false :=
   ⟨rfl, rfl⟩
+
+/-- EC 126/2022, art. 9º: os oito artigos enumerados não estão vigentes; 107-A e 113, vizinhos fora
+da enumeração, continuam vigentes (controles contra uma revogação do bloco inteiro). -/
+theorem adct_novo_regime_fiscal_revogado_ec126 :
+    (∀ a ∈ artigosRevogadosEC126Art9, (vigenciaADCTNovoRegimeFiscal a).vigente = false) ∧
+    (vigenciaADCTNovoRegimeFiscal "107-A").vigente = true ∧
+    (vigenciaADCTNovoRegimeFiscal "113").vigente = true ∧
+    artigosRevogadosEC126Art9.length = 8 := by
+  refine ⟨?_, rfl, rfl, rfl⟩
+  intro a ha
+  simp [vigenciaADCTNovoRegimeFiscal, ha, EstadoVigencia.vigente]
 
 /-- Art. 125 e Art. 127 (EC 132/2023): soma exata das alíquotas-teste (2026 = 1,0%; 2027–2028 = 0,10%). -/
 theorem reforma_tributaria_aliquotas_teste_exatas :

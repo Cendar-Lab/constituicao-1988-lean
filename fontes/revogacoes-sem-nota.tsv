@@ -1,0 +1,13 @@
+# Revogacoes que o texto compilado da Camara nao registra no proprio artigo.
+# Aplicadas por cf88_extrair --revogacoes ao gerar indice-oficial.tsv.
+# Cada linha exige que o artigo exista e conste vigente na fonte; se a Camara passar a anotar a revogacao,
+# o extrator falha e a linha deve sair daqui.
+# Colunas: parte, artigo, ec, fonte (no MANIFESTO.sha256), resumo gravado no indice.
+adct	106	126	fontes/camara-ec126-2022-12-21-original.html	(Revogado pela EC 126/2022, art. 9º, após a sanção da LC 200/2023 em 30/08/2023; sem nota na compilação da Câmara)
+adct	107	126	fontes/camara-ec126-2022-12-21-original.html	(Revogado pela EC 126/2022, art. 9º, após a sanção da LC 200/2023 em 30/08/2023; sem nota na compilação da Câmara)
+adct	109	126	fontes/camara-ec126-2022-12-21-original.html	(Revogado pela EC 126/2022, art. 9º, após a sanção da LC 200/2023 em 30/08/2023; sem nota na compilação da Câmara)
+adct	110	126	fontes/camara-ec126-2022-12-21-original.html	(Revogado pela EC 126/2022, art. 9º, após a sanção da LC 200/2023 em 30/08/2023; sem nota na compilação da Câmara)
+adct	111	126	fontes/camara-ec126-2022-12-21-original.html	(Revogado pela EC 126/2022, art. 9º, após a sanção da LC 200/2023 em 30/08/2023; sem nota na compilação da Câmara)
+adct	111-A	126	fontes/camara-ec126-2022-12-21-original.html	(Revogado pela EC 126/2022, art. 9º, após a sanção da LC 200/2023 em 30/08/2023; sem nota na compilação da Câmara)
+adct	112	126	fontes/camara-ec126-2022-12-21-original.html	(Revogado pela EC 126/2022, art. 9º, após a sanção da LC 200/2023 em 30/08/2023; sem nota na compilação da Câmara)
+adct	114	126	fontes/camara-ec126-2022-12-21-original.html	(Revogado pela EC 126/2022, art. 9º, após a sanção da LC 200/2023 em 30/08/2023; sem nota na compilação da Câmara)

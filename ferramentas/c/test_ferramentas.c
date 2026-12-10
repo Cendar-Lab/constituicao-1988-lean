@@ -182,6 +182,51 @@ static void testar_notas_de_revogacao_adct(void) {
     cf88_indice_liberar(&idx);
 }
 
+static void testar_revogacoes_sem_nota(void) {
+    const char *cf =
+        "<p>T&Iacute;TULO I</p>"
+        "<p>Art. 111. Artigo permanente com o mesmo numero.</p>"
+        "<h1>ATO DAS DISPOSI&Ccedil;&Otilde;ES CONSTITUCIONAIS TRANSIT&Oacute;RIAS</h1>"
+        "<p>Art. 111. Texto vigente na compilacao.</p>"
+        "<p>Art. 111-A. Texto vigente na compilacao.</p>"
+        "<p>Art. 113. Controle que continua vigente.</p>"
+        "<p>Art. 114. (Revogado pela Emenda Constitucional n&ordm; 126, de 2022)</p>";
+    Cf88IndiceOficial idx;
+    cf88_indice_init(&idx);
+    VERIFICAR(cf88_extrair_html_buffer((const unsigned char *)cf, strlen(cf), &idx, NULL) == 0,
+              "le o ADCT de teste");
+    VERIFICAR(idx.total_revogados == 1u, "so o art. 114 traz nota de revogacao");
+    VERIFICAR(cf88_indice_revogar(&idx, CF88_PARTE_ADCT, "111-A", 126u, "(Revogado)") == 0,
+              "revoga 111-A sem tocar no 111");
+    VERIFICAR(idx.n_artigos == 5u && idx.artigos[1].vigente == 1 && idx.artigos[2].vigente == 0 &&
+              idx.artigos[2].ec_ref == 126u && strcmp(idx.artigos[2].resumo, "(Revogado)") == 0,
+              "111 continua vigente e 111-A passa a revogado pela EC 126");
+    VERIFICAR(idx.total_revogados == 2u, "contagem de revogados inclui a revogacao externa");
+    VERIFICAR(cf88_indice_revogar(&idx, CF88_PARTE_ADCT, "114", 126u, "x") == -2,
+              "entrada obsoleta: a fonte ja anota a revogacao");
+    VERIFICAR(cf88_indice_revogar(&idx, CF88_PARTE_ADCT, "999", 126u, "x") == -1,
+              "artigo inexistente e erro");
+    VERIFICAR(cf88_indice_revogar(&idx, CF88_PARTE_PERMANENTE, "113", 126u, "x") == -1,
+              "a parte permanente nao e confundida com o ADCT");
+    VERIFICAR(idx.artigos[0].vigente == 1, "o art. 111 permanente segue vigente");
+    cf88_indice_liberar(&idx);
+
+    const char *ec =
+        "<p>Art. 9&ordm; Ficam revogados os arts. 106, 107, 109, 110, 111, 111-A, 112 e 114 do "
+        "Ato das Disposi&ccedil;&otilde;es Constitucionais Transit&oacute;rias ap&oacute;s a "
+        "san&ccedil;&atilde;o da lei complementar prevista no art. 6&ordm; desta Emenda.</p>"
+        "<p>Art. 10. Remete aos arts. 113 e 115 sem revogar.</p>";
+    size_t n = strlen(ec);
+    const unsigned char *u = (const unsigned char *)ec;
+    VERIFICAR(cf88_norma_revoga_artigo_adct(u, n, "106") == 1, "106 esta na enumeracao");
+    VERIFICAR(cf88_norma_revoga_artigo_adct(u, n, "111") == 1, "111 seguido de virgula");
+    VERIFICAR(cf88_norma_revoga_artigo_adct(u, n, "111-A") == 1, "111-A esta na enumeracao");
+    VERIFICAR(cf88_norma_revoga_artigo_adct(u, n, "114") == 1, "114 seguido de espaco");
+    VERIFICAR(cf88_norma_revoga_artigo_adct(u, n, "113") == 0, "113 so aparece fora da revogacao");
+    VERIFICAR(cf88_norma_revoga_artigo_adct(u, n, "11") == 0, "11 nao casa dentro de 111");
+    VERIFICAR(cf88_norma_revoga_artigo_adct(u, n, "107-A") == 0, "107-A nao foi revogado");
+}
+
 static void testar_parser_win1252(void) {
     /* Bytes Windows-1252: 0xBA = º, 0xE7 = ç, 0xE3 = ã, 0xA7 = § */
     const unsigned char raw[] =
@@ -291,6 +336,7 @@ int main(void) {
     testar_tag_regras();
     testar_parser_html_constitucional();
     testar_notas_de_revogacao_adct();
+    testar_revogacoes_sem_nota();
     testar_parser_win1252();
     testar_auditor_manifesto_e_indice();
     testar_comparacao_diacronica_e_metricas();
