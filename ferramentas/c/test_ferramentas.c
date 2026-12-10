@@ -227,6 +227,52 @@ static void testar_revogacoes_sem_nota(void) {
     VERIFICAR(cf88_norma_revoga_artigo_adct(u, n, "107-A") == 0, "107-A nao foi revogado");
 }
 
+static void testar_ec_de_inclusao(void) {
+    const char *base =
+        "<p>T&Iacute;TULO I</p>"
+        "<p>Art. 1&ordm; Artigo original.</p>";
+    const char *alvo =
+        "<p>T&Iacute;TULO I</p>"
+        "<p>Art. 1&ordm; Artigo original. (Par&aacute;grafo &uacute;nico acrescido pela Emenda "
+        "Constitucional n&ordm; 39, de 2002)</p>"
+        "<p>Art. 29-A. Caput. (&ldquo;Caput&rdquo; do artigo acrescido pela Emenda Constitucional "
+        "n&ordm; 25, de 2000, e com nova reda&ccedil;&atilde;o dada pela Emenda Constitucional "
+        "n&ordm; 109, de 2021)</p>"
+        "<p>Art. 156-A. Caput sem nota.</p>"
+        "<p>&sect; 1&ordm; Paragrafo. (Par&aacute;grafo acrescido pela Emenda Constitucional n&ordm; 133, de 2024)</p>"
+        "<p>(Artigo acrescido pela Emenda Constitucional n&ordm; 132, de 2023)</p>";
+    Cf88IndiceOficial b, a;
+    cf88_indice_init(&b);
+    cf88_indice_init(&a);
+    VERIFICAR(cf88_extrair_html_buffer((const unsigned char *)base, strlen(base), &b, NULL) == 0, "le base");
+    VERIFICAR(cf88_extrair_html_buffer((const unsigned char *)alvo, strlen(alvo), &a, NULL) == 0, "le alvo");
+    if (a.n_artigos == 3u) {
+        VERIFICAR(a.artigos[0].ec_inclusao == 0u, "nota de paragrafo nao e inclusao do artigo");
+        VERIFICAR(a.artigos[1].ec_inclusao == 25u && a.artigos[1].ec_ref == 109u,
+                  "29-A: incluido pela EC 25, maior EC citada 109");
+        VERIFICAR(a.artigos[2].ec_inclusao == 132u && a.artigos[2].ec_ref == 133u,
+                  "156-A: nota de inclusao em bloco posterior vale; nota de paragrafo nao");
+    } else {
+        VERIFICAR(0, "alvo deve ter 3 artigos");
+    }
+    FILE *md = tmpfile();
+    VERIFICAR(md != NULL, "tmpfile");
+    if (md) {
+        VERIFICAR(cf88_comparar_indices(&b, &a, "base", "alvo", NULL, md) == 0, "compara");
+        char buf[4096];
+        size_t n = 0u;
+        if (fseek(md, 0L, SEEK_SET) == 0) n = fread(buf, 1u, sizeof(buf) - 1u, md);
+        buf[n] = '\0';
+        VERIFICAR(strstr(buf, "`Art. 29-A` (Titulo I, incluido pela EC-25)") != NULL,
+                  "relatorio usa a EC de inclusao, nao a maior EC citada");
+        VERIFICAR(strstr(buf, "`Art. 156-A` (Titulo I, incluido pela EC-132)") != NULL,
+                  "relatorio usa a nota de inclusao do fim do artigo");
+        fclose(md);
+    }
+    cf88_indice_liberar(&b);
+    cf88_indice_liberar(&a);
+}
+
 static void testar_parser_win1252(void) {
     /* Bytes Windows-1252: 0xBA = º, 0xE7 = ç, 0xE3 = ã, 0xA7 = § */
     const unsigned char raw[] =
@@ -337,6 +383,7 @@ int main(void) {
     testar_parser_html_constitucional();
     testar_notas_de_revogacao_adct();
     testar_revogacoes_sem_nota();
+    testar_ec_de_inclusao();
     testar_parser_win1252();
     testar_auditor_manifesto_e_indice();
     testar_comparacao_diacronica_e_metricas();

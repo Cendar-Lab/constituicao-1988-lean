@@ -19,6 +19,7 @@ typedef struct {
     unsigned int incisos;
     unsigned int alineas;
     unsigned int ec_ref; /* maior numero de EC citado no artigo (0 = original) */
+    unsigned int ec_inclusao; /* EC da nota "(Artigo acrescido ..." ou "(Caput do artigo acrescido ..."; 0 = sem nota */
     char resumo[160];  /* inicio do caput normalizado em UTF-8 */
 } Cf88ArtigoIndice;
 

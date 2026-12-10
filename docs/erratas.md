@@ -27,3 +27,9 @@ A EC 126/2022, art. 9º, revogou os arts. 106, 107, 109, 110, 111, 111-A, 112 e 
 Correção: as publicações originais da EC 126 e da LC 200 entraram em `fontes/` com hash no manifesto. `fontes/revogacoes-sem-nota.tsv` lista os oito artigos, e `cf88_extrair --revogacoes` só aplica cada linha se a fonte citada enumerar o artigo em "Ficam revogados ... do Ato das Disposições Constitucionais Transitórias" e se a compilação ainda o trouxer vigente. Se a Câmara passar a anotar a revogação, o CI falha até a linha sair do arquivo. O índice passou a `revogados=13`. No Lean, `adct_novo_regime_fiscal_revogado_ec126` prova os oito como não vigentes e 107-A e 113 como vigentes; `todos_artigos_revogados_cf88_marcados_nao_vigentes` virou `artigos_revogados_listados_marcados_nao_vigentes`, porque cobre uma lista, não prova que ela é completa.
 
 **Limite:** o momento exato da revogação (sanção em 30/08/2023 ou publicação em 31/08/2023) não é modelado; o estado representado é o da EC 142, posterior às duas datas.
+
+## 10/12/2026 — comparador: EC de inclusão dos artigos acrescidos
+
+O relatório 1988 × EC 142 rotulava cada artigo acrescido com a maior EC citada nele, não com a que o incluiu. Erravam 7 dos 33: 29-A (EC 25/2000, aparecia EC 109), 103-B, 111-A e 130-A (EC 45/2004), 149-A (EC 39/2002), 212-A (EC 108/2020) e 246 (EC 6/1995). O `cf88_parser_lib.c` passou a guardar `ec_inclusao`, lida da primeira nota "(Artigo acrescido pela Emenda Constitucional nº N" ou "Caput do artigo acrescido pela ..." do próprio artigo; notas de parágrafo, inciso e alínea não contam. Os 33 artigos acrescidos têm nota. Artigo sem nota sai marcado como tal, com a maior EC citada. Teste no C11 cobre a nota no caput, a nota no fim do artigo e a nota de parágrafo.
+
+**Limite:** a coluna `ec_ref` do `indice-oficial.tsv` continua sendo a maior EC citada no artigo; só o relatório do comparador mudou.

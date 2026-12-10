@@ -339,6 +339,34 @@ static unsigned int extrair_maior_ec_no_bloco(const char *s) {
     return maior;
 }
 
+/* EC que acrescentou o artigo, lida da primeira nota de inclusao do proprio artigo:
+   "(Artigo acrescido pela Emenda Constitucional nº N" ou "Caput do artigo acrescido pela ...".
+   Notas de paragrafo, inciso ou alinea nao contam. Retorna 0 se nao houver nota. */
+static unsigned int extrair_ec_inclusao_artigo(const char *s) {
+    static const char *const marcas[] = {
+        "(Artigo acrescido pela Emenda Constitucional",
+        " do artigo acrescido pela Emenda Constitucional"
+    };
+    for (const char *p = s; *p; ++p) {
+        for (size_t m = 0u; m < sizeof(marcas) / sizeof(marcas[0]); ++m) {
+            if (!comeca_com_ci_ascii(p, marcas[m])) continue;
+            const char *q = p + strlen(marcas[m]);
+            size_t passos = 0u;
+            while (*q && passos < 16u && !isdigit((unsigned char)*q)) {
+                ++q;
+                ++passos;
+            }
+            unsigned int num = 0u;
+            while (isdigit((unsigned char)*q) && num < 10000u) {
+                num = num * 10u + (unsigned int)(*q - '0');
+                ++q;
+            }
+            if (num > 0u && num < 1000u) return num;
+        }
+    }
+    return 0u;
+}
+
 static int parse_titulo_linha(const char *s, char out_titulo[16]) {
     /* Casa "TÍTULO I" .. "TÍTULO IX" (UTF-8: T\xC3\x8DTULO) */
     const char *p = NULL;
@@ -524,6 +552,7 @@ static int processar_bloco(EstadoParser *est, Cf88IndiceOficial *idx, const char
         snprintf(art.titulo, sizeof(art.titulo), "%s", est->titulo_atual);
         art.vigente = texto_e_revogado(resto) ? 0 : 1;
         art.ec_ref = ec_bloco;
+        art.ec_inclusao = extrair_ec_inclusao_artigo(resto);
         copiar_resumo_utf8(art.resumo, resto);
 
         if (adicionar_artigo(idx, &art) != 0) {
@@ -536,6 +565,9 @@ static int processar_bloco(EstadoParser *est, Cf88IndiceOficial *idx, const char
 
     if (est->tem_artigo_atual) {
         Cf88ArtigoIndice *atual = &idx->artigos[est->idx_artigo_atual];
+        if (atual->ec_inclusao == 0u) {
+            atual->ec_inclusao = extrair_ec_inclusao_artigo(bloco);
+        }
         if (ec_bloco > atual->ec_ref) {
             atual->ec_ref = ec_bloco;
         }
@@ -826,7 +858,12 @@ int cf88_comparar_indices(
             if (!buscar_artigo_no_indice(base, a->parte, a->numero, a->sufixo)) {
                 char cod[32];
                 cf88_artigo_formatar(a, cod);
-                fprintf(out_md, "- `Art. %s` (Titulo %s, EC-%u)\n", cod, a->titulo, a->ec_ref);
+                if (a->ec_inclusao > 0u) {
+                    fprintf(out_md, "- `Art. %s` (Titulo %s, incluido pela EC-%u)\n", cod, a->titulo, a->ec_inclusao);
+                } else {
+                    fprintf(out_md, "- `Art. %s` (Titulo %s, sem nota de inclusao; maior EC citada: EC-%u)\n",
+                            cod, a->titulo, a->ec_ref);
+                }
             }
         }
 
