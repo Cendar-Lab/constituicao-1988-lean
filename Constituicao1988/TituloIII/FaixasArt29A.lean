@@ -21,9 +21,9 @@ Os incisos III a V começam em "X mil e um", sinal de que "entre a e b" inclui o
 Com essa leitura, 100.000 habitantes cabem no inciso I e no inciso II, com percentuais
 diferentes. Já "acima de 8.000.001" deixa 8.000.001 sem inciso se "acima de" for estrito.
 
-`EntesFederados.tetoDespesaCamaraPorMilArt29A` usa limites `≤` e escolhe, sem dizer, o inciso I
-em 100.000 e o inciso VI em 8.000.001. Aqui os incisos ficam literais, e a leitura de
-"acima de" entra como hipótese explícita.
+`EntesFederados.tetoDespesaCamaraPorMilArt29A` usa limites `≤` e aplica o inciso I em 100.000 e o
+inciso VI em 8.000.001. Aqui os incisos ficam literais, a leitura de "acima de" entra como hipótese
+explícita, e `teto_segue_leitura_adotada` prova que o teto do modelo é o da leitura adotada.
 -/
 
 namespace Constituicao1988.TituloIII.FaixasArt29A
@@ -139,7 +139,52 @@ theorem cobertura_inclusiva : cobertura .inclusiva := by
   · exact pertence .v (emTodos _) (by simp [aplicaInciso]; omega)
   · exact pertence .vi (emTodos _) (by simp [aplicaInciso]; omega)
 
-/-! ## Escolhas silenciosas do modelo anterior (verificações) -/
+/-! ## Leitura adotada (decisão do titular em 10/12/2026)
+
+O texto não forma partição (Teorema 3) e, na leitura estrita, não cobre 8.000.001 (Teorema 2). O modelo
+adota uma leitura declarada, e as duas falhas continuam provadas acima:
+
+1. "acima de 8.000.001" inclui 8.000.001 (`leituraAdotada = .inclusiva`), como os incisos III a VI,
+   que começam em "X e um";
+2. em 100.000 habitantes vale o inciso I, o primeiro aplicável na ordem do texto, porque o inciso III
+   começa em 300.001 e indica que o II foi pensado a partir de 100.001.
+-/
+
+/-- **Hipótese interpretativa adotada** para "acima de X" no inciso VI. -/
+def leituraAdotada : LeituraAcimaDe := .inclusiva
+
+/-- **Definição (inciso adotado).** O primeiro inciso aplicável na ordem do texto, sob a leitura
+adotada. O ramo `[]` não ocorre (`cobertura_inclusiva`). -/
+def incisoAdotado (p : Nat) : IncisoArt29A :=
+  match incisosAplicaveis leituraAdotada p with
+  | x :: _ => x
+  | [] => .vi
+
+/-- **Teorema 6 (o teto do modelo segue a leitura adotada).** Para toda população,
+`tetoDespesaCamaraPorMilArt29A` devolve o percentual do inciso adotado. A escolha que antes era
+silenciosa passa a ser consequência das duas hipóteses declaradas. -/
+theorem teto_segue_leitura_adotada (p : Nat) :
+    tetoDespesaCamaraPorMilArt29A p = percentualPorMil (incisoAdotado p) := by
+  unfold tetoDespesaCamaraPorMilArt29A incisoAdotado incisosAplicaveis leituraAdotada
+  simp only [todosIncisos, List.filter_cons, List.filter_nil, aplicaInciso]
+  by_cases h1 : p ≤ 100000
+  · simp [h1, percentualPorMil]
+  have l1 : 100000 ≤ p := by omega
+  by_cases h2 : p ≤ 300000
+  · simp [h1, h2, l1, percentualPorMil]
+  have l2 : 300001 ≤ p := by omega
+  by_cases h3 : p ≤ 500000
+  · simp [h1, h2, h3, l2, percentualPorMil]
+  have l3 : 500001 ≤ p := by omega
+  by_cases h4 : p ≤ 3000000
+  · simp [h1, h2, h3, h4, l3, percentualPorMil]
+  have l4 : 3000001 ≤ p := by omega
+  by_cases h5 : p ≤ 8000000
+  · simp [h1, h2, h3, h4, h5, l4, percentualPorMil]
+  have l5 : 8000001 ≤ p := by omega
+  simp [h1, h2, h3, h4, h5, l5, percentualPorMil]
+
+/-! ## Escolhas do modelo nos dois pontos críticos (verificações) -/
 
 /-- O modelo de `EntesFederados` aplica o inciso I (7%) em 100.000 habitantes. -/
 theorem modelo_anterior_escolhe_inciso_i_em_cem_mil :

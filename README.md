@@ -27,7 +27,7 @@ Nenhum enunciado normativo conta como formalizado enquanto não estiver ancorado
 ## Estado atual (EC 142, de 03/12/2026; medido em 10/12/2026)
 
 - **Cobertura do índice oficial:** **278/278** artigos da Parte Permanente e **150/150** do ADCT têm etiqueta `@cf88` (382 deles só por etiqueta de faixa). Isso mede alcance, não fidelidade de cada dispositivo.
-- **Profundidade (inventário em Lean):** 326 teoremas, dos quais **151 com quantificador** (`∀`, `∃`, `→`) e **175 verificações fechadas** (cálculo sobre valores fixos); 537 definições; 150 tipos; **7 conjecturas** (3 provadas, 3 refutadas, 1 aberta).
+- **Profundidade (inventário em Lean):** 327 teoremas, dos quais **152 com quantificador** (`∀`, `∃`, `→`) e **175 verificações fechadas** (cálculo sobre valores fixos); 540 definições; 150 tipos; **7 conjecturas** (3 provadas, 3 refutadas, 1 aberta).
 - **Cobertura por dispositivo (Marco 2, arts. 59 a 69):** dos 81 dispositivos vigentes, **35 têm teorema**, 43 só definição e 3 nenhuma declaração. A lista dos 3.498 dispositivos da CF/88 está em `fontes/dispositivos.tsv`, e as citações são conferidas no CI. Ver [Marco 2](docs/12-marco2-processo-legislativo.md).
 - **Rigor:** `0 sorry`, `0 axiom`, nenhum axioma além de `propext`, `Quot.sound` e `Classical.choice`; `0` arquivos Python.
 - **Revisão:** todas as etiquetas em `formalizado`; nenhuma `revisado` ainda. Vigência no índice: 13 artigos revogados, 8 deles pela EC 126/2022 sem nota na compilação ([errata](docs/erratas.md)). Pendências no [diagnóstico](docs/09-diagnostico-2026-12-10.md).

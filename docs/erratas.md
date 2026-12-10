@@ -33,3 +33,11 @@ Correção: as publicações originais da EC 126 e da LC 200 entraram em `fontes
 O relatório 1988 × EC 142 rotulava cada artigo acrescido com a maior EC citada nele, não com a que o incluiu. Erravam 7 dos 33: 29-A (EC 25/2000, aparecia EC 109), 103-B, 111-A e 130-A (EC 45/2004), 149-A (EC 39/2002), 212-A (EC 108/2020) e 246 (EC 6/1995). O `cf88_parser_lib.c` passou a guardar `ec_inclusao`, lida da primeira nota "(Artigo acrescido pela Emenda Constitucional nº N" ou "Caput do artigo acrescido pela ..." do próprio artigo; notas de parágrafo, inciso e alínea não contam. Os 33 artigos acrescidos têm nota. Artigo sem nota sai marcado como tal, com a maior EC citada. Teste no C11 cobre a nota no caput, a nota no fim do artigo e a nota de parágrafo.
 
 **Limite:** a coluna `ec_ref` do `indice-oficial.tsv` continua sendo a maior EC citada no artigo; só o relatório do comparador mudou.
+
+## 10/12/2026 — art. 29-A: escolha de faixa sem declaração
+
+`tetoDespesaCamaraPorMilArt29A` aplicava o inciso I (7%) a 100.000 habitantes e o inciso VI (3,5%) a 8.000.001 sem dizer que eram escolhas. O texto não decide: 100.000 cabe nos incisos I e II, e 8.000.001 fica sem inciso se "acima de" for estrito (`FaixasArt29A.lean`, Teoremas 1 a 4; conjecturas C-05 a C-07).
+
+Decisão do titular: "acima de 8.000.001" inclui 8.000.001, e em 100.000 vale o inciso I, o primeiro na ordem do texto (o inciso III começa em 300.001, o que indica que o II foi pensado a partir de 100.001). As duas escolhas viraram definições com nome (`leituraAdotada`, `incisoAdotado`), e `teto_segue_leitura_adotada` prova, para toda população, que o teto do modelo é o percentual do inciso adotado. As falhas do texto continuam provadas.
+
+**Limite:** é leitura do modelo, não interpretação oficial. Não há decisão do STF nem do TCU conferida sobre os dois casos de fronteira.

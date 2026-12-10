@@ -52,7 +52,7 @@ Teoremas por parte:
 |---|---|---|---|
 | F1 | "100%" mede o índice, não o conteúdo | 385 de 428 artigos entram por etiqueta de faixa; o ADCT tem 8 verificações e nenhum teorema para 150 artigos. Após a consolidação: 382 por faixa; o ADCT ganhou 6 teoremas (arts. 3º, 6º e 10, PR #4) | Publicar as duas métricas lado a lado (cobertura do índice e profundidade do inventário). Desde 10/12/2026 o inventário também mede por dispositivo; arts. 59 a 69 no [doc 12](12-marco2-processo-legislativo.md) |
 | F2 | A ligação texto ↔ código é só comentário | Nenhuma checagem mecânica de que o trecho citado no código é igual à fonte travada | Onda 9: texto como dado e conferência de citação |
-| F3 | Ambiguidade resolvida em silêncio | Art. 29-A: 100.000 habitantes cabem nos incisos I e II; 8.000.001 não cabe em nenhum se "acima de" for estrito. `tetoDespesaCamaraPorMilArt29A` escolhe o inciso I e o VI sem declarar | Provado nesta entrega (`FaixasArt29A.lean`, C-05 a C-07); falta errata e decisão de leitura |
+| F3 | Ambiguidade resolvida em silêncio | Art. 29-A: 100.000 habitantes cabem nos incisos I e II; 8.000.001 não cabe em nenhum se "acima de" for estrito. `tetoDespesaCamaraPorMilArt29A` escolhe o inciso I e o VI sem declarar | Provado nesta entrega (`FaixasArt29A.lean`, C-05 a C-07). Decidido em 10/12/2026: leitura adotada declarada (`leituraAdotada`, `incisoAdotado`) e `teto_segue_leitura_adotada`; errata registrada |
 | F4 | Verificação contada como teorema | 165 de 292 (57%) são cálculos fechados, como `155 + 45 = 200`. Após a consolidação: 176 de 325 (54%) | Inventário separa as duas classes; README passa a mostrar as duas |
 | F5 | `HipoteseInterpretativa` guarda só texto | Nenhum teorema recebe uma hipótese interpretativa como premissa | Hipóteses como definições alternativas nomeadas (exemplo: `leituraLiteral` × `leituraLimiteImplicito`) |
 | F6 | Não há camada de regras | `ModalidadeNormativa` mistura modalidade deôntica (dever, permissão, proibição) com tipo de norma; não há "quem, o quê, condição, exceção, prazo" | Onda 10: regras tipadas |
@@ -90,6 +90,6 @@ esse nome. O PR #4 usa a mesma testemunha 257/513 e 41/81 da conjectura C-04.
 
 1. ~~Mesclar ou fechar os PRs #3 e #4.~~ Decidido em 10/12/2026: mesclados.
 2. ~~Aplicar o patch P0 (ADCT 91/108) e abrir a entrega da EC 126/2022 (ADCT 106 a 114).~~ Feitos em 10/12/2026.
-3. Escolher a leitura de "acima de" no art. 29-A, VI, ou manter as duas como hipótese, e registrar a errata.
+3. ~~Escolher a leitura de "acima de" no art. 29-A, VI, ou manter as duas como hipótese, e registrar a errata.~~ Decidido em 10/12/2026: inciso I em 100.000 e "acima de" inclusivo.
 4. Corrigir a comunicação pública do NotebookLM (o caderno é público).
 5. Mais tarde: adotar Verso Blueprint ou LeanArchitect como pacote separado (ver doc 10).
