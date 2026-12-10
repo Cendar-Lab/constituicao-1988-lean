@@ -66,7 +66,7 @@ O diagnóstico que fundamenta a ordem está em [09-diagnostico-2026-12-10.md](09
 ### Revisão de 09/12/2026 (mesclada em 10/12/2026)
 - [x] PR #3 `docs/revisao-art60`: limites da prova do art. 60 e roteiro de validação. Mesclado em 10/12/2026 (`e340099`).
 - [x] PR #4 `feat/promulgacao-pec`: aprovação separada da promulgação, `docs/erratas.md`, fonte do ADCT original, ADCT arts. 3º, 6º e 10, testes de rastreio. Mesclado em 10/12/2026 (`33703dc`).
-- [x] Plano de execução e revisão (Drive): P0 da vigência do ADCT, piloto de remissões e revisão semântica. Patch P0 preparado, não aplicado.
+- [x] Plano de execução e revisão (Drive): P0 da vigência do ADCT, piloto de remissões e revisão semântica. Patch P0 aplicado em 10/12/2026.
 
 ### Diagnóstico e convenção D/T/P/C (10/12/2026)
 - [x] Diagnóstico medido ([09](09-diagnostico-2026-12-10.md)) e pesquisa de paralelos ([11](11-paralelos-formalizacao-de-leis.md)).
@@ -79,7 +79,7 @@ O diagnóstico que fundamenta a ordem está em [09-diagnostico-2026-12-10.md](09
 
 ### Consolidação (antes da Onda 8)
 - [x] Titular decide os PRs #3 e #4: mesclados em 10/12/2026, junto com o #5, com CI verde a cada passo.
-- [ ] Aplicar o patch P0: ADCT 91 e 108 revogados (EC 109/2021 e EC 113/2021), corrigido no C11 com testes; índice regenerado byte a byte.
+- [x] Aplicar o patch P0: ADCT 91 e 108 revogados (EC 109/2021 e EC 113/2021), corrigido no C11 com testes; índice regenerado byte a byte (`revogados=5`). Feito em 10/12/2026; ver [erratas](erratas.md).
 - [ ] Entrega separada: ADCT 106, 107, 109, 110, 111, 111-A, 112 e 114 revogados pela EC 126/2022, art. 9º (após a LC 200/2023), com 107-A e 113 como controles. Restringir o nome de `todos_artigos_revogados_cf88_marcados_nao_vigentes` aos 5 casos que ele cobre.
 - [ ] Comparador: usar a EC de inclusão nos artigos acrescidos (hoje erra 29-A, 103-B, 111-A, 130-A, 149-A, 212-A e 246), com teste.
 - [ ] Errata do art. 29-A e decisão sobre a leitura de "acima de" (C-06 × C-07).
