@@ -14,11 +14,16 @@ Nenhum enunciado normativo conta como formalizado enquanto não estiver ancorado
 - [docs/05-operacao-kvm4.md](docs/05-operacao-kvm4.md) — operação segura na KVM 4 sem competir com produção.
 - [docs/06-guia-didatico-lean-cf88.md](docs/06-guia-didatico-lean-cf88.md) — guia didático para ler e entender as provas em Lean 4 da CF/88.
 - [docs/07-comparacao-cruzada-e-evolucao.md](docs/07-comparacao-cruzada-e-evolucao.md) — matriz de comparação cruzada inter-títulos e evolução diacrônica 1988 ↔ EC 142/2026.
+- [docs/09-diagnostico-2026-12-10.md](docs/09-diagnostico-2026-12-10.md) — o que a biblioteca prova hoje, fragilidades medidas e decisões pendentes.
+- [docs/10-definicoes-teoremas-provas-conjecturas.md](docs/10-definicoes-teoremas-provas-conjecturas.md) — convenção Definição / Teorema / Prova / Conjectura e catálogo de conjecturas.
+- [docs/11-paralelos-formalizacao-de-leis.md](docs/11-paralelos-formalizacao-de-leis.md) — outros projetos de formalização de leis e o que adotamos.
 
-## Estado atual (EC 142, de 03/12/2026)
+## Estado atual (EC 142, de 03/12/2026; medido em 10/12/2026)
 
-- **Cobertura oficial auditada:** **278/278** artigos da Parte Permanente (`100,00%`) + **150/150** artigos do ADCT (`100,00%`).
-- **Profundidade formal (Lean 4.36.0):** `30` arquivos `.lean`, **`292` teoremas/lemas**, `493` definições, `138` tipos, `0 sorry`, `0 axiom`, `0` arquivos Python.
+- **Cobertura do índice oficial:** **278/278** artigos da Parte Permanente e **150/150** do ADCT têm etiqueta `@cf88` (385 deles por etiqueta de faixa). Isso mede alcance, não fidelidade de cada dispositivo.
+- **Profundidade (inventário em Lean):** 314 teoremas, dos quais **139 com quantificador** (`∀`, `∃`, `→`) e **175 verificações fechadas** (cálculo sobre valores fixos); 523 definições; 145 tipos; **7 conjecturas** (3 provadas, 3 refutadas, 1 aberta).
+- **Rigor:** `0 sorry`, `0 axiom`, nenhum axioma além de `propext`, `Quot.sound` e `Classical.choice`; `0` arquivos Python.
+- **Revisão:** todas as etiquetas em `formalizado`; nenhuma `revisado` ainda. Pendências de vigência e erratas no [diagnóstico](docs/09-diagnostico-2026-12-10.md).
 
 ## Mapa do repositório
 
@@ -30,10 +35,12 @@ Nenhum enunciado normativo conta como formalizado enquanto não estiver ancorado
 | `Constituicao1988/ADCT/` | Formalização integral dos 150 artigos do ADCT (Arts. 1º a 140 + 10 artigos letrados) |
 | `Constituicao1988/EvolucaoDiacronica.lean` | Provas formais de evolução constitucional (05/10/1988 ↔ EC 142/2026) |
 | `Constituicao1988/AuditoriaTransversal.lean` | Provas universais de consistência inter-títulos (cláusulas pétreas, 7 quóruns, escalas monotônicas, fiscal/tributário e ADCT) |
+| `Constituicao1988/CatalogoConjecturas.lean` | Catálogo de conjecturas com situação conferida pelo kernel (`Nucleo/Conjecturas.lean` define o tipo) |
 | `ferramentas/c/` | Utilitários em C11 puro: auditor estático/métricas (`cf88_auditar`), hash SHA-256 (`cf88_hash`), extrator/comparador diacrônico (`cf88_extrair`) e testes ASan/UBSan |
+| `ferramentas/lean/` | Inventário D/T/P/C em Lean (`Inventario.lean`): teoremas × verificações, dependências de prova, conjecturas e axiomas |
 | `fontes/` | Snapshots oficiais travados (Câmara dos Deputados, original 1988 e vigente até EC 142), `MANIFESTO.sha256` e `indice-oficial.tsv` |
-| `scripts/` | Ambiente da KVM 4 (`env-kvm4.sh`) e verificação completa (`ci.sh`) |
-| `docs/` | Documentação de processo, arquitetura, proveniência, roteiro, guia didático e comparação cruzada |
+| `scripts/` | Ambiente da KVM 4 (`env-kvm4.sh`), verificação completa (`ci.sh`) e inventário (`inventario.sh`) |
+| `docs/` | Documentação de processo, arquitetura, proveniência, roteiro, guia didático, comparação cruzada, diagnóstico, convenção D/T/P/C e paralelos |
 
 ## Como rodar na KVM 4
 
@@ -42,6 +49,7 @@ Todo build, teste e auditoria roda na KVM 4 (`/srv/constituicao-1988-lean/repo`)
 ```bash
 cd /srv/constituicao-1988-lean/repo
 bash scripts/ci.sh                       # C11 + ASan/UBSan + SHA-256 + comparador + Lean 4 + auditoria
+bash scripts/inventario.sh               # definições, teoremas x verificações, conjecturas (TSV em $TMPDIR)
 ./ferramentas/bin/cf88_auditar --tabela --manifesto fontes/MANIFESTO.sha256 --indice fontes/indice-oficial.tsv .
 ./ferramentas/bin/cf88_extrair --comparar fontes/camara-cf88-original-1988-10-05.html fontes/camara-cf88-atualizada-2026-12-09-ec142.html
 ```
