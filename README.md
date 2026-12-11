@@ -15,7 +15,6 @@ Nenhum enunciado normativo conta como formalizado enquanto não estiver ancorado
 - [docs/02-arquitetura-lean-c.md](docs/02-arquitetura-lean-c.md) — separação em 3 camadas no Lean 4 e papel das ferramentas em C.
 - [docs/03-fontes-e-proveniencia.md](docs/03-fontes-e-proveniencia.md) — versão temporal, Emendas Constitucionais, trava SHA-256 e erratas.
 - [docs/04-roteiro-ondas.md](docs/04-roteiro-ondas.md) — plano incremental em ondas (Onda 0 até cobertura de 100% + refinamento).
-- [docs/05-operacao-kvm4.md](docs/05-operacao-kvm4.md) — operação no servidor de build do Cendar Lab sem competir com produção.
 - [docs/06-guia-didatico-lean-cf88.md](docs/06-guia-didatico-lean-cf88.md) — guia didático para ler e entender as provas em Lean 4 da CF/88.
 - [docs/07-comparacao-cruzada-e-evolucao.md](docs/07-comparacao-cruzada-e-evolucao.md) — matriz de comparação cruzada inter-títulos e evolução diacrônica 1988 ↔ EC 142/2026.
 - [Validação do art. 60](docs/08-validacao-art60.md) — o que as provas verificam, o que recebem como hipótese e o que falta na promulgação.
@@ -24,10 +23,10 @@ Nenhum enunciado normativo conta como formalizado enquanto não estiver ancorado
 - [docs/11-paralelos-formalizacao-de-leis.md](docs/11-paralelos-formalizacao-de-leis.md) — outros projetos de formalização de leis e o que adotamos.
 - [docs/12-marco2-processo-legislativo.md](docs/12-marco2-processo-legislativo.md) — Marco 2: arts. 59 a 69 por inteiro, critério de pronto, linha de base por dispositivo e próximos incrementos.
 
-## Estado atual (EC 142, de 03/12/2026; medido em 10/12/2026)
+## Estado atual (EC 142, de 03/12/2026; medido em 11/12/2026)
 
 - **Cobertura do índice oficial:** **278/278** artigos da Parte Permanente e **150/150** do ADCT têm etiqueta `@cf88` (382 deles só por etiqueta de faixa). Isso mede alcance, não fidelidade de cada dispositivo.
-- **Profundidade (inventário em Lean):** 375 teoremas, dos quais **192 com quantificador** (`∀`, `∃`, `→`) e **183 verificações fechadas** (cálculo sobre valores fixos); 558 definições; 159 tipos; **10 conjecturas** (3 provadas, 6 refutadas, 1 aberta).
+- **Profundidade (inventário em Lean):** 390 teoremas, dos quais **203 com quantificador** (`∀`, `∃`, `→`) e **187 verificações fechadas** (cálculo sobre valores fixos); 568 definições; 167 tipos; **10 conjecturas** (3 provadas, 6 refutadas, 1 aberta).
 - **Cobertura por dispositivo (Marco 2, arts. 59 a 69):** dos 81 dispositivos vigentes, **58 têm teorema** e 23 só definição; nenhum fica sem declaração, e o CI falha se algum perder a definição. A lista dos 3.498 dispositivos da CF/88 está em `fontes/dispositivos.tsv`, e as citações são conferidas no CI. Ver [Marco 2](docs/12-marco2-processo-legislativo.md).
 - **Rigor:** `0 sorry`, `0 axiom`, nenhum axioma além de `propext`, `Quot.sound` e `Classical.choice`; `0` arquivos Python.
 - **Revisão:** todas as etiquetas em `formalizado`; nenhuma `revisado` ainda. Vigência no índice: 13 artigos revogados, 8 deles pela EC 126/2022 sem nota na compilação ([errata](docs/erratas.md)). Pendências no [diagnóstico](docs/09-diagnostico-2026-12-10.md).
@@ -62,7 +61,7 @@ bash scripts/inventario.sh               # definições, teoremas x verificaçõ
 bash scripts/comparar-1988.sh
 ```
 
-`scripts/env-kvm4.sh` limita o Lean a 2 threads e grava temporários em `tmp/`. No servidor de build do Cendar Lab, usa o toolchain e os diretórios descritos em [docs/05](docs/05-operacao-kvm4.md).
+`scripts/env-kvm4.sh` limita o Lean a 2 threads e grava temporários em `tmp/`. No servidor de build do Cendar Lab, usa o toolchain e a pasta temporária já instalados lá.
 
 ## Stack travada
 

@@ -3,52 +3,42 @@
 -- @cf88: id=titulo-8-art-216-A-sistema-nacional-cultura art=art-216-A status=formalizado ec=EC-71 fonte=camara-cf88-atualizada-2026-12-09-ec142.html
 -- @cf88: id=titulo-8-art-219-A-cooperacao-cti art=art-219-A status=formalizado ec=EC-85 fonte=camara-cf88-atualizada-2026-12-09-ec142.html
 -- @cf88: id=titulo-8-art-219-B-sncti art=art-219-B status=formalizado ec=EC-85 fonte=camara-cf88-atualizada-2026-12-09-ec142.html
-import Constituicao1988.Nucleo.Estrutura
+import Constituicao1988.Nucleo.Deontica
 import Constituicao1988.TituloIV.ProcessoLegislativo.Quoruns
 
 /-!
 # Título VIII — Da Ordem Social (Arts. 193 a 232, 212-A, 216-A, 219-A e 219-B)
 
-Formalização conferida contra `fontes/camara-cf88-atualizada-2026-12-09-ec142.html`
-(atualizada até EC 103/2019, EC 108/2020, EC 120/2022, EC 124/2022, EC 127/2022, EC 132/2023,
-EC 135/2024 e **EC 140/2026**):
-- **Capítulo I–II — Seguridade Social (Arts. 193–204):**
-  - Tripé saúde, previdência e assistência social; gestão quadripartite (Art. 194);
-  - **Art. 195:** financiamento, **CBS sobre bens e serviços (V — EC 132/2023)**, regra da
-    contrapartida (§ 5º), **anterioridade nonagesimal de 90 dias** dispensada a anual (§ 6º) e
-    parcelamento máximo de **60 meses** (§ 11 — EC 103/2019);
-  - **Arts. 196–200 (Saúde / SUS):** piso federal ≥ **15% da RCL** (Art. 198, § 2º, I — EC 86/2015),
-    piso nacional de **2 salários mínimos** para ACS/ACE (§ 9º — EC 120/2022), **atividade
-    exclusiva de Estado e regime efetivo vedada terceirização salvo emergência em saúde pública**
-    (Art. 198, IV e §§ 4º-A e 4º-B — **EC 140/2026**), e assistência federal a entidades com
-    ≥ **60%** de atendimento SUS (§§ 14–15 — EC 127/2022);
-  - **Arts. 201–202 (Previdência):** RGPS piso de 1 salário mínimo (§ 2º), idades mínimas pós-EC 103/2019
-    (**65/62** geral, **60/55** rural, **-5 anos** professor da educação básica) e aposentadoria
-    diferenciada de ACS/ACE aos **60 anos (homem) / 57 anos (mulher)** com mínimo de **25 anos**
-    de contribuição e efetivo exercício (Art. 201, § 8º-A — **EC 140/2026**);
-  - **Arts. 203–204 (Assistência Social):** BPC de 1 salário mínimo a idoso e pessoa com deficiência;
-- **Capítulo III — Educação, Cultura e Desporto (Arts. 205–217, 212-A, 216-A):**
-  - Educação básica obrigatória e gratuita dos **4 aos 17 anos** (Art. 208, I);
-  - **Art. 212:** vinculação mínima de impostos (**União ≥ 18%**, **Estados/DF/Municípios ≥ 25%**);
-  - **Art. 212-A (Fundeb permanente — EC 108/2020 e EC 135/2024):** subvinculação de **20%**,
-    complementação da União de **23%** (**10,0% VAAF + 10,5% VAAT + 2,5% VAAR**), piso de **70%**
-    para profissionais da educação básica, **15%** do VAAT em capital, **50%** do VAAT na educação
-    infantil e mínimo de **4%** para tempo integral a partir de 2026 (inciso XV — EC 135/2024);
-  - Cultura e Sistema Nacional de Cultura (`215–216-A`); Desporto com justiça desportiva em até
-    **60 dias** (Art. 217, § 2º);
-- **Capítulo IV — Ciência, Tecnologia e Inovação (Arts. 218–219-B — EC 85/2015);**
-- **Capítulo V — Comunicação Social (Arts. 220–224):** vedação de censura e monopólio, mínimo
-  de **70%** do capital total e votante para brasileiros natos ou naturalizados > **10 anos**
-  (Art. 222, § 1º), concessões de **10 anos (rádio)** e **15 anos (TV)** e não-renovação por
-  **2/5 do Congresso Nacional** em votação nominal (Art. 223, §§ 2º e 5º);
-- **Capítulo VI — Meio Ambiente (Art. 225):** 5 biomas patrimônio nacional (§ 4º), regime fiscal
-  favorecido para biocombustíveis e hidrogênio de baixa emissão (§ 1º, VIII — EC 132/2023);
-- **Capítulo VII — Família, Criança, Adolescente, Jovem e Idoso (Arts. 226–230):**
-  - Inimputabilidade penal dos **menores de 18 anos** (Art. 228);
-  - Gratuidade de transportes coletivos urbanos aos **maiores de 65 anos** (Art. 230, § 2º);
-- **Capítulo VIII — Povos Indígenas (Arts. 231–232):** terras tradicionalmente ocupadas
-  inalienáveis, indisponíveis e imprescritíveis (§ 4º), autorização do Congresso para lavra/hídricos
-  e legitimidade processual com intervenção obrigatória do Ministério Público.
+Fonte oficial travada: `fontes/camara-cf88-atualizada-2026-12-09-ec142.html`.
+
+A etiqueta de faixa `arts-193-232` mede alcance no índice, não conteúdo: neste módulo, só parte dos
+artigos tem declaração, e cada declaração cobre apenas os trechos indicados.
+
+## Artigos com declaração
+
+- **Seguridade, saúde e previdência:**
+  - Art. 195: anterioridade de 90 dias (§ 6º), parcelamento em até 60 meses (§ 11) e custeio de
+    benefício (§ 5º);
+  - Art. 198: piso federal de 15% (§ 2º, I), contratação temporária de ACS/ACE (§ 4º-A), 2 salários
+    mínimos (§ 9º) e 60% de atendimento SUS (§ 14);
+  - Art. 201: idades mínimas (§§ 7º, 8º e 8º-A) e 25 anos de contribuição de ACS/ACE (§ 8º-A).
+- **Educação, cultura e desporto:**
+  - Art. 208, I: educação obrigatória dos 4 aos 17 anos;
+  - Art. 212, caput: pisos de 18% e 25%; Art. 212-A: percentuais do Fundeb;
+  - Art. 216-A: princípios (§ 1º), componentes da estrutura (§ 2º) e leis próprias (§ 4º);
+  - Art. 217, § 2º: prazo de 60 dias da justiça desportiva.
+- **Ciência, tecnologia e inovação:**
+  - Art. 219-A: partes, finalidades e contrapartida dos instrumentos de cooperação;
+  - Art. 219-B, §§ 1º e 2º: quem legisla sobre normas gerais e sobre peculiaridades.
+- **Comunicação social:** Art. 222 (70% do capital, § 1º; 10 anos de naturalização) e Art. 223
+  (não renovação, § 2º; prazos de concessão, § 5º).
+- **Meio ambiente, família, idoso e povos indígenas:** Art. 225, § 4º (biomas), Art. 228
+  (inimputabilidade), Art. 230, § 2º (gratuidade de transporte) e Art. 231, § 4º (terras indígenas).
+
+## Artigos só com a etiqueta de faixa (sem declaração neste módulo)
+
+Arts. 193, 194, 196, 197, 199, 200, 202, 203, 204, 205, 206, 207, 209, 210, 211, 213, 214, 215,
+216, 218, 219, 220, 221, 224, 226, 227, 229 e 232.
 -/
 
 namespace Constituicao1988.TituloVIII
@@ -119,6 +109,144 @@ def minimoEducacaoInfantilVAATPctArt212AP3 : Nat := 50
 def minimoTempoIntegralFundeb2026PctArt212AXV : Nat := 4      -- EC 135/2024
 
 def prazoMaximoJusticaDesportivaDiasArt217P2 : Nat := 60
+
+-- === Capítulo III: Sistema Nacional de Cultura (Art. 216-A — EC 71/2012) ===
+
+/-- **Definição 1 (princípios do Sistema Nacional de Cultura).** Art. 216-A, § 1º: o Sistema
+"rege-se pelos seguintes princípios", incisos I a XII. O conteúdo de cada princípio fica em aberto:
+só a enumeração é modelada.
+
+Dispositivos: `art216-1_par1`, `art216-1_par1_inc1`, `art216-1_par1_inc2`, `art216-1_par1_inc3`,
+`art216-1_par1_inc4`, `art216-1_par1_inc5`, `art216-1_par1_inc6`, `art216-1_par1_inc7`,
+`art216-1_par1_inc8`, `art216-1_par1_inc9`, `art216-1_par1_inc10`, `art216-1_par1_inc11`,
+`art216-1_par1_inc12`. -/
+inductive PrincipioSistemaNacionalCulturaArt216AP1 where
+  | diversidadeExpressoesCulturais         -- I
+  | universalizacaoAcesso                  -- II
+  | fomentoProducaoDifusaoCirculacao       -- III
+  | cooperacaoEntesAgentes                 -- IV
+  | integracaoInteracaoExecucao            -- V
+  | complementaridadePapeis                -- VI
+  | transversalidadePoliticas              -- VII
+  | autonomiaEntesInstituicoes             -- VIII
+  | transparenciaCompartilhamento          -- IX
+  | democratizacaoDecisoes                 -- X
+  | descentralizacaoArticuladaPactuada     -- XI
+  | ampliacaoProgressivaRecursos           -- XII
+  deriving Repr, DecidableEq
+
+def todosPrincipiosArt216AP1 : List PrincipioSistemaNacionalCulturaArt216AP1 :=
+  [.diversidadeExpressoesCulturais, .universalizacaoAcesso, .fomentoProducaoDifusaoCirculacao,
+   .cooperacaoEntesAgentes, .integracaoInteracaoExecucao, .complementaridadePapeis,
+   .transversalidadePoliticas, .autonomiaEntesInstituicoes, .transparenciaCompartilhamento,
+   .democratizacaoDecisoes, .descentralizacaoArticuladaPactuada, .ampliacaoProgressivaRecursos]
+
+/-- **Definição 2 (estrutura do Sistema Nacional de Cultura).** Art. 216-A, § 2º: "Constitui a
+estrutura do Sistema Nacional de Cultura, nas respectivas esferas da Federação", incisos I a IX.
+O modelo não afirma que toda esfera precise ter os nove componentes.
+
+Dispositivos: `art216-1_par2`, `art216-1_par2_inc1`, `art216-1_par2_inc2`, `art216-1_par2_inc3`,
+`art216-1_par2_inc4`, `art216-1_par2_inc5`, `art216-1_par2_inc6`, `art216-1_par2_inc7`,
+`art216-1_par2_inc8`, `art216-1_par2_inc9`. -/
+inductive ComponenteSistemaNacionalCulturaArt216AP2 where
+  | orgaosGestores                  -- I
+  | conselhosPoliticaCultural       -- II
+  | conferencias                    -- III
+  | comissoesIntergestores          -- IV
+  | planos                          -- V
+  | sistemasFinanciamento           -- VI
+  | sistemasInformacoesIndicadores  -- VII
+  | programasFormacao               -- VIII
+  | sistemasSetoriais               -- IX
+  deriving Repr, DecidableEq
+
+def todosComponentesArt216AP2 : List ComponenteSistemaNacionalCulturaArt216AP2 :=
+  [.orgaosGestores, .conselhosPoliticaCultural, .conferencias, .comissoesIntergestores, .planos,
+   .sistemasFinanciamento, .sistemasInformacoesIndicadores, .programasFormacao, .sistemasSetoriais]
+
+/-- **Definição 3 (leis próprias de cultura).** Art. 216-A, § 4º: "Os Estados, o Distrito Federal e
+os Municípios organizarão seus respectivos sistemas de cultura em leis próprias." Só essa exigência
+é modelada; para a União o parágrafo não impõe nada.
+
+Dispositivos: `art216-1_par4`. -/
+def atendeLeiPropriaCulturaArt216AP4 (ente : EnteFederativo) (organizadoEmLeiPropria : Bool) : Prop :=
+  ente ≠ .uniao → organizadoEmLeiPropria = true
+
+-- === Capítulo IV: Ciência, Tecnologia e Inovação (Arts. 219-A e 219-B — EC 85/2015) ===
+
+/-- **Definição 4 (parceiros da cooperação).** Art. 219-A: cooperação "com órgãos e entidades
+públicos e com entidades privadas".
+
+Dispositivos: `art219-1_cpt`. -/
+inductive ParceiroCooperacaoArt219A where
+  | orgaoPublico
+  | entidadePublica
+  | entidadePrivada
+  deriving Repr, DecidableEq
+
+/-- **Definição 5 (finalidades da cooperação).** Art. 219-A: "para a execução de projetos de
+pesquisa, de desenvolvimento científico e tecnológico e de inovação". O que se enquadra em cada
+categoria fica fora do modelo.
+
+Dispositivos: `art219-1_cpt`. -/
+inductive FinalidadeProjetoArt219A where
+  | pesquisa
+  | desenvolvimentoCientificoTecnologico
+  | inovacao
+  deriving Repr, DecidableEq
+
+/-- **Definição 6 (contrapartida).** Art. 219-A: "contrapartida financeira ou não financeira
+assumida pelo ente beneficiário".
+
+Dispositivos: `art219-1_cpt`. -/
+inductive ContrapartidaArt219A where
+  | financeira
+  | naoFinanceira
+  deriving Repr, DecidableEq
+
+/-- **Definição 7 (instrumento de cooperação).** Art. 219-A. `ente` é quem firma ("A União, os
+Estados, o Distrito Federal e os Municípios poderão firmar"). `observaFormaDaLei` é parâmetro: o
+conteúdo da lei ("na forma da lei") não é modelado.
+
+Dispositivos: `art219-1_cpt`. -/
+structure InstrumentoCooperacaoArt219A where
+  ente : EnteFederativo
+  parceiro : ParceiroCooperacaoArt219A
+  finalidade : FinalidadeProjetoArt219A
+  contrapartidaDoBeneficiario : Option ContrapartidaArt219A
+  observaFormaDaLei : Bool
+  deriving Repr, DecidableEq
+
+/-- **Definição 8 (condições do caput).** Art. 219-A: há contrapartida do beneficiário, de qualquer
+das duas naturezas, e o instrumento observa a forma da lei. São condições necessárias lidas do
+caput, não um juízo completo de validade.
+
+Dispositivos: `art219-1_cpt`. -/
+def atendeCondicoesCooperacaoArt219A (i : InstrumentoCooperacaoArt219A) : Prop :=
+  i.contrapartidaDoBeneficiario.isSome = true ∧ i.observaFormaDaLei = true
+
+/-- **Definição 9 (matérias legislativas do SNCTI).** Art. 219-B, § 1º ("normas gerais") e § 2º
+("peculiaridades").
+
+Dispositivos: `art219-2_par1`, `art219-2_par2`. -/
+inductive MateriaLegislativaSNCTIArt219B where
+  | normasGerais
+  | peculiaridades
+  deriving Repr, DecidableEq
+
+/-- **Definição 10 (competência atribuída pelo art. 219-B).** § 1º: "Lei federal disporá sobre as
+normas gerais"; § 2º: "Os Estados, o Distrito Federal e os Municípios legislarão concorrentemente
+sobre suas peculiaridades." `false` significa que o artigo não faz a atribuição, não que outra
+norma a proíba.
+
+Dispositivos: `art219-2_par1`, `art219-2_par2`. -/
+def atribuiCompetenciaSNCTIArt219B (ente : EnteFederativo) (materia : MateriaLegislativaSNCTIArt219B) : Bool :=
+  match ente, materia with
+  | .uniao,            .normasGerais   => true
+  | .estado,           .peculiaridades => true
+  | .distritoFederal,  .peculiaridades => true
+  | .municipio,        .peculiaridades => true
+  | _, _ => false
 
 -- === Capítulo V: Comunicação Social (Arts. 220 a 224) ===
 
@@ -197,5 +325,60 @@ theorem terras_indigenas_tripla_protecao_art231P4 :
     regimeConstitucionalTerrasIndigenasArt231.indisponiveis = true ∧
     regimeConstitucionalTerrasIndigenasArt231.direitosImprescritiveis = true :=
   ⟨rfl, rfl, rfl⟩
+
+/-- **Teorema 1 (princípios do art. 216-A, § 1º).** A lista contém todo princípio do tipo, sem
+repetição, e tem doze elementos. *Prova.* Análise de casos e decisão sobre a lista.
+
+Dispositivos: `art216-1_par1`, `art216-1_par1_inc1`, `art216-1_par1_inc2`, `art216-1_par1_inc3`,
+`art216-1_par1_inc4`, `art216-1_par1_inc5`, `art216-1_par1_inc6`, `art216-1_par1_inc7`,
+`art216-1_par1_inc8`, `art216-1_par1_inc9`, `art216-1_par1_inc10`, `art216-1_par1_inc11`,
+`art216-1_par1_inc12`. -/
+theorem principios_art216AP1_enumeracao_completa :
+    (∀ p : PrincipioSistemaNacionalCulturaArt216AP1, p ∈ todosPrincipiosArt216AP1) ∧
+    todosPrincipiosArt216AP1.Nodup ∧ todosPrincipiosArt216AP1.length = 12 :=
+  ⟨fun p => by cases p <;> decide, by decide, rfl⟩
+
+/-- **Teorema 2 (componentes do art. 216-A, § 2º).** A lista contém todo componente do tipo, sem
+repetição, e tem nove elementos. *Prova.* Análise de casos e decisão sobre a lista.
+
+Dispositivos: `art216-1_par2`, `art216-1_par2_inc1`, `art216-1_par2_inc2`, `art216-1_par2_inc3`,
+`art216-1_par2_inc4`, `art216-1_par2_inc5`, `art216-1_par2_inc6`, `art216-1_par2_inc7`,
+`art216-1_par2_inc8`, `art216-1_par2_inc9`. -/
+theorem componentes_art216AP2_enumeracao_completa :
+    (∀ c : ComponenteSistemaNacionalCulturaArt216AP2, c ∈ todosComponentesArt216AP2) ∧
+    todosComponentesArt216AP2.Nodup ∧ todosComponentesArt216AP2.length = 9 :=
+  ⟨fun c => by cases c <;> decide, by decide, rfl⟩
+
+/-- **Teorema 3 (quem precisa de lei própria).** Sistema de cultura sem lei própria descumpre o
+§ 4º exatamente para Estados, Distrito Federal e Municípios. *Prova.* Análise do ente.
+
+Dispositivos: `art216-1_par4`. -/
+theorem lei_propria_cultura_exigida_dos_subnacionais_art216AP4 :
+    ∀ ente : EnteFederativo, ¬ atendeLeiPropriaCulturaArt216AP4 ente false ↔ ente ≠ .uniao := by
+  intro ente
+  cases ente <;> simp [atendeLeiPropriaCulturaArt216AP4]
+
+/-- **Teorema 4 (contrapartida no art. 219-A).** Observada a forma da lei, as condições do caput são
+atendidas exatamente quando há contrapartida, financeira ou não. *Prova.* Desdobramento da
+definição.
+
+Dispositivos: `art219-1_cpt`. -/
+theorem cooperacao_art219A_exige_contrapartida (ente : EnteFederativo)
+    (parceiro : ParceiroCooperacaoArt219A) (finalidade : FinalidadeProjetoArt219A)
+    (contrapartida : Option ContrapartidaArt219A) :
+    atendeCondicoesCooperacaoArt219A ⟨ente, parceiro, finalidade, contrapartida, true⟩ ↔
+      ∃ c, contrapartida = some c := by
+  cases contrapartida <;> simp [atendeCondicoesCooperacaoArt219A]
+
+/-- **Teorema 5 (repartição no art. 219-B).** O artigo atribui as normas gerais só à União e as
+peculiaridades só a Estados, Distrito Federal e Municípios. *Prova.* Análise do ente.
+
+Dispositivos: `art219-2_par1`, `art219-2_par2`. -/
+theorem competencia_sncti_art219B_reparticao :
+    ∀ ente : EnteFederativo,
+      (atribuiCompetenciaSNCTIArt219B ente .normasGerais = true ↔ ente = .uniao) ∧
+      (atribuiCompetenciaSNCTIArt219B ente .peculiaridades = true ↔ ente ≠ .uniao) := by
+  intro ente
+  cases ente <;> simp [atribuiCompetenciaSNCTIArt219B]
 
 end Constituicao1988.TituloVIII

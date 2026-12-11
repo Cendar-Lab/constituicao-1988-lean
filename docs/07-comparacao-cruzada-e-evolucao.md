@@ -42,7 +42,7 @@ O índice atual tem **80 identificadores de artigos do ADCT** sem correspondente
 
 | Tema | Redação de 1988 | Redação vigente (até EC 142) | Teorema provado |
 |---|---|---|---|
-| Jornada semanal (Art. 7º, XIII) | Máx. `44h` | Máx. `40h` (EC 141/2026) | `jornada_ec141_mais_protetiva_que_1988` (`∀ h ≤ 40 → h ≤ 44`) |
+| Jornada semanal (Art. 7º, XIII) | Máx. `44h` | Máx. `40h`, patamar final (EC 141/2026, art. 6º: 42h 2 meses após a publicação; 40h 1 ano depois) | `jornada_ec141_mais_protetiva_que_1988` (`∀ h ≤ 40 → h ≤ 44`) |
 | Renúncia de nacionalidade (Art. 12, § 4º) | Sem cláusula expressa anti-apatridia | Vedada se gerar apatridia (EC 131/2023) | `ec131_renuncia_iff_sem_apatridia` (`↔`) |
 | Posse Executiva (Arts. 28 e 82) | `1º/jan` (PR e Governadores empatados) | `5/jan` (PR) `< 6/jan` (Gov., EC 111/2021) | `posse_ec111_desempata_presidente_e_governador` |
 | Idade Tribunais Superiores | `> 35` e `< 65` anos | `> 35` e `< 70` anos (EC 122/2022) | `idade_tribunais_ec122_amplia_estritamente_1988` (`∀ idade`) |

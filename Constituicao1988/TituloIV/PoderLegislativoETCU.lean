@@ -51,10 +51,23 @@ def bancadaFederalValidaArt45P1 (depUF : Nat) : Prop :=
 def totalSenadoresArt46 (numUFs : Nat) : Nat :=
   senadoresPorUFArt46P1 * numUFs
 
-/-- Art. 47: deliberação ordinária exige presença da maioria absoluta e aprovação por maioria dos presentes. -/
-def deliberacaoOrdinariaValidaArt47 (votosFavoraveis presentes totalMembros : Nat) : Prop :=
+/--
+Art. 47: "as deliberações de cada Casa e de suas comissões serão tomadas por maioria dos votos,
+presente a maioria absoluta de seus membros".
+
+Leitura adotada: a presença é a da maioria absoluta dos membros; a maioria é a dos votos favoráveis
+sobre os contrários, e não a dos presentes. A abstenção (e o voto em branco) conta para a presença e
+não para a maioria; o empate não aprova. A soma de favoráveis e contrários não passa dos presentes.
+A ressalva "salvo disposição constitucional em contrário" fica fora desta definição, que também não
+exige que os presentes caibam no total de membros.
+
+Dispositivos: `art47_cpt`.
+-/
+def deliberacaoOrdinariaValidaArt47
+    (votosFavoraveis votosContrarios presentes totalMembros : Nat) : Prop :=
   presencaMinimaArt47 presentes totalMembros ∧
-  atingeMaioriaSimples votosFavoraveis presentes
+  votosContrarios < votosFavoraveis ∧
+  votosFavoraveis + votosContrarios ≤ presentes
 
 -- === Arts. 49 a 52: Competências Exclusivas/Privativas e Impeachment ===
 
@@ -161,6 +174,42 @@ theorem bancada_federal_valida_limita_assembleia_estadual {f : Nat}
   unfold maximoDeputadosPorUFArt45P1 at hmax
   unfold numeroDeputadosEstaduaisArt27
   split <;> omega
+
+/-- Art. 47: na Câmara (513), com 300 presentes, 140 a favor e 120 contra aprovam, ainda que 140 não
+seja a maioria dos presentes.
+
+Dispositivos: `art47_cpt`. -/
+theorem art47_abstencoes_nao_contam_contra :
+    deliberacaoOrdinariaValidaArt47 140 120 300 513 :=
+  ⟨⟨by omega, by omega⟩, by omega, by omega⟩
+
+/-- Art. 47: empate não aprova, quaisquer que sejam a presença e o tamanho da Casa.
+
+Dispositivos: `art47_cpt`. -/
+theorem art47_empate_nao_aprova (votos presentes totalMembros : Nat) :
+    ¬ deliberacaoOrdinariaValidaArt47 votos votos presentes totalMembros := by
+  intro ⟨_, h, _⟩; omega
+
+/-- Art. 47: sem a presença da maioria absoluta dos membros, nada é aprovado.
+
+Dispositivos: `art47_cpt`. -/
+theorem art47_sem_presenca_nada_aprova {presentes totalMembros : Nat}
+    (h : ¬ presencaMinimaArt47 presentes totalMembros) (votosFavoraveis votosContrarios : Nat) :
+    ¬ deliberacaoOrdinariaValidaArt47 votosFavoraveis votosContrarios presentes totalMembros :=
+  fun hv => h hv.1
+
+/-- Art. 47: com a presença exigida, quem tem a maioria dos presentes também tem a maioria dos votos,
+desde que os contrários caibam no restante dos presentes.
+
+Dispositivos: `art47_cpt`. -/
+theorem art47_maioria_dos_presentes_continua_aprovando
+    {votosFavoraveis votosContrarios presentes totalMembros : Nat}
+    (hp : presencaMinimaArt47 presentes totalMembros)
+    (hm : atingeMaioriaSimples votosFavoraveis presentes)
+    (hc : votosFavoraveis + votosContrarios ≤ presentes) :
+    deliberacaoOrdinariaValidaArt47 votosFavoraveis votosContrarios presentes totalMembros := by
+  rcases hm with ⟨_, _, h⟩
+  exact ⟨hp, by omega, hc⟩
 
 /-- Art. 51, I e Art. 52, PU: na composição 513/81, exige-se 342 deputados e 54 senadores (2/3). -/
 theorem quoruns_impeachment_513_81 :

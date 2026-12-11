@@ -4,11 +4,14 @@ import Constituicao1988.Nucleo.Estrutura
 /-!
 # Título II, Capítulo II — Dos Direitos Sociais (Arts. 6º a 11)
 
-Formalização conferida contra `fontes/camara-cf88-atualizada-2026-12-09-ec142.html`:
+Formalização conferida contra `fontes/camara-cf88-atualizada-2026-12-09-ec142.html` e, para a
+transição da jornada, `fontes/camara-ec141-2026-10-16-original.html`:
 - **Art. 6º (EC 90/2015 e EC 114/2021):** onze direitos sociais expressos + renda básica familiar
   em programa permanente de transferência de renda (parágrafo único);
 - **Art. 7º (EC 20/1998, EC 28/2000, EC 53/2006, EC 72/2013, EC 141/2026):**
-  - **XIII (EC 141/2026):** jornada normal não superior a **8 horas diárias e 40 horas semanais**;
+  - **XIII (EC 141/2026):** jornada normal não superior a **8 horas diárias e 40 horas semanais**,
+    com implementação progressiva (EC 141, art. 6º): 42h dois meses após a publicação e 40h um ano
+    depois (`FaseJornadaEC141`);
   - **XIV:** turno ininterrupto de revezamento de 6 horas (salvo negociação coletiva);
   - **XVI:** hora extraordinária superior em pelo menos 50% à normal (`2 * extra ≥ 3 * normal`);
   - **XVII:** férias anuais remuneradas com pelo menos 1/3 a mais (`3 * ferias ≥ 4 * normal`);
@@ -52,6 +55,13 @@ def todosDireitosSociaisArt6 : List DireitoSocialArt6 :=
 -- === Art. 7º: Direitos dos Trabalhadores (até EC 141/2026) ===
 
 def jornadaDiariaMaximaArt7XIII : Nat := 8
+
+/--
+Art. 7º, XIII, na redação da EC 141/2026: patamar **final** de horas semanais (40h). Não vale desde a
+publicação (16/10/2026): pelo art. 6º, II, da EC 141, vale 1 ano após o decurso dos 2 meses do
+inciso I, isto é, a partir de dezembro de 2027. Antes disso, ver `tetoSemanalArt7XIII`.
+
+Dispositivos: `art7_cpt_inc13`. -/
 def jornadaSemanalMaximaArt7XIII_EC141 : Nat := 40
 def jornadaTurnoIninterruptoArt7XIV : Nat := 6
 def licencaGestanteDiasArt7XVIII : Nat := 120
@@ -60,10 +70,59 @@ def idadeMaximaCrecheArt7XXV : Nat := 5
 def prescricaoQuinquenalAnosArt7XXIX : Nat := 5
 def prescricaoBienalPosExtincaoAnosArt7XXIX : Nat := 2
 
-/-- Art. 7º, XIII (EC 141/2026): jornada normal ≤ 8h diárias e ≤ 40h semanais (sem acordo compensatório). -/
-def jornadaNormalRespeitaArt7XIII (horasDia horasSemana : Nat) : Bool :=
+/--
+Patamar de transição do art. 6º, I, da EC 141/2026: 42h, a partir de 2 meses após a publicação
+(`fontes/camara-ec141-2026-10-16-original.html`).
+
+Dispositivos: `art7_cpt_inc13`. -/
+def jornadaSemanalTransicaoArt6IEC141 : Nat := 42
+
+/--
+**Leitura adotada** para os 2 primeiros meses após a publicação da EC 141/2026: continua o limite de
+44h da redação de 05/10/1988. O art. 10, II, põe a nova redação do inciso XIII em vigor na publicação,
+mas o art. 6º manda implementar a redução "de forma progressiva" e não fixa patamar para esse
+intervalo. A leitura de que o texto da emenda deixaria outro teto no intervalo não é modelada.
+
+Dispositivos: `art7_cpt_inc13`. -/
+def jornadaSemanalAnteriorEC141 : Nat := 44
+
+/--
+Fases da implementação da jornada semanal (EC 141/2026, art. 6º). A publicação é de 16/10/2026. O
+modelo não calcula o dia em que cada prazo vence: quem aplica informa a fase.
+
+- `antesDoPrimeiroPatamar`: da publicação até completar 2 meses (inclui 11/12/2026);
+- `patamar42h`: de 2 meses após a publicação (dezembro de 2026) até o patamar final (art. 6º, I);
+- `patamar40h`: de 1 ano após o decurso daqueles 2 meses (dezembro de 2027) em diante (art. 6º, II). -/
+inductive FaseJornadaEC141 where
+  | antesDoPrimeiroPatamar
+  | patamar42h
+  | patamar40h
+  deriving Repr, DecidableEq
+
+/-- Posição da fase na ordem do tempo. -/
+def FaseJornadaEC141.ordem : FaseJornadaEC141 → Nat
+  | .antesDoPrimeiroPatamar => 0
+  | .patamar42h => 1
+  | .patamar40h => 2
+
+/-- Teto semanal da jornada normal em cada fase da EC 141/2026.
+
+Dispositivos: `art7_cpt_inc13`. -/
+def tetoSemanalArt7XIII : FaseJornadaEC141 → Nat
+  | .antesDoPrimeiroPatamar => jornadaSemanalAnteriorEC141
+  | .patamar42h => jornadaSemanalTransicaoArt6IEC141
+  | .patamar40h => jornadaSemanalMaximaArt7XIII_EC141
+
+/--
+Art. 7º, XIII: jornada normal ≤ 8h diárias e ≤ teto semanal da fase (EC 141/2026, art. 6º), sem
+acordo de compensação. Não modela a compensação de horários, a ampliação da duração diária por norma
+coletiva (EC 141, art. 7º), a exceção do art. 8º, o prazo próprio dos contratos administrativos
+(art. 9º) nem eventual lei complementar de transição (art. 5º).
+
+Dispositivos: `art7_cpt_inc13`. -/
+def jornadaNormalRespeitaArt7XIII (fase : FaseJornadaEC141) (horasDia horasSemana : Nat) : Bool :=
   decide (horasDia ≤ jornadaDiariaMaximaArt7XIII) &&
-  decide (horasSemana ≤ jornadaSemanalMaximaArt7XIII_EC141)
+  decide (horasSemana ≤ tetoSemanalArt7XIII fase)
 
 /-- Art. 7º, XVI: serviço extraordinário remunerado com adicional mínimo de 50%. -/
 def horaExtraRespeitaMinimo50PorCentoArt7XVI (valorHoraExtra valorHoraNormal : Nat) : Prop :=
@@ -132,11 +191,41 @@ def empresaExigeRepresentanteEmpregadosArt11 (numeroEmpregados : Nat) : Bool :=
 
 theorem todosDireitosSociaisArt6_contagem : todosDireitosSociaisArt6.length = 11 := rfl
 
-/-- Art. 7º, XIII (EC 141/2026): jornada de 44h semanais excede o novo teto constitucional de 40h. -/
-theorem ec141_jornada_40h_valida_e_44h_excede :
-    jornadaNormalRespeitaArt7XIII 8 40 = true ∧
-    jornadaNormalRespeitaArt7XIII 8 44 = false :=
+/--
+EC 141/2026, art. 6º: uma jornada de 8h diárias e 44h semanais cabe no modelo antes do primeiro
+patamar e deixa de caber nas fases de 42h e de 40h.
+
+Dispositivos: `art7_cpt_inc13`. -/
+theorem jornada_44h_cabe_so_antes_do_primeiro_patamar_ec141 :
+    jornadaNormalRespeitaArt7XIII .antesDoPrimeiroPatamar 8 44 = true ∧
+    jornadaNormalRespeitaArt7XIII .patamar42h 8 44 = false ∧
+    jornadaNormalRespeitaArt7XIII .patamar40h 8 44 = false :=
+  ⟨rfl, rfl, rfl⟩
+
+/--
+EC 141/2026, art. 6º, I e II: 42h semanais são válidas na fase de 42h e inválidas no patamar final.
+
+Dispositivos: `art7_cpt_inc13`. -/
+theorem jornada_42h_valida_no_patamar_42h_invalida_no_40h_ec141 :
+    jornadaNormalRespeitaArt7XIII .patamar42h 8 42 = true ∧
+    jornadaNormalRespeitaArt7XIII .patamar40h 8 42 = false :=
   ⟨rfl, rfl⟩
+
+/--
+EC 141/2026, art. 6º: toda jornada válida numa fase posterior é válida em qualquer fase anterior
+(o teto semanal nunca sobe com o tempo).
+
+Dispositivos: `art7_cpt_inc13`. -/
+theorem jornada_valida_em_fase_posterior_vale_na_anterior_ec141
+    (anterior posterior : FaseJornadaEC141) (h : anterior.ordem ≤ posterior.ordem)
+    (horasDia horasSemana : Nat)
+    (hv : jornadaNormalRespeitaArt7XIII posterior horasDia horasSemana = true) :
+    jornadaNormalRespeitaArt7XIII anterior horasDia horasSemana = true := by
+  have hteto : tetoSemanalArt7XIII posterior ≤ tetoSemanalArt7XIII anterior := by
+    cases anterior <;> cases posterior <;> revert h <;> decide
+  unfold jornadaNormalRespeitaArt7XIII at hv ⊢
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at hv ⊢
+  exact ⟨hv.1, Nat.le_trans hv.2 hteto⟩
 
 /-- Art. 7º, XVI vs. XVII: adicional de hora extra (+50%) é sempre maior ou igual ao terço de férias (+33,3%). -/
 theorem adicional_hora_extra_supera_terco_ferias {extra normal : Nat}

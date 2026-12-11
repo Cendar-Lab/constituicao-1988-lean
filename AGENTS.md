@@ -1,6 +1,6 @@
 # Regras do projeto (`Cendar-Lab/constituicao-1988-lean`)
 
-Leia este arquivo antes de qualquer alteração. O padrão geral de Git e máquinas do grupo está em `Msc-Company-Org/factory` (`agentes/padrao-trabalho.md`).
+Leia este arquivo antes de qualquer alteração.
 
 ## Regras de rigor (inegociáveis)
 
@@ -16,15 +16,15 @@ Leia este arquivo antes de qualquer alteração. O padrão geral de Git e máqui
 9. **Repositório público (decisão do titular em 10/12/2026).** Não registre aqui IP, hostname, credenciais nem caminhos internos além dos de `scripts/env-kvm4.sh`. Divulgação externa (posts, artigos, contato com outros projetos) segue dependendo de decisão do titular.
 10. **Definições, teoremas, provas e conjecturas seguem a convenção** de [docs/10-definicoes-teoremas-provas-conjecturas.md](docs/10-definicoes-teoremas-provas-conjecturas.md): afirmação sem prova entra como conjectura `aberta` em `Constituicao1988/CatalogoConjecturas.lean`; toda escolha interpretativa tem nome; relatórios e materiais públicos contam teoremas com quantificador separados de verificações fechadas (`bash scripts/inventario.sh`). Cada declaração cita os dispositivos que formaliza no parágrafo `Dispositivos:` da docstring, com identificadores de `fontes/dispositivos.tsv`; citação inexistente quebra o `scripts/ci.sh`, e também dispositivo vigente dos arts. 59 a 69 sem definição ou tipo que o cite (trava do Marco 2).
 
-## Operação na KVM 4
+## Operação no servidor de build
 
-- Diretório na KVM 4: `/srv/constituicao-1988-lean/{repo,tmp,runs}`.
-- A KVM 4 é o único servidor de produção do grupo. Todo build Lean ou compilação C roda com prioridade mínima (`nice -n 19 ionice -c 3`), `LEAN_NUM_THREADS=2` e `TMPDIR=/srv/constituicao-1988-lean/tmp`.
-- Nunca rode `apt`, abra portas, crie serviços/crons ou toque fora de `/srv/constituicao-1988-lean` sem autorização do titular.
+- Use sempre `scripts/env-kvm4.sh` (o `scripts/ci.sh` já o carrega): ele escolhe o toolchain e a pasta temporária e limita o Lean a 2 threads.
+- A máquina de build é compartilhada: todo build Lean ou compilação C roda com prioridade mínima (`nice -n 19 ionice -c 3`).
+- Nunca instale pacotes, abra portas, crie serviços ou agendamentos, nem escreva fora da pasta do projeto sem autorização do titular.
 - Não crie `.github/workflows/*` (regra do grupo: sem GitHub Actions).
 
 ## Git (regra local deste repositório — decisão do titular em 09/12/2026)
 
-- **Fluxo direto na `main`:** este repositório de pesquisa não é operado pelo robô `prs-em-dia`. Não há limite de 2 PRs nem trava de merge manual: após `bash scripts/ci.sh` verde na KVM 4, entregas podem ser commitadas e enviadas direto para a `main` (ou mescladas imediatamente em `main` via squash, caso se use branch/PR).
+- **Fluxo direto na `main`:** este repositório de pesquisa não passa pelo robô de merge do grupo. Não há limite de 2 PRs nem trava de merge manual: após `bash scripts/ci.sh` verde no servidor de build, entregas podem ser commitadas e enviadas direto para a `main` (ou mescladas imediatamente em `main` via squash, caso se use branch/PR).
 - Commits no formato `tipo(escopo): descrição objetiva`, em português.
-- Antes de encerrar: `bash scripts/ci.sh` verde na KVM 4, `git status` limpo e nenhum commit só local.
+- Antes de encerrar: `bash scripts/ci.sh` verde no servidor de build, `git status` limpo e nenhum commit só local.
