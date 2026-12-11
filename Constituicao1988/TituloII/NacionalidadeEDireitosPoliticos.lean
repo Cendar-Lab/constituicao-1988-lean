@@ -28,8 +28,9 @@ Formalização conferida contra `fontes/camara-cf88-atualizada-2026-12-09-ec142.
   - autonomia partidária, vedação de coligações proporcionais (§ 1º) e paramilitar (§ 4º);
   - cláusula de desempenho (§ 3º, I e II: 3% nacional em ≥ 1/3 UFs com ≥ 2% cada OU ≥ 15 dep em ≥ 1/3 UFs);
   - fidelidade partidária com perda de mandato salvo anuência/justa causa (§ 6º);
-  - cotas constitucionais: ≥ 5% fundo partidário mulheres (§ 7º), ≥ 30% campanhas mulheres (§ 8º)
-    e 30% candidaturas de pessoas pretas e pardas (§ 9º — EC 133/2024).
+  - cotas constitucionais: ≥ 5% fundo partidário mulheres (§ 7º), recursos e tempo de propaganda das
+    candidatas ≥ 30% e ≥ a proporção de candidatas (§ 8º) e ≥ 30% dos recursos de campanha para
+    candidaturas de pessoas pretas e pardas (§ 9º — EC 133/2024).
 -/
 
 namespace Constituicao1988.TituloII
@@ -254,9 +255,40 @@ def atingeClausulaDesempenhoArt17P3 (d : DesempenhoPartidoArt17P3) : Prop :=
 def cumpreCotaFundoPartidarioMulheresArt17P7 (aplicadoMulheres totalFundoPartidario : Nat) : Prop :=
   100 * aplicadoMulheres ≥ 5 * totalFundoPartidario
 
-/-- Art. 17, § 8º (EC 117/2022) e § 9º (EC 133/2024): piso constitucional de 30% em campanhas. -/
-def cumprePiso30PorCentoCampanhaArt17 (aplicado totalCampanha : Nat) : Prop :=
-  100 * aplicado ≥ 30 * totalCampanha
+/--
+**Definição 1 (piso das candidatas).** Art. 17, § 8º (EC 117/2022): "deverão ser de no mínimo 30% (trinta
+por cento), proporcional ao número de candidatas".
+
+Leitura adotada: o piso é o maior entre 30% e a proporção de candidatas no total de candidaturas do partido.
+A comparação multiplica cruzado, sem divisão. A proporção não está definida sem candidaturas, então
+`totalCandidaturas = 0` não cumpre; também não cumpre a entrada com mais candidatas que candidaturas.
+
+Cada chamada confere um só recurso, `totalRecurso`, do qual `aplicadoCandidatas` é a parte das candidatas:
+o montante do Fundo Especial de Financiamento de Campanha, a parcela do fundo partidário destinada a campanhas
+ou o tempo de propaganda gratuita no rádio e na televisão. O modelo não decide se os dois fundos se somam ou
+se conferem em separado, e não cobre os critérios de distribuição entre as candidatas (órgãos de direção,
+estatuto, autonomia e interesse partidário) nem o âmbito em que a proporção é apurada.
+
+Dispositivos: `art17_par8`. -/
+def cumprePisoCandidatasArt17P8
+    (aplicadoCandidatas totalRecurso candidatas totalCandidaturas : Nat) : Prop :=
+  totalCandidaturas > 0 ∧
+  candidatas ≤ totalCandidaturas ∧
+  100 * aplicadoCandidatas ≥ 30 * totalRecurso ∧
+  totalCandidaturas * aplicadoCandidatas ≥ candidatas * totalRecurso
+
+/--
+**Definição 2 (hipótese interpretativa: os 30% do § 9º são piso).** Art. 17, § 9º (EC 133/2024): "os partidos
+políticos devem, obrigatoriamente, aplicar 30% (trinta por cento) em candidaturas de pessoas pretas e pardas".
+
+O texto não diz "no mínimo"; a leitura adotada aceita aplicar mais de 30%. `totalRecursosCampanha` são os
+recursos do Fundo Especial de Financiamento de Campanha e do fundo partidário destinados às campanhas.
+O modelo não cobre a escolha das circunscrições, a identificação das candidaturas nem o início da aplicação
+(eleições de 2024).
+
+Dispositivos: `art17_par9`. -/
+def cumprePisoPretosPardosArt17P9 (aplicadoPretosPardos totalRecursosCampanha : Nat) : Prop :=
+  100 * aplicadoPretosPardos ≥ 30 * totalRecursosCampanha
 
 -- === Teoremas verificados dos Arts. 12 a 17 ===
 
@@ -320,5 +352,58 @@ theorem exemplo_clausula_desempenho_art17P3_II :
       , deputadosFederaisEleitos := 15
       , ufsComDeputadoEleito := 9 } := by
   refine ⟨by decide, Or.inr ⟨by decide, by decide⟩⟩
+
+/--
+**Teorema 1 (até 30% de candidatas).** Havendo candidaturas e sendo as candidatas no máximo 30% delas, a
+definição do § 8º equivale ao piso de 30%.
+
+*Prova.* De 30% do recurso aplicados e candidatas até 30% segue, multiplicando cruzado, que a parte aplicada
+alcança a proporção de candidatas.
+
+Dispositivos: `art17_par8`. -/
+theorem ate_30_por_cento_de_candidatas_vale_o_piso_art17P8
+    (aplicado totalRecurso candidatas totalCandidaturas : Nat)
+    (htotal : totalCandidaturas > 0)
+    (hprop : 100 * candidatas ≤ 30 * totalCandidaturas) :
+    cumprePisoCandidatasArt17P8 aplicado totalRecurso candidatas totalCandidaturas ↔
+      100 * aplicado ≥ 30 * totalRecurso := by
+  refine ⟨fun h => h.2.2.1, fun h => ⟨htotal, by omega, h, ?_⟩⟩
+  have h1 : totalCandidaturas * (30 * totalRecurso) ≤ totalCandidaturas * (100 * aplicado) :=
+    Nat.mul_le_mul_left _ h
+  have h2 : 100 * candidatas * totalRecurso ≤ 30 * totalCandidaturas * totalRecurso :=
+    Nat.mul_le_mul_right _ hprop
+  have h3 : 100 * (candidatas * totalRecurso) ≤ 100 * (totalCandidaturas * aplicado) := by
+    simp only [Nat.mul_assoc, Nat.mul_left_comm] at h1 h2 ⊢
+    exact Nat.le_trans h2 h1
+  exact Nat.le_of_mul_le_mul_left h3 (by decide)
+
+/--
+**Teorema 2 (o piso de 30% é necessário).** Cumprir o § 8º implica aplicar ao menos 30% do recurso.
+
+*Prova.* É uma das condições da definição.
+
+Dispositivos: `art17_par8`. -/
+theorem piso_art17P8_implica_30_por_cento
+    (aplicado totalRecurso candidatas totalCandidaturas : Nat)
+    (h : cumprePisoCandidatasArt17P8 aplicado totalRecurso candidatas totalCandidaturas) :
+    100 * aplicado ≥ 30 * totalRecurso :=
+  h.2.2.1
+
+/-- Art. 17, § 8º: com 40% de candidatas, aplicar 35% não basta e aplicar 40% basta.
+
+Dispositivos: `art17_par8`. -/
+theorem exemplo_candidatas_40_por_cento_art17P8 :
+    ¬ cumprePisoCandidatasArt17P8 35 100 40 100 ∧
+    cumprePisoCandidatasArt17P8 40 100 40 100 := by
+  unfold cumprePisoCandidatasArt17P8
+  omega
+
+/-- Art. 17, § 9º, na leitura de piso: 30% cumpre e 29% não.
+
+Dispositivos: `art17_par9`. -/
+theorem exemplo_pretos_pardos_art17P9 :
+    cumprePisoPretosPardosArt17P9 30 100 ∧ ¬ cumprePisoPretosPardosArt17P9 29 100 := by
+  unfold cumprePisoPretosPardosArt17P9
+  omega
 
 end Constituicao1988.TituloII
