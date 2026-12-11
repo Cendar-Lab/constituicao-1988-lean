@@ -19,7 +19,8 @@ Emenda Constitucional nº 142, de 03/12/2026 (`fontes/camara-cf88-atualizada-202
 ambas travadas por SHA-256 em `fontes/MANIFESTO.sha256`.
 
 Cada teorema abaixo prova propriedades estruturais da mutação constitucional:
-1. **Direitos Sociais (Art. 7º, XIII — EC 141/2026):** redução da jornada semanal de 44h para 40h;
+1. **Direitos Sociais (Art. 7º, XIII — EC 141/2026):** redução da jornada semanal de 44h para o patamar
+   final de 40h (implementação progressiva: EC 141, art. 6º);
 2. **Nacionalidade (Art. 12, § 4º — EC 131/2023):** blindagem absoluta contra apatridia na renúncia;
 3. **Posse Executiva (Arts. 28 e 82 — EC 111/2021):** deslocamento de 1º/jan para 5/jan (PR) e 6/jan (Gov.);
 4. **Tribunais Superiores (Arts. 73, 101, 104, 111-A — EC 122/2022):** ampliação da faixa etária de `< 65` para `< 70`;
@@ -55,8 +56,9 @@ def idadeTribunalSuperior1988 (idade : Nat) : Bool :=
 
 -- === Teoremas universais de comparação diacrônica (1988 ↔ EC 142/2026) ===
 
-/-- Art. 7º, XIII (EC 141/2026): a nova jornada máxima (40h) é estritamente menor que a de 1988 (44h),
-    logo toda jornada compatível com a EC 141 também respeitava o limite originário de 1988. -/
+/-- Art. 7º, XIII (EC 141/2026): compara o **patamar final** (40h, art. 6º, II, da EC 141, a partir de
+    dezembro de 2027, não o teto vigente em 11/12/2026) com a jornada de 1988 (44h): é estritamente
+    menor, logo toda carga semanal dentro do patamar final também respeita o limite originário. -/
 theorem jornada_ec141_mais_protetiva_que_1988 :
     jornadaSemanalMaximaArt7XIII_EC141 < jornadaSemanalMaxima1988Horas ∧
     (∀ h : Nat, h ≤ jornadaSemanalMaximaArt7XIII_EC141 → h ≤ jornadaSemanalMaxima1988Horas) := by

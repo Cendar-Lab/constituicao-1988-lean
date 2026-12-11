@@ -12,6 +12,7 @@ Esta pasta armazena os snapshots oficiais do texto constitucional usados como re
 | `dispositivos.tsv` | Gerado pelo mesmo `cf88_extrair --dispositivos` | Um dispositivo por linha (3.498: caput, parágrafos, incisos e alíneas), com identificador LexML (`art62_par6`, `art61_par1_inc2_ali1`), vigência e texto normalizado. Dispositivo de artigo revogado no índice, inclusive pelas revogações sem nota, sai como não vigente (3.384 vigentes). É o denominador da cobertura por dispositivo do inventário em Lean. Itens numerados não ocorrem no texto compilado. |
 | `camara-ec126-2022-12-21-original.html` | Câmara dos Deputados, publicação original da EC 126/2022 | Art. 9º: revoga os arts. 106, 107, 109, 110, 111, 111-A, 112 e 114 do ADCT após a sanção da LC do art. 6º. |
 | `camara-lc200-2023-08-30-original.html` | Câmara dos Deputados, publicação original da LC 200/2023 | Sancionada em 30/08/2023, com fundamento no art. 6º da EC 126: cumpre a condição da revogação. |
+| `camara-ec141-2026-10-16-original.html` | Câmara dos Deputados, publicação original da EC 141/2026 (`www2.camara.leg.br/legin/fed/emecon/2026/emendaconstitucional-141-16-outubro-2026-800062-publicacaooriginal-181622-pl.html`) | Art. 6º: transição da jornada semanal (42h 2 meses após a publicação; 40h 1 ano depois). Art. 10: vigência. |
 | `revogacoes-sem-nota.tsv` | Mantido à mão, conferido pelo `cf88_extrair --revogacoes` | Revogações que a compilação não anota. Cada linha exige que a fonte citada enumere o artigo e que a compilação ainda o traga vigente. |
 
 ## ADCT original (05/10/1988)
