@@ -58,7 +58,8 @@ presente a maioria absoluta de seus membros".
 Leitura adotada: a presença é a da maioria absoluta dos membros; a maioria é a dos votos favoráveis
 sobre os contrários, e não a dos presentes. A abstenção (e o voto em branco) conta para a presença e
 não para a maioria; o empate não aprova. A soma de favoráveis e contrários não passa dos presentes.
-A ressalva "salvo disposição constitucional em contrário" fica fora desta definição.
+A ressalva "salvo disposição constitucional em contrário" fica fora desta definição, que também não
+exige que os presentes caibam no total de membros.
 
 Dispositivos: `art47_cpt`.
 -/

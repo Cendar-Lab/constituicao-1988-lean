@@ -65,3 +65,35 @@ O filtro de declarações geradas reconhecia `f.match_1`, mas não `f.match_1.sp
 `mpSobrestaPauta` recebia os dias fora do recesso, ou seja, suspendia no recesso os 45 dias do § 6º. O § 4º só suspende "o prazo a que se refere o § 3º", o de 60 dias. E `vetoRejeitadoArt66P4` contava a maioria absoluta de cada Casa, quando o § 4º diz "maioria absoluta dos Deputados e Senadores". As duas escolhas viraram leituras com nome (`LeituraRecessoArt62P6`, `LeituraMaioriaArt66P4`), e as conjecturas C-08 e C-10 provam que a escolha muda o resultado. O cálculo das funções antigas não mudou. O art. 64, § 4º, ganhou a mesma forma (`LeituraParagrafo4Art64`, C-09), mas ali não havia escolha anterior: o modelo antigo não tinha a etapa do § 3º.
 
 **Limite:** a leitura a adotar em cada caso espera decisão do titular; as recomendações estão no [doc 12](12-marco2-processo-legislativo.md#observações-para-os-incrementos-3-e-6). Nenhuma fonte (regimento, resolução do Congresso ou decisão do STF) foi conferida.
+
+## 11/12/2026 — art. 7º, XIII: teto de 40 horas tratado como vigente antes da hora
+
+`jornadaNormalRespeitaArt7XIII` aplicava o teto de 40 horas semanais como se valesse desde a publicação da EC 141/2026, e `ec141_jornada_40h_valida_e_44h_excede` afirmava que 44 horas excedem o "novo teto". A emenda (DOU de 16/10/2026) tem transição no art. 6º: "2 (dois) meses após a publicação desta Emenda Constitucional, a duração do trabalho normal não excederá a 42 (quarenta e duas) horas semanais" e, "1 (um) ano após o decurso do prazo de que trata o inciso I", não excederá a 40. Em 11/12/2026 nenhum dos dois patamares tinha começado.
+
+Correção: a publicação original da EC 141 entrou em `fontes/` com hash no manifesto. A função passou a receber a fase (`FaseJornadaEC141`), e `tetoSemanalArt7XIII` dá 44h, 42h ou 40h. O teorema antigo foi substituído por `jornada_44h_cabe_so_antes_do_primeiro_patamar_ec141`, `jornada_42h_valida_no_patamar_42h_invalida_no_40h_ec141` e `jornada_valida_em_fase_posterior_vale_na_anterior_ec141`. `jornada_ec141_mais_protetiva_que_1988` não mudou: compara o patamar final com 1988.
+
+**Limite:** as 44h antes do primeiro patamar são leitura do modelo (o art. 10, II, põe o novo inciso XIII em vigor na publicação, e o art. 6º manda implementar a redução de forma progressiva, sem fixar teto para o intervalo). O modelo não calcula o dia em que cada prazo vence: a fase é informada por quem aplica. Ficam fora a compensação de horários, a ampliação da duração diária (art. 7º da EC), a exceção do art. 8º, as jornadas já fixadas em até 40h (art. 4º), o prazo dos contratos administrativos (art. 9º), a lei complementar de transição (art. 5º) e a vigência dos 2 dias de repouso do inciso XV (art. 10, I).
+
+## 11/12/2026 — art. 17, § 8º: piso de 30% sem a proporção de candidatas
+
+`cumprePiso30PorCentoCampanhaArt17` exigia só 30% e citava juntos os §§ 8º e 9º. O § 8º diz "no mínimo 30% (trinta por cento), proporcional ao número de candidatas": com 40% de candidatas, o modelo aceitava 35%. O § 9º trata de outra cota, a de candidaturas de pessoas pretas e pardas.
+
+Correção: `cumprePisoCandidatasArt17P8` exige o maior entre 30% e a proporção de candidatas, e o § 9º ganhou `cumprePisoPretosPardosArt17P9`. `ate_30_por_cento_de_candidatas_vale_o_piso_art17P8` e `piso_art17P8_implica_30_por_cento` ligam o piso novo ao de 30%.
+
+**Limite:** é leitura do modelo, não interpretação oficial. Cada chamada confere um recurso (Fundo Especial, parcela do fundo partidário ou tempo de propaganda), sem decidir se os fundos se somam. Sem candidaturas, ou com mais candidatas que candidaturas, a definição do § 8º não é cumprida. Os 30% do § 9º são lidos como piso, embora o texto não diga "no mínimo". Critérios de distribuição, âmbito de apuração da proporção, circunscrições e vigência temporal não são modelados.
+
+## 11/12/2026 — art. 47: maioria dos presentes no lugar de maioria dos votos
+
+`deliberacaoOrdinariaValidaArt47` exigia que os favoráveis fossem mais da metade dos presentes. O art. 47 diz: "as deliberações de cada Casa e de suas comissões serão tomadas por maioria dos votos, presente a maioria absoluta de seus membros". Com 300 presentes, 140 a favor, 120 contra e 40 abstenções, o modelo reprovava o que a leitura do texto aprova.
+
+Correção: a definição passou a receber os votos favoráveis e contrários, exige a presença da maioria absoluta dos membros, favoráveis em número maior que contrários e a soma dos dois não maior que os presentes. Abstenção e voto em branco contam para a presença e não para a maioria; empate não aprova. Quatro teoremas novos cobrem o caso acima, o empate, a falta de presença e a preservação do que tinha maioria dos presentes.
+
+**Limite:** a ressalva "salvo disposição constitucional em contrário" fica fora da definição; o desempate previsto em regimento (voto de qualidade) não é modelado; o modelo não exige que os presentes caibam no total de membros. `atingeMaioriaSimples` (maioria dos presentes) não mudou e continua em uso fora desta definição.
+
+## 11/12/2026 — Título VIII: arts. 216-A, 219-A e 219-B "formalizados" sem declaração
+
+As etiquetas `@cf88` dos arts. 216-A, 219-A e 219-B diziam `status=formalizado`, mas `OrdemSocial.lean` não tinha nenhuma declaração sobre eles. O cabeçalho do módulo também descrevia conteúdo de artigos que só tinham a etiqueta de faixa `arts-193-232`.
+
+Correção: o módulo ganhou os 12 princípios (art. 216-A, § 1º), os 9 componentes da estrutura (§ 2º) e a exigência de leis próprias (§ 4º); as partes, finalidades e contrapartida dos instrumentos de cooperação (art. 219-A); e quem legisla sobre normas gerais e sobre peculiaridades (art. 219-B, §§ 1º e 2º), com cinco teoremas. O cabeçalho passou a listar os artigos com declaração e os 28 da faixa que só têm a etiqueta. A etiqueta de faixa não mudou.
+
+**Limite:** princípios, componentes e finalidades são só enumerados, sem conteúdo. Não são modelados o caput e o § 3º do art. 216-A, o caput do art. 219-B (regime de colaboração e fins), o conteúdo da lei do art. 219-A nem o sentido de "concorrentemente". `false` em `atribuiCompetenciaSNCTIArt219B` significa que o art. 219-B não faz a atribuição, não que ela seja proibida.

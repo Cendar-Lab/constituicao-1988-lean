@@ -6,7 +6,8 @@ import Constituicao1988.Nucleo.Estrutura
 
 Modela, em aritmética inteira exata (`Nat`, sem arredondamento de ponto flutuante),
 os quóruns e patamares numéricos exigidos na Seção VIII (Arts. 59 a 69) e Art. 47:
-- **Maioria simples / relativa** (Art. 47; Art. 60, III): mais da metade dos presentes (`2 * votos > presentes`);
+- **Maioria simples dos presentes** (`2 * votos > presentes`). O Art. 47 exige maioria dos votos, não dos
+  presentes: ver `deliberacaoOrdinariaValidaArt47`. O Art. 60, III, fala em maioria relativa dos membros;
 - **Maioria absoluta** (Art. 66, § 4º; Art. 67; Art. 69): mais da metade do total de membros (`2 * votos > total`);
 - **Um terço** (Art. 60, I): `3 * assinaturas ≥ total`;
 - **Três quintos** (Art. 60, § 2º): `5 * votos ≥ 3 * total`;

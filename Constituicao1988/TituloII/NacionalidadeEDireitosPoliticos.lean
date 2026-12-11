@@ -262,6 +262,8 @@ por cento), proporcional ao número de candidatas".
 Leitura adotada: o piso é o maior entre 30% e a proporção de candidatas no total de candidaturas do partido.
 A comparação multiplica cruzado, sem divisão. A proporção não está definida sem candidaturas, então
 `totalCandidaturas = 0` não cumpre; também não cumpre a entrada com mais candidatas que candidaturas.
+Havendo candidaturas e nenhuma candidata, a definição continua exigindo os 30%. Ela não exige
+`aplicadoCandidatas ≤ totalRecurso`: quem informa os valores responde por isso.
 
 Cada chamada confere um só recurso, `totalRecurso`, do qual `aplicadoCandidatas` é a parte das candidatas:
 o montante do Fundo Especial de Financiamento de Campanha, a parcela do fundo partidário destinada a campanhas
