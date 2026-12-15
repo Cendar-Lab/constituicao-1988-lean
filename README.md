@@ -47,7 +47,7 @@ Nenhum enunciado normativo conta como formalizado enquanto não estiver ancorado
 | `ferramentas/lean/` | Inventário D/T/P/C em Lean (`Inventario.lean`): teoremas × verificações, dependências de prova, conjecturas e axiomas, citações de dispositivos e cobertura por dispositivo |
 | `fontes/` | Snapshots oficiais travados (Câmara: original de 1988 e vigente até a EC 142; Senado: ADCT original de 1988), `MANIFESTO.sha256`, `indice-oficial.tsv` e `dispositivos.tsv` (3.498 dispositivos com identificador LexML) |
 | `testes/` | Regressões fora da biblioteca, rodadas pelo `ci.sh`: rastreio do art. 153 (EC 132) e PEC × lei complementar |
-| `scripts/` | Ambiente da KVM 4 (`env-kvm4.sh`), verificação completa (`ci.sh`), inventário (`inventario.sh`) e comparação 1988 × atual (`comparar-1988.sh`) |
+| `scripts/` | Ambiente Linux de build (`env-kvm4.sh`), verificação completa (`ci.sh`), inventário (`inventario.sh`) e comparação 1988 × atual (`comparar-1988.sh`) |
 | `docs/` | Documentação de processo, arquitetura, proveniência, roteiro, guia didático, comparação cruzada, diagnóstico, convenção D/T/P/C e paralelos |
 
 ## Como rodar

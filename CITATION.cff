@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Se você utilizar este repositório ou suas provas em Lean 4, cite conforme abaixo."
+title: "Constituição Federal do Brasil de 1988 em Lean 4"
+type: software
+authors:
+  - family-names: "da Silva Costa"
+    given-names: "Moisés"
+    orcid: "https://orcid.org/0009-0008-2002-5076"
+license: "MIT"
+version: "0.1.0"
+date-released: "2026-12-15"
+repository-code: "https://github.com/Cendar-Lab/constituicao-1988-lean"
+abstract: >-
+  Formalização verificável de dispositivos da Constituição da República Federativa do Brasil de 1988
+  (até a EC 142/2026) em Lean 4 puro, com ancoragem criptográfica SHA-256 em fontes oficiais da Câmara
+  dos Deputados e do Senado Federal, ferramentas auxiliares em C11 (ASan/UBSan) e auditoria automatizada
+  sem sorry nem axiomas ocultos (390 teoremas: 203 gerais com quantificador e 187 verificações fechadas;
+  568 definições; 167 tipos; 10 conjecturas catalogadas). As provas verificam o modelo declarado; escolhas
+  interpretativas ficam explícitas no código.
+keywords:
+  - "lean 4"
+  - "formal verification"
+  - "computational law"
+  - "rules as code"
+  - "brazilian constitution"
