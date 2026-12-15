@@ -254,7 +254,7 @@ theorem invarianciaLimiteImplicito_verdadeira : invarianciaLimiteImplicito :=
   fun es c h => nucleos_perpetuos_limite_implicito es h c
 
 /--
-Enunciado da conjectura C-03 (aberta): na leitura literal, partindo de 1988, um núcleo que
+Enunciado da conjectura C-03: na leitura literal, partindo de 1988, um núcleo que
 continua no rol ao fim de uma sequência admissível continua vigente. Equivale a dizer que abolir
 um núcleo exige retirá-lo antes do rol: a dupla revisão é necessária, não só suficiente.
 
@@ -268,6 +268,55 @@ def precedenciaDaRetirada : Prop :=
     sequenciaAdmissivel leituraLiteral estadoCF88 es →
     (aplicarTodas estadoCF88 es).protegido c = true →
     (aplicarTodas estadoCF88 es).vigora c = true
+
+/-- Uma vez retirada a proteção de um núcleo, nenhuma sequência de emendas a restaura.
+
+Dispositivos: `art60_par4`. -/
+theorem protegido_falso_permanece :
+    ∀ (es : List EfeitoEmenda) (s : EstadoReforma) (c : ClausulaPetrea),
+      s.protegido c = false → (aplicarTodas s es).protegido c = false
+  | [], _, _, h => h
+  | e :: es, s, c, h =>
+      protegido_falso_permanece es (aplicar s e) c (by simp [aplicar, h])
+
+/-- **Lema (invariância condicional na leitura literal).** Partindo de qualquer estado em que
+o núcleo `c` vigora, se ao final de uma sequência admissível na leitura literal `c` continua
+protegido, então `c` continua vigente.
+
+Dispositivos: `art60_par4`. -/
+theorem precedencia_retirada_geral :
+    ∀ (es : List EfeitoEmenda) (s : EstadoReforma) (c : ClausulaPetrea),
+      sequenciaAdmissivel leituraLiteral s es →
+      s.vigora c = true →
+      (aplicarTodas s es).protegido c = true →
+      (aplicarTodas s es).vigora c = true
+  | [], _, _, _, hv, _ => hv
+  | e :: es, s, c, ⟨he, hes⟩, hv, hpf => by
+      change (aplicarTodas (aplicar s e) es).protegido c = true at hpf
+      have hpe : (aplicar s e).protegido c = true := by
+        cases h : (aplicar s e).protegido c with
+        | true => rfl
+        | false =>
+          have hbot := protegido_falso_permanece es (aplicar s e) c h
+          rw [hbot] at hpf
+          cases hpf
+      have hps : s.protegido c = true := by
+        cases h : s.protegido c with
+        | true => rfl
+        | false =>
+          simp [aplicar, h] at hpe
+      have hab : e.abole c = false := he c hps
+      have hv' : (aplicar s e).vigora c = true := by simp [aplicar, hv, hab]
+      exact precedencia_retirada_geral es (aplicar s e) c hes hv' hpf
+
+/-- **Teorema (prova de C-03).** Na leitura literal, partindo de 1988, todo núcleo que
+continua protegido ao fim de uma sequência admissível continua vigente: abolir um núcleo
+exige retirá-lo antes do rol.
+
+Dispositivos: `art60_par4`, `art60_par4_inc1`, `art60_par4_inc2`, `art60_par4_inc3`,
+`art60_par4_inc4`. -/
+theorem precedenciaDaRetirada_verdadeira : precedenciaDaRetirada :=
+  fun es c h hpf => precedencia_retirada_geral es estadoCF88 c h rfl hpf
 
 /-! ## Rigidez: Art. 60, § 2º × Art. 69 -/
 

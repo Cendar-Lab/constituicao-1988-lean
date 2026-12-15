@@ -11,7 +11,7 @@ Lista única das conjecturas do projeto. Cada entrada aponta para um enunciado `
 módulo temático e, quando resolvida, para o teorema que a prova ou refuta. O kernel confere a
 situação declarada: `provada` sem prova ou `refutada` sem contraexemplo não compila.
 
-Situação em 10/12/2026: nove resolvidas (três provadas, seis refutadas) e uma aberta.
+Situação em 15/12/2026: dez resolvidas (quatro provadas, seis refutadas) e zero abertas.
 Convenção em `docs/10-definicoes-teoremas-provas-conjecturas.md`.
 -/
 
@@ -46,7 +46,7 @@ def conjecturas : List Conjectura :=
     , natureza := .invariancia
     , hipoteses := ["leitura literal do § 4º (retirar do rol não é tender a abolir)"]
     , enunciado := precedenciaDaRetirada
-    , situacao := .aberta }
+    , situacao := .provada precedenciaDaRetirada_verdadeira }
   , { id := "C-04"
     , titulo := "Emenda constitucional exige estritamente mais que lei complementar"
     , dispositivos := [urnCF88 ++ "!art60_par2", urnCF88 ++ "!art69_cpt"]
@@ -106,9 +106,9 @@ def resumo : List (String × String) :=
 theorem ids_distintos : (conjecturas.map (·.id)).Nodup := by
   decide
 
-/-- Contagem verificada pelo kernel: 10 conjecturas, 9 resolvidas. -/
+/-- Contagem verificada pelo kernel: 10 conjecturas, 10 resolvidas. -/
 theorem contagem_catalogo :
-    conjecturas.length = 10 ∧ (conjecturas.filter (·.resolvida)).length = 9 := by
+    conjecturas.length = 10 ∧ (conjecturas.filter (·.resolvida)).length = 10 := by
   decide
 
 end Constituicao1988.Catalogo
