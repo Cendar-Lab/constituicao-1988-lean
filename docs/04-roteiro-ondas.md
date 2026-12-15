@@ -13,7 +13,7 @@ O diagnóstico que fundamenta a ordem está em [09-diagnostico-2026-12-10.md](09
 
 ### Onda 0 — Fundação e governança (concluída)
 - [x] Criar repositório privado `Cendar-Lab/constituicao-1988-lean` no GitHub.
-- [x] Preparar ambiente isolado na KVM 4 (`/srv/constituicao-1988-lean`).
+- [x] Preparar ambiente isolado de build em Linux.
 - [x] Documentar processo, arquitetura Lean 4 + C, política de fontes e operação na KVM 4.
 - [x] Implementar núcleo Lean 4 (`Estrutura`, `Deontica`, `ClausulasPetreas`) + piloto estrutural do Título I (Arts. 1º a 4º) sem `sorry`.
 - [x] Implementar ferramentas em C11 (`cf88_auditar`, `cf88_hash`, `test_ferramentas`) com build estrito e ASan/UBSan.
