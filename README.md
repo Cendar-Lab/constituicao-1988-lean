@@ -1,5 +1,7 @@
 # Constituição Federal de 1988 em Lean 4
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25238884.svg)](https://doi.org/10.5281/zenodo.25238884)
+
 Repositório público de pesquisa da **Cendar Lab** para formalizar a Constituição da República Federativa do Brasil de 1988 em **Lean 4 puro**, com ferramentas auxiliares escritas em **C (C11)**.
 
 O foco é o conteúdo da Constituição: definições, teoremas com prova e conjecturas com situação conferida pelo kernel. A estrutura e as remissões do direito federal inteiro já estão cobertas por outros projetos, listados em [paralelos](docs/11-paralelos-formalizacao-de-leis.md). As provas verificam o modelo declarado; a fidelidade da leitura jurídica depende de revisão, e as escolhas interpretativas ficam explícitas no código.
@@ -74,3 +76,6 @@ bash scripts/comparar-1988.sh
 Código e documentação sob licença [MIT](LICENSE). O texto da Constituição em `fontes/` é ato oficial e não é protegido por direito autoral (Lei nº 9.610/1998, art. 8º, IV).
 
 Correções de leitura jurídica, erratas e provas novas são bem-vindas por issue ou pull request. Toda contribuição segue as regras do [AGENTS.md](AGENTS.md): fonte oficial travada, zero `sorry` e zero `axiom`.
+## Como citar
+
+Use os metadados em [CITATION.cff](CITATION.cff) ou o DOI conceitual permanente no Zenodo (`10.5281/zenodo.25238884`, que aponta sempre para a versão mais recente; release `v0.1.0`: `10.5281/zenodo.25238885`).
