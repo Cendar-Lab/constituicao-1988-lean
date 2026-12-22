@@ -25,7 +25,7 @@ Nenhum enunciado normativo conta como formalizado enquanto não estiver ancorado
 - [docs/11-paralelos-formalizacao-de-leis.md](docs/11-paralelos-formalizacao-de-leis.md) — outros projetos de formalização de leis e o que adotamos.
 - [docs/12-marco2-processo-legislativo.md](docs/12-marco2-processo-legislativo.md) — Marco 2: arts. 59 a 69 por inteiro, critério de pronto, linha de base por dispositivo e próximos incrementos.
 
-## Estado atual (EC 142, de 03/12/2026; medido em 11/12/2026)
+## Estado atual (EC 142, de 03/12/2026; medido em 22/12/2026)
 
 - **Cobertura do índice oficial:** **278/278** artigos da Parte Permanente e **150/150** do ADCT têm etiqueta `@cf88` (382 deles só por etiqueta de faixa). Isso mede alcance, não fidelidade de cada dispositivo.
 - **Profundidade (inventário em Lean):** 393 teoremas, dos quais **206 com quantificador** (`∀`, `∃`, `→`) e **187 verificações fechadas** (cálculo sobre valores fixos); 568 definições; 167 tipos; **10 conjecturas** (4 provadas, 6 refutadas, 0 abertas).
@@ -78,4 +78,4 @@ Código e documentação sob licença [MIT](LICENSE). O texto da Constituição 
 Correções de leitura jurídica, erratas e provas novas são bem-vindas por issue ou pull request. Toda contribuição segue as regras do [AGENTS.md](AGENTS.md): fonte oficial travada, zero `sorry` e zero `axiom`.
 ## Como citar
 
-Use os metadados em [CITATION.cff](CITATION.cff) ou o DOI conceitual permanente no Zenodo (`10.5281/zenodo.25238884`, que aponta sempre para a versão mais recente; release `v0.1.0`: `10.5281/zenodo.25238885`).
+Use os metadados em [CITATION.cff](CITATION.cff) ou o DOI conceitual permanente no Zenodo (`10.5281/zenodo.25238884`, que aponta sempre para a versão mais recente; release `v0.2.0`: `10.5281/zenodo.25523534`; release `v0.1.0`: `10.5281/zenodo.25238885`).
